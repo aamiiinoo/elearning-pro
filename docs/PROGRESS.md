@@ -17,9 +17,22 @@ Une case cochée = phase terminée, vérifiée (tests/build), commitée et pouss
 - [x] 12. Pages admin
 - [x] 13. Finitions : responsive, accessibilité, états vides et erreurs, cohérence visuelle
 - [x] 14. Documentation
-- [ ] 15. Vérification finale, dernier commit et push
+- [x] 15. Vérification finale, dernier commit et push
 
-## Notes pour la reprise
+## Vérification finale (5 décembre 2026)
+
+| Critère de la « Définition de terminé » | Résultat |
+|---|---|
+| `php artisan migrate:fresh --seed` | OK, sans erreur |
+| `php artisan test` | 72 tests, 254 assertions, tous verts |
+| `npm run lint` (oxlint) | 0 erreur, 0 avertissement |
+| `npm run build` | OK, sans avertissement (pages formateur/admin chargées à la demande) |
+| Serveurs `php artisan serve` et `npm run dev` | Démarrent et communiquent (CORS OK) |
+| Test des endpoints avec Invoke-RestMethod | 39 vérifications OK sur 39 : connexion des 3 comptes, catalogue, inscription, complétion jusqu'à « Terminée », avis, permissions 401/403, cycle de validation complet, statistiques, compte désactivé |
+| Parcours dans l'interface | Vérifiés dans un navigateur (Edge sans interface) pour les 3 rôles, en 1280 px, 768 px et 375 px, y compris les formulaires de connexion et d'inscription |
+| README et GUIDE-PRESENTATION | Écrits |
+
+## Notes
 
 - Push GitHub opérationnel (e-mail noreply configuré localement dans le dépôt).
 - Design system : tokens dans frontend/src/index.css (@theme), classes .btn/.input/.card/.badge ; voir DECISIONS.md.
