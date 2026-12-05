@@ -269,6 +269,11 @@ function Program({ course, canAccess }) {
                     <Icon name="play-circle" className="size-4" /> Vidéo
                   </span>
                 )}
+                {lesson.has_pdf && (
+                  <span className="flex items-center gap-1 text-xs text-muted">
+                    <Icon name="file-text" className="size-4" /> PDF
+                  </span>
+                )}
                 <span className="w-16 text-right text-xs text-muted">{formatDuration(lesson.duration_minutes)}</span>
                 {canAccess ? (
                   <Icon name="chevron-right" className="size-4 text-muted" />

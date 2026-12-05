@@ -159,11 +159,12 @@ return [
     'url'                    => 'Le format de l\'URL de :attribute n\'est pas valide.',
     'uuid'                   => 'Le champ :attribute doit être un UUID valide.',
     'attributes'             => [
-        // Champs propres à E-Learning Pro
+        // Champs propres à E-Learning
         'category_id'              => 'catégorie',
         'level'                    => 'niveau',
         'cover'                    => 'image de couverture',
         'video_url'                => 'lien de la vidéo',
+        'pdf'                      => 'fichier PDF',
         'duration_minutes'         => 'durée (minutes)',
         'rating'                   => 'note',
         'comment'                  => 'commentaire',

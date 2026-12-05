@@ -11,7 +11,12 @@ class Lesson extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['course_id', 'title', 'content', 'video_url', 'position', 'duration_minutes'];
+    protected $fillable = [
+        'course_id', 'title', 'content', 'video_url', 'pdf_path', 'pdf_name', 'position', 'duration_minutes',
+    ];
+
+    /** Disque où sont rangés les PDF : privé, jamais accessible directement par une URL. */
+    public const PDF_DISK = 'local';
 
     protected function casts(): array
     {

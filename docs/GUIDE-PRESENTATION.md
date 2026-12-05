@@ -1,4 +1,4 @@
-# Guide de présentation — E-Learning Pro
+# Guide de présentation — E-Learning
 
 Ce guide explique, pour un débutant, **comment l'application fonctionne de bout en bout**, à quoi sert chaque dossier, ce qui se passe quand on clique sur un bouton, et propose un **scénario de démonstration de 10 minutes**.
 
@@ -54,7 +54,8 @@ Navigateur (React)  ──── requête HTTP + token ────▶  API Lara
 | `app/Providers/AppServiceProvider.php` | Rate limiting (10 essais de connexion par minute) et protection contre les requêtes N+1. |
 | `app/Models/Course.php` → `sendBackToReviewIfPublished()` | La règle de **re-validation** : une formation publiée dont le contenu change repasse « en attente ». |
 | `app/Http/Controllers/Api/Admin/StatsController.php` | Statistiques globales et **activité récente** (5 derniers événements) du tableau de bord admin. |
-| `tests/Feature/` | 79 tests automatiques de l'API. |
+| `tests/Feature/` | 88 tests automatiques de l'API. |
+| `database/seeders/assets/` | Les images de couverture et les PDF de démonstration, copiés sur les disques par `CourseSeeder`. |
 
 ### Frontend (`frontend/src/`)
 
@@ -223,11 +224,11 @@ Puis `CourseResource` transforme chaque formation en JSON (`title`, `slug`, `ave
 | Temps | Qui | Quoi cliquer | Quoi dire |
 |---|---|---|---|
 | 0:00 – 1:00 | Visiteur | Accueil → « Tout voir » → Catalogue : filtrer par catégorie « Développement web », trier par « Mieux notées ». Ouvrir « Les bases du HTML et du CSS ». | « Deux applications séparées : une API Laravel qui renvoie du JSON et une interface React. Le catalogue n'affiche que les formations publiées. Le visiteur voit le programme mais les leçons sont verrouillées (cadenas). » |
-| 1:00 – 3:30 | Étudiante (`etudiant@`) | Connexion → bouton « Étudiant » de la boîte démo (visible uniquement en développement). **Tableau de bord étudiant** : statistiques et carte « Reprendre l'apprentissage » qui rouvre la dernière leçon consultée. **Mes formations** : montrer 1 terminée, 2 en cours. « Continuer » sur JavaScript → lire la leçon → **Marquer comme terminée** (la barre passe de 50 % à 67 %). Leçon suivante. Retour à la formation → laisser un **avis** 4 étoiles. | « La progression est calculée côté serveur : leçons terminées / total. À 100 %, `completed_at` est rempli et la formation s'affiche "Terminée" (montrer HTML/CSS). Un seul avis par formation, modifiable : c'est une contrainte `unique` en base et une règle dans la policy. » |
+| 1:00 – 3:30 | Étudiante (`etudiant@`) | Connexion → bouton « Étudiant » de la boîte démo (visible uniquement en développement). **Tableau de bord étudiant** : statistiques et carte « Reprendre l'apprentissage » qui rouvre la dernière leçon consultée. **Mes formations** : montrer 1 terminée, 2 en cours. Ouvrir la leçon 1 de JavaScript : **support PDF** → « Lire ici » puis « Télécharger ». Lire la leçon → **Marquer comme terminée** (la barre passe de 50 % à 67 %). Leçon suivante. Retour à la formation → laisser un **avis** 4 étoiles. | « La progression est calculée côté serveur : leçons terminées / total. À 100 %, `completed_at` est rempli et la formation s'affiche "Terminée" (montrer HTML/CSS). Un seul avis par formation, modifiable : c'est une contrainte `unique` en base et une règle dans la policy. » |
 | 3:30 – 6:00 | Formateur (`formateur@`) | Se déconnecter, connexion « Formateur ». **Tableau de bord** : chiffres + graphique. **Mes formations** → **Nouvelle formation** « Introduction à Git » (catégorie Développement web, Débutant, description de 20 caractères min.) → Créer. Ajouter une leçon (titre + contenu). Montrer les flèches ↑/↓. **Envoyer en validation**. Ouvrir « Inscrits » d'une formation publiée : progression de chaque étudiant et avis reçus. | « Une formation suit un cycle : brouillon → en attente → publiée ou refusée. Si le formateur modifie le contenu d'une formation **déjà publiée**, elle repasse automatiquement en attente : l'admin revalide toujours ce que voient les étudiants. Le formateur ne voit et ne modifie que ses formations : sinon l'API répond 403. » |
 | 6:00 – 8:30 | Admin (`admin@`) | Se déconnecter, connexion « Administrateur ». **Tableau de bord** : chiffres clés (dont « En attente », cliquable), graphiques et **activité récente**. **Validation** : « Examiner » React (aperçu du contenu), puis **Publier**. Sur « Introduction à Git » → **Refuser** avec le motif « Ajoutez au moins trois leçons avec des exemples. ». **Utilisateurs** : filtrer « Étudiant », ouvrir une fiche (icône œil), **Désactiver** Omar Tazi. Dans la fenêtre privée, essayer de se connecter avec `omar.tazi@elearning.test` / `password`. | « L'admin vient uniquement des seeders : impossible de s'inscrire comme admin. Un compte désactivé reçoit un 403 avec un message clair, et ses tokens sont supprimés : il est déconnecté immédiatement. L'admin ne peut pas se désactiver lui-même, et la plateforme garde toujours au moins un admin actif. » |
 | 8:30 – 9:15 | Formateur | Se reconnecter en formateur → Mes formations : « Introduction à Git » est **Refusée** avec le motif affiché. Le catalogue public contient maintenant React. | « Le formateur voit le motif, corrige, et peut renvoyer la formation. » |
-| 9:15 – 10:00 | Code | Ouvrir `routes/api.php` puis `app/Policies/CoursePolicy.php`. Dans un terminal : `php artisan test` (79 tests verts). Bonus : dans l'URL, taper `/admin` en étant étudiant → page 403. | « Chaque route est protégée par des middlewares et des policies. Les tests vérifient automatiquement les 403, le cycle de validation, la re-validation, la progression, les avis et l'upload. Côté React, une page 403 explique l'accès refusé, mais la vraie protection reste l'API. » |
+| 9:15 – 10:00 | Code | Ouvrir `routes/api.php` puis `app/Policies/CoursePolicy.php`. Dans un terminal : `php artisan test` (88 tests verts). Bonus : dans l'URL, taper `/admin` en étant étudiant → page 403. | « Chaque route est protégée par des middlewares et des policies. Les tests vérifient automatiquement les 403, le cycle de validation, la re-validation, la progression, les avis et l'upload. Côté React, une page 403 explique l'accès refusé, mais la vraie protection reste l'API. » |
 
 ---
 
@@ -253,6 +254,12 @@ Mot de passe haché (bcrypt), rate limiting à 10 essais par minute (réponse 42
 
 **Comment l'upload d'image est-il sécurisé ?**
 Validation par `CoverRequest` (image JPG/PNG/WebP, 2 Mo max), stockage sur le disque `public` avec un nom aléatoire, suppression de l'ancienne image, et seul le propriétaire peut envoyer (policy).
+
+**Comment les PDF des leçons sont-ils protégés ?**
+Ils sont rangés sur le disque **privé** de Laravel (`storage/app/private`), qui n'a pas d'URL publique. Le seul moyen de les lire est `GET /api/lessons/{id}/pdf`, qui applique la même `LessonPolicy` que le contenu (inscrit, formateur propriétaire ou admin). Comme un simple lien `<a href>` n'enverrait pas le token, React télécharge le fichier avec axios (`responseType: 'blob'`) puis crée une adresse temporaire (`URL.createObjectURL`) pour l'afficher ou le télécharger. À l'upload, `mimes:pdf` lit le vrai type du fichier : une image renommée en `.pdf` est refusée.
+
+**Une leçon peut-elle avoir une vidéo et un PDF ?**
+Oui : les deux sont facultatifs et indépendants. Le formulaire d'une leçon propose une section « Supports de la leçon » avec un lien YouTube et un fichier PDF. La leçon est enregistrée d'abord (JSON), puis le PDF est envoyé (FormData), car il faut l'identifiant de la leçon.
 
 **Comment le frontend sait-il quels boutons afficher ?**
 L'API renvoie un champ `viewer` sur la page d'une formation (`is_enrolled`, `can_enroll`, `can_review`, `progress`...). React l'utilise pour afficher « S'inscrire », « Continuer » ou « Aperçu ».

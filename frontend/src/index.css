@@ -2,7 +2,7 @@
 @import "tailwindcss";
 
 /*
-  Design system E-Learning Pro (skill ui-ux-pro-max, puis inspiré de la référence visuelle fournie :
+  Design system E-Learning (skill ui-ux-pro-max, puis inspiré de la référence visuelle fournie :
   fond blanc cassé chaud, teal + orange, titres de section en serif, boutons « pilule » sur l'accueil).
   Chaque variable --color-xxx crée automatiquement les classes bg-xxx, text-xxx, border-xxx...
   Exemple : --color-primary  =>  bg-primary, text-primary, ring-primary

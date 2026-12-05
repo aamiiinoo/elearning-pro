@@ -17,7 +17,7 @@ export default function Footer() {
             Devenir formateur
           </Link>
         </nav>
-        <p>© {YEAR} E-Learning Pro — projet de formation full-stack</p>
+        <p>© {YEAR} E-Learning — projet de formation full-stack</p>
       </div>
     </footer>
   )

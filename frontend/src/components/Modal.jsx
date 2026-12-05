@@ -5,8 +5,9 @@ import Icon from './Icon'
 /**
  * Fenêtre modale basée sur l'élément HTML natif <dialog> :
  * le navigateur gère le fond grisé, la touche Échap et le focus.
+ * size : 'md' (par défaut) ou 'lg' pour les formulaires plus larges.
  */
-export function Modal({ open, onClose, title, children }) {
+export function Modal({ open, onClose, title, size = 'md', children }) {
   const dialogRef = useRef(null)
 
   // Ouvre ou ferme le <dialog> quand la prop "open" change
@@ -20,7 +21,7 @@ export function Modal({ open, onClose, title, children }) {
     <dialog
       ref={dialogRef}
       onClose={onClose} // appelé aussi quand on appuie sur Échap
-      className="m-auto w-[calc(100%-2rem)] max-w-lg rounded-xl bg-white p-0 text-foreground shadow-xl backdrop:bg-slate-900/50"
+      className={`m-auto w-[calc(100%-2rem)] ${size === 'lg' ? 'max-w-2xl' : 'max-w-lg'} rounded-xl bg-white p-0 text-foreground shadow-xl backdrop:bg-slate-900/50`}
       aria-labelledby="modal-title"
     >
       {open && (

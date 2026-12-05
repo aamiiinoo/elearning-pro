@@ -41,6 +41,8 @@ Route::middleware(['auth:sanctum', 'active'])->group(function () {
 
     // Lecture d'une leçon : étudiant inscrit, formateur propriétaire ou admin (LessonPolicy)
     Route::get('/lessons/{lesson}', [LessonController::class, 'show']);
+    // Fichier PDF d'une leçon : mêmes droits que son contenu
+    Route::get('/lessons/{lesson}/pdf', [LessonController::class, 'pdf']);
     // Supprimer un avis : son auteur ou un admin (ReviewPolicy)
     Route::delete('/reviews/{review}', [ReviewController::class, 'destroy']);
 
@@ -64,6 +66,9 @@ Route::middleware(['auth:sanctum', 'active'])->group(function () {
 
         // "reorder" AVANT la resource, sinon il serait pris pour un {lesson}
         Route::put('courses/{course}/lessons/reorder', [InstructorLessonController::class, 'reorder']);
+        // Support PDF d'une leçon (scopeBindings : la leçon doit appartenir à la formation, sinon 404)
+        Route::post('courses/{course}/lessons/{lesson}/pdf', [InstructorLessonController::class, 'uploadPdf'])->scopeBindings();
+        Route::delete('courses/{course}/lessons/{lesson}/pdf', [InstructorLessonController::class, 'deletePdf'])->scopeBindings();
         // scoped() : la leçon doit appartenir à la formation de l'URL, sinon 404
         Route::apiResource('courses.lessons', InstructorLessonController::class)
             ->except('show')

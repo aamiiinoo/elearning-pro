@@ -19,6 +19,9 @@ class LessonResource extends JsonResource
             'title' => $this->title,
             'content' => $this->content,
             'video_url' => $this->video_url,
+            // On n'expose jamais le chemin du fichier : le PDF se lit via GET /api/lessons/{id}/pdf
+            'has_pdf' => $this->pdf_path !== null,
+            'pdf_name' => $this->pdf_name,
             'position' => $this->position,
             'duration_minutes' => $this->duration_minutes,
             'created_at' => $this->created_at?->toIso8601String(),

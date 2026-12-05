@@ -11,6 +11,8 @@ use App\Services\ProgressService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Storage;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 /** Lecteur de leçon et suivi de la progression. */
 class LessonController extends Controller
@@ -71,6 +73,24 @@ class LessonController extends Controller
             'can_complete' => $user->isStudent() && $isEnrolled,
             'progress' => $isEnrolled ? $this->progress->make($completedIds->count(), $lessons->count()) : null,
         ]);
+    }
+
+    /**
+     * GET /api/lessons/{lesson}/pdf : renvoie le fichier PDF de la leçon.
+     * Mêmes droits que le contenu (LessonPolicy::view) : inscrit, formateur propriétaire ou admin.
+     */
+    public function pdf(Lesson $lesson): StreamedResponse|JsonResponse
+    {
+        Gate::authorize('view', $lesson);
+
+        $disk = Storage::disk(Lesson::PDF_DISK);
+
+        if (! $lesson->pdf_path || ! $disk->exists($lesson->pdf_path)) {
+            return response()->json(['message' => 'Cette leçon n’a pas de fichier PDF.'], 404);
+        }
+
+        // "inline" : le navigateur peut l'afficher directement ; le nom sert si l'on télécharge
+        return $disk->response($lesson->pdf_path, $lesson->pdf_name, ['Content-Type' => 'application/pdf'], 'inline');
     }
 
     /** POST /api/lessons/{lesson}/complete */

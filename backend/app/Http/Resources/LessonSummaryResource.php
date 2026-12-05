@@ -19,6 +19,7 @@ class LessonSummaryResource extends JsonResource
             'position' => $this->position,
             'duration_minutes' => $this->duration_minutes,
             'has_video' => ! empty($this->video_url),
+            'has_pdf' => $this->pdf_path !== null, // juste l'information, pas le fichier
         ];
     }
 }

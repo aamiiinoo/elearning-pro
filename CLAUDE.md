@@ -1,4 +1,4 @@
-# Projet : E-Learning Pro (Laravel + React) — cahier des charges
+# Projet : E-Learning (Laravel + React) — cahier des charges
 
 ## Mission
 Tu es un développeur full-stack senior. Tu construis SEUL, de A à Z, une plateforme e-learning complète,
@@ -54,8 +54,8 @@ projet portfolio et peut-être la présenter à son professeur.
 - courses : id, instructor_id (FK users), category_id (FK categories), title, slug (unique), description,
   level (beginner|intermediate|advanced), cover_image (nullable),
   status (draft|pending|published|rejected, défaut draft), rejection_reason (nullable), timestamps
-- lessons : id, course_id (FK), title, content (text), video_url (nullable, lien YouTube), position (int),
-  duration_minutes (nullable), timestamps
+- lessons : id, course_id (FK), title, content (text), video_url (nullable, lien YouTube),
+  pdf_path (nullable, disque privé), pdf_name (nullable), position (int), duration_minutes (nullable), timestamps
 - enrollments : id, user_id, course_id, last_lesson_id (nullable, FK lessons nullOnDelete), completed_at
   (nullable), last_accessed_at (nullable), timestamps — unique(user_id, course_id)
 - lesson_completions : id, user_id, lesson_id, timestamps — unique(user_id, lesson_id)
@@ -73,6 +73,9 @@ Clés étrangères avec cascadeOnDelete là où c'est logique.
   si la formation repasse en validation.
 - Ouvrir une leçon enregistre la dernière leçon consultée (bouton « Reprendre l'apprentissage »).
 - video_url : uniquement un lien YouTube valide (watch, embed, shorts, youtu.be).
+- Supports d'une leçon : lien YouTube et/ou fichier PDF (10 Mo max), tous deux facultatifs. Le PDF est
+  rangé sur le disque privé et lu via l'API avec les mêmes droits que le contenu. Ajouter, remplacer ou
+  retirer un PDF compte comme une modification (re-validation d'une formation publiée).
 - Progression = leçons terminées / nombre total de leçons de la formation, en %. À 100 %,
   enrollments.completed_at est rempli et la formation s'affiche « Terminée ».
 - Avis : uniquement par un étudiant inscrit, un seul par formation (modifiable). Note moyenne affichée partout.
@@ -83,11 +86,12 @@ Clés étrangères avec cascadeOnDelete là où c'est logique.
 - Public : GET categories, GET courses (recherche q, filtre category et level, tri, pagination),
   GET courses/{slug} (détail + programme + note moyenne + avis)
 - Étudiant : POST courses/{course}/enroll, GET my/enrollments (avec progression),
-  GET lessons/{lesson}, POST lessons/{lesson}/complete, DELETE lessons/{lesson}/complete,
+  GET lessons/{lesson}, GET lessons/{lesson}/pdf, POST lessons/{lesson}/complete, DELETE lessons/{lesson}/complete,
   POST courses/{course}/reviews, PUT reviews/{review}, DELETE reviews/{review}
 - Formateur : CRUD instructor/courses, POST instructor/courses/{course}/cover (upload),
   POST instructor/courses/{course}/submit, CRUD instructor/courses/{course}/lessons,
-  PUT instructor/courses/{course}/lessons/reorder, GET instructor/courses/{course}/students,
+  PUT instructor/courses/{course}/lessons/reorder, POST/DELETE instructor/courses/{course}/lessons/{lesson}/pdf,
+  GET instructor/courses/{course}/students,
   GET instructor/stats
 - Admin : GET/PUT/DELETE admin/users, CRUD admin/categories, GET admin/courses?status=pending,
   POST admin/courses/{course}/approve, POST admin/courses/{course}/reject, GET admin/stats
@@ -134,13 +138,18 @@ Clés étrangères avec cascadeOnDelete là où c'est logique.
 - 5 catégories, 8 formations réalistes en français (6 published, 1 pending, 1 draft),
   5 à 8 leçons chacune avec un vrai contenu pédagogique de quelques paragraphes.
 - N'invente PAS d'URL YouTube : laisse video_url à null dans les seeders.
+- Chaque formation de démo a une image de couverture originale (pas de logo officiel ni de photo sous droits)
+  et deux leçons ont un aide-mémoire PDF ; fichiers dans backend/database/seeders/assets, copiés par CourseSeeder.
+- Nom affiché de la plateforme : « E-Learning ». Les noms techniques (dossier elearning-pro, dépôt GitHub,
+  base elearning_pro_db) ne changent pas.
 - Des inscriptions, des leçons terminées et des avis variés, pour que les tableaux de bord aient des données.
 
 ## Tests
 - Tests Feature PHPUnit (base de test SQLite en mémoire) : inscription/connexion, compte désactivé,
   permissions par rôle (403), cycle de validation d'une formation, inscription à une formation,
   progression et completed_at, règles des avis, upload de couverture (Storage::fake),
-  re-validation d'une formation publiée modifiée, dernière leçon consultée, dernier admin protégé.
+  re-validation d'une formation publiée modifiée, dernière leçon consultée, dernier admin protégé,
+  support PDF des leçons (upload, type et taille, droits de lecture, suppression des fichiers).
 - Le front doit passer : npm run build et npm run lint sans erreur.
 
 ## Git et GitHub

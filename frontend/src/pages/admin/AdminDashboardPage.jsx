@@ -25,7 +25,7 @@ export default function AdminDashboardPage() {
 
   return (
     <div className="container-page space-y-8 py-8 lg:py-10">
-      <PageHeader title="Tableau de bord" description="Vue d’ensemble de la plateforme E-Learning Pro." />
+      <PageHeader title="Tableau de bord" description="Vue d’ensemble de la plateforme E-Learning." />
       {error ? <ErrorState message={error.message} onRetry={reload} /> : <Dashboard stats={data.data} />}
     </div>
   )

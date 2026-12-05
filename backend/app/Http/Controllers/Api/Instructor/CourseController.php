@@ -8,6 +8,7 @@ use App\Http\Requests\Instructor\CoverRequest;
 use App\Http\Resources\CourseResource;
 use App\Http\Resources\ReviewResource;
 use App\Models\Course;
+use App\Models\Lesson;
 use App\Models\LessonCompletion;
 use App\Services\ProgressService;
 use Illuminate\Http\JsonResponse;
@@ -98,6 +99,10 @@ class CourseController extends Controller
         if ($course->cover_image) {
             Storage::disk('public')->delete($course->cover_image);
         }
+
+        // Pareil pour les PDF des leçons (les lignes de la base partent en cascade, pas les fichiers)
+        $pdfPaths = $course->lessons()->whereNotNull('pdf_path')->pluck('pdf_path')->all();
+        Storage::disk(Lesson::PDF_DISK)->delete($pdfPaths);
 
         $course->delete(); // les leçons, inscriptions et avis partent en cascade
 

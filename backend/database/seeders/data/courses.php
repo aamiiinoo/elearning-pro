@@ -5,8 +5,9 @@
 | Contenu des formations de démonstration
 |--------------------------------------------------------------------------
 | Chaque formation contient : titre, catégorie (slug), formateur (email),
-| niveau, statut, description et une liste de leçons.
-| Chaque leçon : titre, durée en minutes, et paragraphes du contenu.
+| niveau, statut, description, image de couverture (cover) et une liste de leçons.
+| Chaque leçon : titre, durée en minutes, paragraphes du contenu et, parfois, un PDF (pdf).
+| Les images et les PDF sont des créations originales rangées dans database/seeders/assets.
 | Les paragraphes sont joints par une ligne vide dans le seeder.
 */
 
@@ -15,6 +16,7 @@ return [
     // ------------------------------------------------------------------
     [
         'title' => 'Les bases du HTML et du CSS',
+        'cover' => 'html-css.jpg', // image de couverture (database/seeders/assets/covers)
         'category' => 'developpement-web',
         'instructor' => 'formateur@elearning.test',
         'level' => 'beginner',
@@ -23,6 +25,7 @@ return [
         'lessons' => [
             [
                 'title' => 'Comment fonctionne une page web',
+                'pdf' => 'aide-memoire-html-css.pdf', // support PDF (database/seeders/assets/pdfs)
                 'duration' => 10,
                 'paragraphs' => [
                     'Quand vous tapez une adresse dans votre navigateur, celui-ci envoie une requête HTTP à un serveur. Le serveur répond avec un fichier texte écrit en HTML. Le navigateur lit ce fichier de haut en bas et construit ce qu’on appelle le DOM (Document Object Model) : une représentation en arbre de tous les éléments de la page.',
@@ -81,6 +84,7 @@ return [
     // ------------------------------------------------------------------
     [
         'title' => 'JavaScript moderne pour débutants',
+        'cover' => 'javascript.jpg', // image de couverture (database/seeders/assets/covers)
         'category' => 'developpement-web',
         'instructor' => 'formateur@elearning.test',
         'level' => 'beginner',
@@ -89,6 +93,7 @@ return [
         'lessons' => [
             [
                 'title' => 'Variables et types de données',
+                'pdf' => 'aide-memoire-javascript.pdf', // support PDF (database/seeders/assets/pdfs)
                 'duration' => 15,
                 'paragraphs' => [
                     'Une variable est une boîte nommée qui contient une valeur. En JavaScript moderne, on déclare une variable avec const quand sa valeur ne sera pas réassignée, et avec let dans le cas contraire. L’ancien mot-clé var est à éviter, car sa portée est source de bugs difficiles à trouver.',
@@ -147,6 +152,7 @@ return [
     // ------------------------------------------------------------------
     [
         'title' => 'Créer une API REST avec Laravel',
+        'cover' => 'laravel-api.jpg', // image de couverture (database/seeders/assets/covers)
         'category' => 'developpement-web',
         'instructor' => 'formateur@elearning.test',
         'level' => 'intermediate',
@@ -213,6 +219,7 @@ return [
     // ------------------------------------------------------------------
     [
         'title' => 'React : construire des interfaces dynamiques',
+        'cover' => 'react.jpg', // image de couverture (database/seeders/assets/covers)
         'category' => 'developpement-web',
         'instructor' => 'formateur@elearning.test',
         'level' => 'intermediate',
@@ -270,6 +277,7 @@ return [
     // ------------------------------------------------------------------
     [
         'title' => 'Introduction à l’analyse de données avec Python',
+        'cover' => 'python-data.jpg', // image de couverture (database/seeders/assets/covers)
         'category' => 'data-science',
         'instructor' => 'sophie.martin@elearning.test',
         'level' => 'beginner',
@@ -336,6 +344,7 @@ return [
     // ------------------------------------------------------------------
     [
         'title' => 'Gestion de projet agile avec Scrum',
+        'cover' => 'scrum.jpg', // image de couverture (database/seeders/assets/covers)
         'category' => 'gestion-de-projet',
         'instructor' => 'sophie.martin@elearning.test',
         'level' => 'intermediate',
@@ -393,6 +402,7 @@ return [
     // ------------------------------------------------------------------
     [
         'title' => 'Les fondamentaux du design d’interface',
+        'cover' => 'ui-design.jpg', // image de couverture (database/seeders/assets/covers)
         'category' => 'design-et-ux',
         'instructor' => 'nadia.bennani@elearning.test',
         'level' => 'beginner',
@@ -450,6 +460,7 @@ return [
     // ------------------------------------------------------------------
     [
         'title' => 'Stratégie de contenu sur les réseaux sociaux',
+        'cover' => 'social-media.jpg', // image de couverture (database/seeders/assets/covers)
         'category' => 'marketing-digital',
         'instructor' => 'nadia.bennani@elearning.test',
         'level' => 'beginner',

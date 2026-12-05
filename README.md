@@ -1,4 +1,4 @@
-# E-Learning Pro
+# E-Learning
 
 Plateforme de formation en ligne complète : des **formateurs** créent des formations découpées en leçons, un **administrateur** les valide avant publication, et des **étudiants** s'inscrivent, suivent les leçons, voient leur progression et laissent des avis.
 
@@ -31,11 +31,11 @@ Projet universitaire full-stack : une **API REST Laravel 13** et une **applicati
 
 ## 1. Présentation et objectifs
 
-E-Learning Pro répond à un besoin simple : **apprendre en ligne à son rythme, avec un contenu vérifié**.
+E-Learning répond à un besoin simple : **apprendre en ligne à son rythme, avec un contenu vérifié**.
 
 Objectifs de l'application :
 
-- permettre à un formateur de **publier une formation structurée** (leçons ordonnées, vidéo YouTube facultative, durée estimée) ;
+- permettre à un formateur de **publier une formation structurée** (leçons ordonnées, vidéo YouTube et/ou support PDF facultatifs, durée estimée) ;
 - garantir la **qualité du catalogue** grâce à une validation par un administrateur avant publication ;
 - permettre à un étudiant de **suivre sa progression** leçon après leçon, enregistrée en base de données ;
 - donner à chaque rôle **son propre espace** (tableau de bord, menu, permissions), avec une sécurité vérifiée côté serveur.
@@ -55,7 +55,7 @@ Le périmètre est volontairement limité à un projet de classe : pas de paieme
 ### Étudiant
 - **Tableau de bord** : formations en cours et terminées, progression globale, **dernière formation consultée** avec le bouton « Reprendre l'apprentissage ».
 - **Mes formations** : cartes avec image, titre, formateur, barre de progression, statut et bouton pour continuer.
-- **Lecteur de leçon** : programme dans une barre latérale (leçons terminées cochées), vidéo YouTube intégrée si disponible, contenu, bouton « Marquer comme terminée », leçon précédente / suivante, indicateur de progression.
+- **Lecteur de leçon** : programme dans une barre latérale (leçons terminées cochées), vidéo YouTube intégrée si disponible, support PDF à lire dans la page ou à télécharger, contenu, bouton « Marquer comme terminée », leçon précédente / suivante, indicateur de progression.
 - Progression = leçons terminées / nombre de leçons. À 100 %, la formation est marquée **« Terminée »** (date enregistrée).
 - Un avis par formation suivie (note de 1 à 5 + commentaire), modifiable et supprimable.
 - Profil : nom, e-mail et changement du mot de passe (le mot de passe actuel est demandé).
@@ -63,7 +63,7 @@ Le périmètre est volontairement limité à un projet de classe : pas de paieme
 ### Formateur
 - **Tableau de bord** : formations créées, formations publiées, étudiants inscrits, note moyenne, graphique des inscriptions par mois.
 - **Mes formations** avec leur statut (brouillon, en attente, publiée, refusée) et suppression avec confirmation.
-- **Éditeur de formation** : titre, description, catégorie, niveau, image de couverture avec aperçu, leçons (ajout, modification, suppression, ordre avec des flèches), vidéo YouTube facultative, durée estimée, envoi en validation, affichage du motif de refus.
+- **Éditeur de formation** : titre, description, catégorie, niveau, image de couverture avec aperçu, leçons (ajout, modification, suppression, ordre avec des flèches), supports facultatifs (lien YouTube et/ou fichier PDF de 10 Mo max), durée estimée, envoi en validation, affichage du motif de refus.
 - **Inscrits et progression** de chaque formation (pourcentage, formations terminées) et **avis** des étudiants.
 - Le formateur n'agit que sur **ses** formations (sinon 403).
 
@@ -99,7 +99,7 @@ flowchart LR
     F([Formateur])
     A([Administrateur])
 
-    subgraph P["Plateforme E-Learning Pro"]
+    subgraph P["Plateforme E-Learning"]
         UC1[Parcourir le catalogue]
         UC2[Voir le détail d'une formation]
         UC3[Créer un compte / se connecter]
@@ -228,7 +228,7 @@ elearning-pro/
 | `users` | Comptes | `role` (admin, instructor, student), `is_active`, e-mail unique, mot de passe haché |
 | `categories` | Catégories | `slug` unique |
 | `courses` | Formations | `instructor_id`, `category_id`, `slug` unique, `level`, `status` (index), `rejection_reason`, `cover_image` |
-| `lessons` | Leçons | `course_id`, `position` (ordre), `video_url`, `duration_minutes` |
+| `lessons` | Leçons | `course_id`, `position` (ordre), `video_url`, `pdf_path` et `pdf_name` (support PDF privé), `duration_minutes` |
 | `enrollments` | Inscriptions | unique(`user_id`, `course_id`), `completed_at`, `last_lesson_id`, `last_accessed_at` |
 | `lesson_completions` | Leçons terminées | unique(`user_id`, `lesson_id`) |
 | `reviews` | Avis | unique(`user_id`, `course_id`), `rating` de 1 à 5 |
@@ -281,6 +281,8 @@ erDiagram
         string title
         text content
         string video_url
+        string pdf_path
+        string pdf_name
         int position
         int duration_minutes
     }
@@ -346,6 +348,7 @@ classDiagram
         +string title
         +string content
         +string video_url
+        +string pdf_path
         +int position
         +course() BelongsTo
     }
@@ -476,7 +479,7 @@ Mot de passe pour **tous** les comptes : `password`. En développement (`npm run
 
 Autres comptes : formatrices `sophie.martin@elearning.test` et `nadia.bennani@elearning.test` (une formation en brouillon), et 8 étudiants (`omar.tazi@`, `lina.haddad@`, `hamza.ouali@`, `chloe.dubois@`, `mehdi.alaoui@`, `imane.berrada@`, `lucas.bernard@`, `salma.kettani@` + `elearning.test`). Soit **3 formateurs et 9 étudiants**.
 
-Les données comprennent 5 catégories, 8 formations en français (6 publiées, 1 en attente, 1 brouillon) de 5 à 6 leçons au vrai contenu pédagogique, 29 inscriptions avec des progressions variées et 14 avis. Aucun lien YouTube n'est inventé : les leçons de démo n'ont pas de vidéo.
+Les données comprennent 5 catégories, 8 formations en français (6 publiées, 1 en attente, 1 brouillon) de 5 à 6 leçons au vrai contenu pédagogique, 29 inscriptions avec des progressions variées et 14 avis. Chaque formation a une **image de couverture originale** et deux leçons ont un **aide-mémoire PDF** (HTML/CSS et JavaScript) : ces fichiers sont rangés dans `backend/database/seeders/assets/` et copiés sur les disques par le seeder. Aucun lien YouTube n'est inventé : les leçons de démo n'ont pas de vidéo.
 
 ---
 
@@ -511,6 +514,7 @@ Format des réponses : `{ "data": ... }` pour les ressources, `{ "message": "...
 | POST | `/courses/{id}/enroll` | S'inscrire à une formation publiée |
 | GET | `/my/enrollments` | Mes formations avec progression et dernière leçon ouverte |
 | GET | `/lessons/{id}` | Contenu d'une leçon (inscrit, formateur propriétaire ou admin) + programme + navigation |
+| GET | `/lessons/{id}/pdf` | Fichier PDF de la leçon (mêmes droits que le contenu) |
 | POST | `/lessons/{id}/complete` | Marquer la leçon comme terminée |
 | DELETE | `/lessons/{id}/complete` | Annuler |
 | POST | `/courses/{id}/reviews` | Laisser un avis (un seul par formation) |
@@ -529,6 +533,7 @@ Format des réponses : `{ "data": ... }` pour les ressources, `{ "message": "...
 | GET, POST | `/instructor/courses/{id}/lessons` | Leçons / ajouter une leçon |
 | PUT, DELETE | `/instructor/courses/{id}/lessons/{lessonId}` | Modifier / supprimer une leçon |
 | PUT | `/instructor/courses/{id}/lessons/reorder` | Nouvel ordre : `{ "lessons": [ids] }` |
+| POST, DELETE | `/instructor/courses/{id}/lessons/{lessonId}/pdf` | Ajouter ou remplacer (`pdf` : PDF, 10 Mo max) / retirer le support PDF |
 | GET | `/instructor/stats` | Statistiques du formateur |
 
 ### Administrateur (préfixe `/admin`)
@@ -620,7 +625,8 @@ La sécurité est vérifiée **côté serveur** ; le frontend ne fait que guider
 | XSS | React échappe tout le texte affiché ; aucun HTML saisi n'est injecté dans la page (`dangerouslySetInnerHTML` n'est jamais utilisé) |
 | Force brute | **Rate limiting** : 10 tentatives par minute sur `login` et `register` (429), 120 requêtes par minute sur le reste de l'API |
 | Appels depuis un autre site | **CORS** restreint à `FRONTEND_URL` (http://localhost:5173) |
-| Fichiers dangereux | Upload : vrai fichier image (`image`), types `jpg, png, webp` vérifiés, 2 Mo maximum, nom de fichier généré par Laravel |
+| Fichiers dangereux | Upload : vrai fichier image (`image`), types `jpg, png, webp` vérifiés, 2 Mo maximum, nom de fichier généré par Laravel. PDF : type lu dans le contenu du fichier (une image renommée en `.pdf` est refusée), 10 Mo maximum |
+| Accès aux PDF | Rangés sur le disque **privé** (`storage/app/private`), jamais accessibles par une URL directe : ils passent par `GET /api/lessons/{id}/pdf`, qui applique la `LessonPolicy` |
 | Liens vidéo | Validation stricte : HTTPS, domaine YouTube et identifiant de vidéo de 11 caractères ; lecture via `youtube-nocookie.com` |
 | Mots de passe | Hachés (bcrypt) par le cast `hashed`, 8 caractères minimum, mot de passe actuel exigé pour le changer |
 | Secrets | Aucun secret dans le code : tout est dans `.env` (non commité) |
@@ -643,7 +649,7 @@ Le token est stocké dans le **`localStorage`** du navigateur. C'est simple, ada
 ## 14. Tests
 
 ```powershell
-# Backend : 79 tests Feature (base SQLite en mémoire, la base MySQL n'est pas touchée)
+# Backend : 88 tests Feature (base SQLite en mémoire, la base MySQL n'est pas touchée)
 cd backend
 php artisan test
 
@@ -653,7 +659,7 @@ npm run lint
 npm run build
 ```
 
-Les tests couvrent : inscription et connexion, compte désactivé, permissions des trois rôles (401 / 403), accès interdit aux ressources d'un autre formateur, cycle de validation d'une formation et retour en validation après modification, accès conservé par les inscrits, inscription à une formation, progression, `completed_at` et dernière leçon ouverte, règles des avis, upload de couverture (`Storage::fake`), validation stricte des liens YouTube, statistiques, activité récente et gestion des utilisateurs.
+Les tests couvrent : inscription et connexion, compte désactivé, permissions des trois rôles (401 / 403), accès interdit aux ressources d'un autre formateur, cycle de validation d'une formation et retour en validation après modification, accès conservé par les inscrits, inscription à une formation, progression, `completed_at` et dernière leçon ouverte, règles des avis, upload de couverture (`Storage::fake`), support PDF des leçons (upload, remplacement, type et taille, droits de lecture, suppression des fichiers), validation stricte des liens YouTube, statistiques, activité récente et gestion des utilisateurs.
 
 ---
 
@@ -671,9 +677,9 @@ Les tests couvrent : inscription et connexion, compte désactivé, permissions d
 |---|---|
 | ![Mes formations](docs/screenshots/mes-formations.png) | ![Éditeur](docs/screenshots/editeur-formation.png) |
 
-| Tableau de bord (admin) |
-|---|
-| ![Tableau de bord admin](docs/screenshots/dashboard-admin.png) |
+| Formulaire d'une leçon (lien YouTube et/ou PDF) | Tableau de bord (admin) |
+|---|---|
+| ![Formulaire d'une leçon](docs/screenshots/formulaire-lecon.png) | ![Tableau de bord admin](docs/screenshots/dashboard-admin.png) |
 
 ---
 
@@ -688,5 +694,7 @@ Les tests couvrent : inscription et connexion, compte désactivé, permissions d
 - Pas de paiement, d'abonnement, de messagerie, de certificats ni de notifications en temps réel.
 - Pas de récupération de mot de passe par e-mail (aucun serveur d'e-mail configuré).
 - Les vidéos sont des liens YouTube intégrés : pas d'hébergement de vidéos. Les données de démo n'ont pas de vidéo (aucun lien inventé).
+- Le PDF se lit dans la page sur ordinateur et tablette ; sur mobile, il se télécharge (la plupart des navigateurs mobiles n'affichent pas un PDF intégré).
+- Si un admin supprime un formateur, ses formations partent en cascade dans la base mais leurs fichiers (images, PDF) restent sur le disque.
 - L'ordre des leçons se change avec des flèches (accessibles au clavier), pas par glisser-déposer.
 - Le token est stocké dans le `localStorage` (voir [Sécurité](#stockage-du-token--choix-et-risques)).

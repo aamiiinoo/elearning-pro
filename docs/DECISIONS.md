@@ -56,7 +56,7 @@ Chaque ligne : la décision, puis la raison.
 - **Page 403 dédiée** quand un utilisateur connecté ouvre une page d'un autre rôle (au lieu d'une redirection silencieuse).
 - **Dossiers `routes/` (ProtectedRoute, GuestRoute) et `pages/auth/` (connexion, inscription)** : organisation demandée par le nouveau cahier des charges.
 - **lucide-react pour les icônes**, derrière le component `Icon` (une seule bibliothèque d'icônes, cohérente) ; autorisée par le nouveau cahier des charges.
-- **Design inspiré de la référence visuelle, sans copier la marque** : titres en Fraunces (serif), fond crème #FAF8F4, accents orange et jaune, boutons « pilule », illustration SVG originale. Nom, logo et textes restent ceux d'E-Learning Pro.
+- **Design inspiré de la référence visuelle, sans copier la marque** : titres en Fraunces (serif), fond crème #FAF8F4, accents orange et jaune, boutons « pilule », illustration SVG originale. Nom, logo et textes restent ceux d'E-Learning.
 - **Graphique des inscriptions d'utilisateurs retiré du tableau de bord admin** au profit de l'activité récente : moins de graphiques redondants.
 - **Activité récente limitée à 5 événements** (nouveaux comptes, inscriptions, avis, soumissions) : la carte garde la hauteur du graphique voisin.
 - **Le seeder ne crée jamais de dates futures** (`notInFuture()`) : sinon l'activité affichait « dans 24 heures ».
@@ -64,3 +64,17 @@ Chaque ligne : la décision, puis la raison.
 - **Protection du dernier admin actif** : impossible de le rétrograder, le désactiver ou le supprimer (422).
 - **Avis visibles par le formateur** sur la page « Inscrits » de sa formation.
 - **Hors périmètre volontaire** : paiements, abonnements, certificats, chat, gamification, temps réel.
+
+## Évolutions demandées après les tests du propriétaire
+
+- **Nom affiché « E-Learning » (sans « Pro »)** : seulement le nom visible (logo, titres, textes, documentation). Le dossier `elearning-pro`, le dépôt GitHub et la base `elearning_pro_db` gardent leur nom pour ne pas casser l'installation.
+- **Support PDF par leçon, en plus du lien YouTube** (l'un, l'autre ou les deux) : colonnes `pdf_path` et `pdf_name` sur `lessons`, 10 Mo maximum, type vérifié dans le contenu (`mimes:pdf`).
+- **PDF sur le disque privé `local`** et lus via `GET /api/lessons/{id}/pdf` : même protection que le contenu des leçons (`LessonPolicy`), alors qu'un fichier du disque `public` serait lisible par tout le monde.
+- **Lecture du PDF côté React avec axios en `blob` + `URL.createObjectURL`** : un lien `<a href>` n'enverrait pas le token Bearer. « Lire ici » seulement à partir de la tablette (peu de navigateurs mobiles affichent un PDF intégré), « Télécharger » partout.
+- **Envoi du PDF après l'enregistrement de la leçon** (deux requêtes : JSON puis FormData) : le PDF a besoin de l'identifiant de la leçon, et le reste de l'API des leçons reste en JSON simple.
+- **Ajouter, remplacer ou retirer un PDF compte comme une modification du contenu** : une formation publiée repasse en validation.
+- **Fichiers supprimés du disque** quand on remplace ou retire un PDF, supprime une leçon ou une formation.
+- **Images de couverture des 8 formations de démo créées en HTML/CSS puis converties en JPG 1280 × 720** (Edge sans interface) : créations originales aux couleurs du site, sans logo officiel ni photo soumise à des droits.
+- **Deux aide-mémoires PDF de démonstration** (HTML/CSS et JavaScript) écrits pour le projet et attachés à la première leçon de ces formations : la fonctionnalité est visible dès `migrate:fresh --seed`.
+- **Fichiers de démo dans `database/seeders/assets/`** (versionnés) et copiés sur les disques par `CourseSeeder` : `storage/` n'est pas versionné.
+- **Prop `size="lg"` sur le component Modal** pour le formulaire de leçon, plus large, sans changer les autres fenêtres.

@@ -41,7 +41,7 @@ export default function RegisterPage() {
     setErrors({})
     try {
       const user = await register(form)
-      toast.success('Bienvenue sur E-Learning Pro !')
+      toast.success('Bienvenue sur E-Learning !')
       navigate(user.role === 'instructor' ? homePathFor(user) : '/courses', { replace: true })
     } catch (error) {
       setErrors(getFieldErrors(error))

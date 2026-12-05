@@ -76,7 +76,7 @@ export default function LessonManager({ courseId, onChange }) {
         <EmptyState
           icon="file-text"
           title="Aucune leçon pour le moment"
-          description="Ajoutez votre première leçon : un titre, un contenu et, si vous le souhaitez, une vidéo YouTube."
+          description="Ajoutez votre première leçon : un titre, un contenu et, si vous le souhaitez, une vidéo YouTube et/ou un fichier PDF."
         />
       ) : (
         <ol className="divide-y divide-border rounded-xl border border-border">
@@ -92,6 +92,11 @@ export default function LessonManager({ courseId, onChange }) {
                   {lesson.video_url && (
                     <span className="flex items-center gap-1">
                       <Icon name="play-circle" className="size-3.5" /> Vidéo
+                    </span>
+                  )}
+                  {lesson.has_pdf && (
+                    <span className="flex items-center gap-1">
+                      <Icon name="file-text" className="size-3.5" /> PDF
                     </span>
                   )}
                 </p>

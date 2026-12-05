@@ -4,6 +4,7 @@ import toast from 'react-hot-toast'
 import api from '../../api/axios'
 import { EmptyState, ErrorState, PageLoader, Spinner } from '../../components/Feedback'
 import Icon from '../../components/Icon'
+import LessonPdf from '../../components/LessonPdf'
 import ProgressBar from '../../components/ProgressBar'
 import { useApi } from '../../hooks/useApi'
 import { useDocumentTitle } from '../../hooks/useDocumentTitle'
@@ -137,6 +138,9 @@ export default function LessonPage() {
               />
             </div>
           )}
+
+          {/* Support PDF (seulement si le formateur en a ajouté un). key : on repart de zéro à chaque leçon */}
+          {lesson.has_pdf && <LessonPdf key={lesson.id} lessonId={lesson.id} fileName={lesson.pdf_name} />}
 
           <div className="card mt-6 space-y-4 p-6 leading-relaxed text-slate-700 sm:p-8 sm:text-[17px]">
             {paragraphs.map((paragraph, i) => (

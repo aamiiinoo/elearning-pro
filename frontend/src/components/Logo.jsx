@@ -9,7 +9,8 @@ export default function Logo({ onClick }) {
         <Icon name="graduation-cap" className="size-5" />
       </span>
       <span className="font-display text-xl font-bold tracking-tight">
-        E-Learning <span className="text-primary">Pro</span>
+        {/* Nom de la plateforme : « Learning » en couleur principale */}
+        E-<span className="text-primary">Learning</span>
       </span>
     </Link>
   )
