@@ -13,7 +13,7 @@ Une case cochée = phase terminée, vérifiée (tests/build), commitée et pouss
 - [x] 8. Frontend : Vite + React + Tailwind + Router + axios + AuthContext + layout
 - [x] 9. Pages publiques
 - [x] 10. Pages étudiant
-- [ ] 11. Pages formateur
+- [x] 11. Pages formateur
 - [ ] 12. Pages admin
 - [ ] 13. Finitions : responsive, accessibilité, états vides et erreurs, cohérence visuelle
 - [ ] 14. Documentation

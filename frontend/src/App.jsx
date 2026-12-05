@@ -1,6 +1,10 @@
 import { Route, Routes } from 'react-router'
 import GuestRoute from './components/GuestRoute'
 import ProtectedRoute from './components/ProtectedRoute'
+import CourseEditorPage from './pages/instructor/CourseEditorPage'
+import CourseStudentsPage from './pages/instructor/CourseStudentsPage'
+import InstructorCoursesPage from './pages/instructor/InstructorCoursesPage'
+import InstructorDashboardPage from './pages/instructor/InstructorDashboardPage'
 import LessonPage from './pages/student/LessonPage'
 import MyCoursesPage from './pages/student/MyCoursesPage'
 import ProfilePage from './pages/student/ProfilePage'
@@ -39,6 +43,15 @@ export default function App() {
         {/* ----- Espace étudiant ----- */}
         <Route element={<ProtectedRoute roles={['student']} />}>
           <Route path="/my-courses" element={<MyCoursesPage />} />
+        </Route>
+
+        {/* ----- Espace formateur ----- */}
+        <Route element={<ProtectedRoute roles={['instructor']} />}>
+          <Route path="/instructor" element={<InstructorDashboardPage />} />
+          <Route path="/instructor/courses" element={<InstructorCoursesPage />} />
+          <Route path="/instructor/courses/new" element={<CourseEditorPage />} />
+          <Route path="/instructor/courses/:id/edit" element={<CourseEditorPage />} />
+          <Route path="/instructor/courses/:id/students" element={<CourseStudentsPage />} />
         </Route>
 
         {/* Toute autre URL : page 404 */}
