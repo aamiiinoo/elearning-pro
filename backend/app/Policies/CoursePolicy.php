@@ -13,14 +13,17 @@ use Illuminate\Auth\Access\Response;
  */
 class CoursePolicy
 {
-    /** Voir la page d'une formation : publiée, ou bien propriétaire / admin (aperçu). */
+    /**
+     * Voir la page d'une formation : publiée, ou bien propriétaire / admin (aperçu),
+     * ou étudiant déjà inscrit (la formation peut être repassée en validation après une modification).
+     */
     public function view(?User $user, Course $course): bool
     {
         if ($course->isPublished()) {
             return true;
         }
 
-        return $user !== null && ($this->owns($user, $course) || $user->isAdmin());
+        return $user !== null && ($this->owns($user, $course) || $user->isAdmin() || $user->isEnrolledIn($course));
     }
 
     /** Gérer la formation (éditeur, leçons, inscrits) : seulement le propriétaire. */
@@ -31,18 +34,13 @@ class CoursePolicy
             : Response::deny('Cette formation ne vous appartient pas.');
     }
 
-    /** Modifier : propriétaire, et pas pendant la validation par l'admin. */
+    /**
+     * Modifier : seulement le propriétaire, quel que soit le statut.
+     * Une formation en attente reste modifiable : l'admin examine toujours la dernière version.
+     */
     public function update(User $user, Course $course): Response
     {
-        if (! $this->owns($user, $course)) {
-            return Response::deny('Cette formation ne vous appartient pas.');
-        }
-
-        if ($course->status === Course::STATUS_PENDING) {
-            return Response::deny('Cette formation est en cours de validation : elle ne peut pas être modifiée pour le moment.');
-        }
-
-        return Response::allow();
+        return $this->manage($user, $course);
     }
 
     /** Supprimer : seulement le propriétaire. */

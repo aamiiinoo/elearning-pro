@@ -74,6 +74,23 @@ class EnrollmentProgressTest extends TestCase
             ->assertJsonCount(3, 'course.lessons');
     }
 
+    public function test_the_last_opened_lesson_is_remembered_for_the_dashboard(): void
+    {
+        $course = $this->courseWithLessons(2);
+        $student = User::factory()->create();
+        Enrollment::factory()->create(['user_id' => $student->id, 'course_id' => $course->id]);
+        $second = $course->lessons()->where('position', 2)->first();
+        Sanctum::actingAs($student);
+
+        $this->getJson("/api/lessons/{$second->id}")->assertOk();
+
+        // « Reprendre l'apprentissage » renverra l'étudiant sur cette leçon
+        $this->getJson('/api/my/enrollments')
+            ->assertOk()
+            ->assertJsonPath('data.0.last_lesson_id', $second->id)
+            ->assertJsonPath('data.0.last_accessed_at', fn ($date) => $date !== null);
+    }
+
     public function test_progress_and_completed_at_are_updated(): void
     {
         $course = $this->courseWithLessons(2);

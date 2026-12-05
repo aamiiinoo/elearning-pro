@@ -27,6 +27,9 @@ class EnrollmentResource extends JsonResource
             'enrolled_at' => $this->created_at?->toIso8601String(),
             'completed_at' => $this->completed_at?->toIso8601String(),
             'is_completed' => $this->completed_at !== null,
+            // Dernière leçon ouverte (null si l'étudiant n'a encore rien ouvert)
+            'last_lesson_id' => $this->last_lesson_id,
+            'last_accessed_at' => $this->last_accessed_at?->toIso8601String(),
             'progress' => $this->progress,
             'course' => new CourseResource($this->whenLoaded('course')),
         ];

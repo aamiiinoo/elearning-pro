@@ -51,6 +51,15 @@ class UserController extends Controller
             ], 422);
         }
 
+        // On ne retire jamais le dernier administrateur actif (rôle changé ou compte désactivé)
+        $losesAdminAccess = ($request->has('role') && $request->role !== User::ROLE_ADMIN)
+            || ($request->has('is_active') && ! $request->boolean('is_active'));
+        if ($losesAdminAccess && $this->isLastActiveAdmin($user)) {
+            return response()->json([
+                'message' => 'Impossible : la plateforme doit garder au moins un administrateur actif.',
+            ], 422);
+        }
+
         // Un formateur qui possède des formations doit rester formateur
         if ($request->has('role') && $request->role !== User::ROLE_INSTRUCTOR && $user->courses()->exists()) {
             return response()->json([
@@ -78,6 +87,12 @@ class UserController extends Controller
             return response()->json(['message' => 'Vous ne pouvez pas supprimer votre propre compte.'], 422);
         }
 
+        if ($this->isLastActiveAdmin($user)) {
+            return response()->json([
+                'message' => 'Impossible : la plateforme doit garder au moins un administrateur actif.',
+            ], 422);
+        }
+
         // Supprime les images de couverture de ses formations (les lignes partent en cascade)
         $covers = $user->courses()->whereNotNull('cover_image')->pluck('cover_image')->all();
         Storage::disk('public')->delete($covers);
@@ -86,5 +101,15 @@ class UserController extends Controller
         $user->delete();
 
         return response()->json(['message' => 'Utilisateur supprimé.']);
+    }
+
+    /** Vrai si cet utilisateur est le seul administrateur actif de la plateforme. */
+    private function isLastActiveAdmin(User $user): bool
+    {
+        if (! $user->isAdmin() || ! $user->is_active) {
+            return false;
+        }
+
+        return User::where('role', User::ROLE_ADMIN)->where('is_active', true)->count() <= 1;
     }
 }

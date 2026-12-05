@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Instructor\CourseRequest;
 use App\Http\Requests\Instructor\CoverRequest;
 use App\Http\Resources\CourseResource;
+use App\Http\Resources\ReviewResource;
 use App\Models\Course;
 use App\Models\LessonCompletion;
 use App\Services\ProgressService;
@@ -72,10 +73,18 @@ class CourseController extends Controller
     {
         Gate::authorize('update', $course);
 
-        $course->update($request->validated());
+        // fill() prépare les changements sans les enregistrer : isDirty() dit si quelque chose a vraiment changé
+        $course->fill($request->validated());
+        $contentChanged = $course->isDirty(['title', 'description', 'category_id', 'level']);
+        $course->save();
+
+        // Formation publiée dont le contenu change : retour en validation
+        $backToReview = $contentChanged && $course->sendBackToReviewIfPublished();
 
         return response()->json([
-            'message' => 'Formation mise à jour.',
+            'message' => $backToReview
+                ? 'Formation mise à jour. Elle repasse en validation avant de revenir dans le catalogue.'
+                : 'Formation mise à jour.',
             'data' => new CourseResource($course->load('category')),
         ]);
     }
@@ -159,6 +168,9 @@ class CourseController extends Controller
             ->selectRaw('lesson_completions.user_id, COUNT(*) as total')
             ->pluck('total', 'lesson_completions.user_id');
 
+        // Les avis laissés sur cette formation (le formateur peut les consulter ici)
+        $reviews = $course->reviews()->with('user:id,name')->latest()->get();
+
         $data = $enrollments->map(fn ($enrollment) => [
             'id' => $enrollment->id,
             'user' => [
@@ -177,6 +189,7 @@ class CourseController extends Controller
                 'course' => ['id' => $course->id, 'title' => $course->title, 'slug' => $course->slug],
                 'total_lessons' => $totalLessons,
             ],
+            'reviews' => ReviewResource::collection($reviews),
         ]);
     }
 }

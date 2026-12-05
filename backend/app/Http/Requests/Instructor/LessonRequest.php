@@ -16,8 +16,12 @@ class LessonRequest extends FormRequest
         return [
             'title' => ['required', 'string', 'min:3', 'max:255'],
             'content' => ['required', 'string', 'min:10'],
-            // Lien YouTube facultatif (youtube.com/watch?v=..., youtu.be/..., youtube.com/embed/...)
-            'video_url' => ['nullable', 'url', 'max:255', 'regex:/^https?:\/\/(www\.)?(youtube\.com|youtu\.be)\/.+/i'],
+            // Lien YouTube facultatif, validé strictement : HTTPS, domaine YouTube et identifiant de 11 caractères.
+            // Formes acceptées : youtube.com/watch?v=ID, youtu.be/ID, youtube.com/embed/ID, youtube.com/shorts/ID
+            'video_url' => [
+                'nullable', 'url', 'max:255',
+                'regex:/^https:\/\/(www\.|m\.)?(youtube\.com\/(watch\?v=|embed\/|shorts\/)|youtu\.be\/)[A-Za-z0-9_-]{11}([?&#][^\s]*)?$/',
+            ],
             'duration_minutes' => ['nullable', 'integer', 'min:1', 'max:600'],
         ];
     }
@@ -26,7 +30,7 @@ class LessonRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'video_url.regex' => 'Le lien de la vidéo doit être une adresse YouTube (youtube.com ou youtu.be).',
+            'video_url.regex' => 'Le lien doit être une vidéo YouTube valide, par exemple https://www.youtube.com/watch?v=XXXXXXXXXXX.',
         ];
     }
 }

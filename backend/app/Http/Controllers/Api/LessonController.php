@@ -39,7 +39,13 @@ class LessonController extends Controller
 
         // Position de la leçon courante dans la liste, pour trouver ses voisines
         $index = $lessons->search(fn ($item) => $item->id === $lesson->id);
-        $isEnrolled = Enrollment::where('user_id', $user->id)->where('course_id', $course->id)->exists();
+        $enrollment = Enrollment::where('user_id', $user->id)->where('course_id', $course->id)->first();
+        $isEnrolled = $enrollment !== null;
+
+        // On retient la dernière leçon ouverte : le tableau de bord étudiant propose de la reprendre
+        if ($enrollment) {
+            $enrollment->update(['last_lesson_id' => $lesson->id, 'last_accessed_at' => now()]);
+        }
 
         return response()->json([
             'data' => new LessonResource($lesson),

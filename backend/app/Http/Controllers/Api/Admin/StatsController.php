@@ -80,7 +80,51 @@ class StatsController extends Controller
                 ),
                 'top_courses' => $topCourses,
                 'courses_by_category' => $byCategory,
+                'recent_activity' => $this->recentActivity(),
             ],
         ]);
+    }
+
+    /**
+     * Les 8 derniers événements de la plateforme, du plus récent au plus ancien.
+     * On prend les 5 derniers de chaque type, on les mélange, on trie par date et on garde les 8 premiers.
+     */
+    private function recentActivity(): array
+    {
+        $newUsers = User::where('role', '!=', User::ROLE_ADMIN)->latest()->limit(5)->get()
+            ->map(fn ($user) => [
+                'type' => 'user',
+                'text' => $user->name.' a créé un compte '.($user->isInstructor() ? 'formateur' : 'étudiant'),
+                'date' => $user->created_at,
+            ]);
+
+        $enrollments = Enrollment::with(['user:id,name', 'course:id,title'])->latest()->limit(5)->get()
+            ->map(fn ($enrollment) => [
+                'type' => 'enrollment',
+                'text' => $enrollment->user->name.' s’est inscrit à « '.$enrollment->course->title.' »',
+                'date' => $enrollment->created_at,
+            ]);
+
+        $reviews = Review::with(['user:id,name', 'course:id,title'])->latest()->limit(5)->get()
+            ->map(fn ($review) => [
+                'type' => 'review',
+                'text' => $review->user->name.' a donné '.$review->rating.'/5 à « '.$review->course->title.' »',
+                'date' => $review->created_at,
+            ]);
+
+        $submissions = Course::where('status', Course::STATUS_PENDING)->with('instructor:id,name')
+            ->latest('updated_at')->limit(5)->get()
+            ->map(fn ($course) => [
+                'type' => 'submission',
+                'text' => $course->instructor->name.' a envoyé « '.$course->title.' » en validation',
+                'date' => $course->updated_at,
+            ]);
+
+        return $newUsers->concat($enrollments)->concat($reviews)->concat($submissions)
+            ->sortByDesc('date')
+            ->take(8)
+            ->map(fn ($item) => [...$item, 'date' => $item['date']->toIso8601String()])
+            ->values()
+            ->all();
     }
 }

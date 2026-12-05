@@ -47,7 +47,7 @@ class LessonController extends Controller
         $this->progress->syncCourse($course);
 
         return response()->json([
-            'message' => 'Leçon ajoutée.',
+            'message' => $this->message('Leçon ajoutée.', $course->sendBackToReviewIfPublished()),
             'data' => new LessonResource($lesson),
         ], 201);
     }
@@ -57,10 +57,14 @@ class LessonController extends Controller
     {
         Gate::authorize('update', $course);
 
-        $lesson->update($request->validated());
+        $lesson->fill($request->validated());
+        $changed = $lesson->isDirty(); // vrai seulement si un champ a réellement changé
+        $lesson->save();
+
+        $backToReview = $changed && $course->sendBackToReviewIfPublished();
 
         return response()->json([
-            'message' => 'Leçon mise à jour.',
+            'message' => $this->message('Leçon mise à jour.', $backToReview),
             'data' => new LessonResource($lesson),
         ]);
     }
@@ -81,7 +85,17 @@ class LessonController extends Controller
 
         $this->progress->syncCourse($course);
 
-        return response()->json(['message' => 'Leçon supprimée.']);
+        return response()->json([
+            'message' => $this->message('Leçon supprimée.', $course->sendBackToReviewIfPublished()),
+        ]);
+    }
+
+    /** Ajoute une précision au message quand la formation vient de repasser en validation. */
+    private function message(string $text, bool $backToReview): string
+    {
+        return $backToReview
+            ? $text.' La formation repasse en validation avant de revenir dans le catalogue.'
+            : $text;
     }
 
     /** PUT /api/instructor/courses/{course}/lessons/reorder  { "lessons": [ids dans l'ordre] } */

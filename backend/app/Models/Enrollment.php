@@ -10,12 +10,13 @@ class Enrollment extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['user_id', 'course_id', 'completed_at'];
+    protected $fillable = ['user_id', 'course_id', 'completed_at', 'last_lesson_id', 'last_accessed_at'];
 
     protected function casts(): array
     {
         return [
             'completed_at' => 'datetime',
+            'last_accessed_at' => 'datetime', // date de la dernière leçon ouverte
         ];
     }
 

@@ -110,6 +110,22 @@ class Course extends Model
         return $this->status === self::STATUS_PUBLISHED;
     }
 
+    /**
+     * Règle métier : quand le contenu d'une formation PUBLIÉE change (infos ou leçons),
+     * elle repasse en validation et quitte le catalogue jusqu'à la décision de l'admin.
+     * Renvoie true si le statut a changé (pour adapter le message de réponse).
+     */
+    public function sendBackToReviewIfPublished(): bool
+    {
+        if (! $this->isPublished()) {
+            return false;
+        }
+
+        $this->update(['status' => self::STATUS_PENDING, 'rejection_reason' => null]);
+
+        return true;
+    }
+
     /** URL publique complète de l'image de couverture (ou null). */
     public function coverUrl(): ?string
     {

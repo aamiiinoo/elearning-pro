@@ -9,8 +9,9 @@ use Illuminate\Auth\Access\Response;
 class LessonPolicy
 {
     /**
-     * Lire le contenu d'une leçon : étudiant inscrit (formation publiée),
-     * formateur propriétaire ou admin.
+     * Lire le contenu d'une leçon : étudiant inscrit, formateur propriétaire ou admin.
+     * On ne peut s'inscrire qu'à une formation publiée : un inscrit garde donc l'accès
+     * même si la formation repasse en validation après une modification du formateur.
      */
     public function view(User $user, Lesson $lesson): Response
     {
@@ -20,7 +21,7 @@ class LessonPolicy
             return Response::allow();
         }
 
-        if ($course->isPublished() && $user->isEnrolledIn($course)) {
+        if ($user->isEnrolledIn($course)) {
             return Response::allow();
         }
 
@@ -32,7 +33,7 @@ class LessonPolicy
     {
         $course = $lesson->course;
 
-        if ($user->isStudent() && $course->isPublished() && $user->isEnrolledIn($course)) {
+        if ($user->isStudent() && $user->isEnrolledIn($course)) {
             return Response::allow();
         }
 

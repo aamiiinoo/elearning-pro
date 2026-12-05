@@ -64,11 +64,11 @@ class CourseLifecycleTest extends TestCase
         $this->postJson("/api/instructor/courses/{$course->id}/submit")
             ->assertOk()->assertJsonPath('data.status', 'pending');
 
-        // Pendant la validation, il ne peut plus modifier
+        // Pendant la validation, il peut encore corriger : la formation reste en attente
         $this->putJson("/api/instructor/courses/{$course->id}", [
             'title' => 'Titre modifié', 'description' => str_repeat('a', 30),
             'level' => 'beginner', 'category_id' => $course->category_id,
-        ])->assertForbidden();
+        ])->assertOk()->assertJsonPath('data.status', 'pending');
 
         // 2. L'admin refuse avec un motif
         Sanctum::actingAs($admin);
@@ -129,7 +129,7 @@ class CourseLifecycleTest extends TestCase
 
         $second = $this->postJson("/api/instructor/courses/{$course->id}/lessons", [
             'title' => 'Deuxième leçon', 'content' => 'Contenu de la deuxième leçon.',
-            'video_url' => 'https://www.youtube.com/watch?v=abc123', 'duration_minutes' => 12,
+            'video_url' => 'https://www.youtube.com/watch?v=abcdefghijk', 'duration_minutes' => 12,
         ])->assertCreated()->assertJsonPath('data.position', 2)->json('data.id');
 
         // Inverser l'ordre
@@ -153,9 +153,26 @@ class CourseLifecycleTest extends TestCase
         $course = Course::factory()->create();
         Sanctum::actingAs($course->instructor);
 
-        $this->postJson("/api/instructor/courses/{$course->id}/lessons", [
-            'title' => 'Leçon', 'content' => 'Contenu de la leçon.', 'video_url' => 'https://vimeo.com/123',
-        ])->assertUnprocessable()->assertJsonValidationErrors('video_url');
+        // Mauvais site, identifiant trop court, http non sécurisé, chemin inconnu : tous refusés
+        $invalidUrls = [
+            'https://vimeo.com/123',
+            'https://www.youtube.com/watch?v=abc123',
+            'http://www.youtube.com/watch?v=abcdefghijk',
+            'https://www.youtube.com/channel/abcdefghijk',
+            'https://youtube.com.evil.test/watch?v=abcdefghijk',
+        ];
+        foreach ($invalidUrls as $url) {
+            $this->postJson("/api/instructor/courses/{$course->id}/lessons", [
+                'title' => 'Leçon', 'content' => 'Contenu de la leçon.', 'video_url' => $url,
+            ])->assertUnprocessable()->assertJsonValidationErrors('video_url');
+        }
+
+        // Formes valides
+        foreach (['https://youtu.be/abcdefghijk', 'https://www.youtube.com/watch?v=abcdefghijk&t=30s'] as $url) {
+            $this->postJson("/api/instructor/courses/{$course->id}/lessons", [
+                'title' => 'Leçon', 'content' => 'Contenu de la leçon.', 'video_url' => $url,
+            ])->assertCreated();
+        }
     }
 
     public function test_a_lesson_of_another_course_returns_404(): void

@@ -97,6 +97,14 @@ class EnrollmentSeeder extends Seeder
             ]);
         }
 
+        // Dernière leçon consultée = la dernière terminée (pour « Reprendre l'apprentissage »)
+        if ($done > 0) {
+            $enrollment->update([
+                'last_lesson_id' => $course->lessons[$done - 1]->id,
+                'last_accessed_at' => $date->copy()->addDays($done),
+            ]);
+        }
+
         if ($rating !== null) {
             $comments = $this->comments[$rating];
             Review::create([

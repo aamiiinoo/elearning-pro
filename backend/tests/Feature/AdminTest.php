@@ -60,6 +60,16 @@ class AdminTest extends TestCase
         $this->deleteJson("/api/admin/users/{$admin->id}")->assertUnprocessable();
     }
 
+    public function test_admin_can_demote_another_admin_while_an_active_admin_remains(): void
+    {
+        $other = User::factory()->admin()->create();
+        Sanctum::actingAs(User::factory()->admin()->create());
+
+        // Il reste un administrateur actif (celui qui agit) : l'opération est permise
+        $this->putJson("/api/admin/users/{$other->id}", ['is_active' => false])->assertOk();
+        $this->putJson("/api/admin/users/{$other->id}", ['role' => 'student'])->assertOk();
+    }
+
     public function test_an_instructor_with_courses_must_stay_instructor(): void
     {
         $course = Course::factory()->create();
@@ -92,7 +102,10 @@ class AdminTest extends TestCase
             ->assertJsonPath('data.enrollments.completion_rate', 100)
             ->assertJsonPath('data.reviews.average_rating', 4)
             ->assertJsonCount(6, 'data.enrollments_per_month')
-            ->assertJsonStructure(['data' => ['users', 'top_courses', 'courses_by_category', 'signups_per_month']]);
+            ->assertJsonStructure(['data' => [
+                'users', 'top_courses', 'courses_by_category', 'signups_per_month',
+                'recent_activity' => [['type', 'text', 'date']],
+            ]]);
     }
 
     public function test_instructor_stats_only_count_his_courses(): void
@@ -119,5 +132,18 @@ class AdminTest extends TestCase
             ->assertOk()
             ->assertJsonPath('data.0.user.id', $enrollment->user_id)
             ->assertJsonPath('data.0.progress.percent', 0);
+    }
+
+    public function test_instructor_sees_the_reviews_of_his_course(): void
+    {
+        $course = Course::factory()->published()->create();
+        $enrollment = Enrollment::factory()->create(['course_id' => $course->id]);
+        Review::factory()->create(['course_id' => $course->id, 'user_id' => $enrollment->user_id, 'rating' => 5]);
+        Sanctum::actingAs($course->instructor);
+
+        $this->getJson("/api/instructor/courses/{$course->id}/students")
+            ->assertOk()
+            ->assertJsonCount(1, 'reviews')
+            ->assertJsonPath('reviews.0.rating', 5);
     }
 }
