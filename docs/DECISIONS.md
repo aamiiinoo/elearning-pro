@@ -27,3 +27,6 @@ Chaque ligne : la décision, puis la raison.
 - **Décocher une leçon (DELETE lessons/{id}/complete) remet completed_at à null** si la formation n'est plus à 100 %.
 - **Double inscription ou deuxième avis = 422** avec un message explicite (l'avis existant se modifie avec PUT).
 - **Inscription/avis réservés au rôle student** ; l'admin peut supprimer n'importe quel avis (modération).
+- **Statistiques groupées par mois en PHP** (StatsService) : même code pour MySQL et SQLite (tests).
+- **L'admin ne peut ni se désactiver, ni changer son rôle, ni se supprimer** (422) ; un formateur qui possède des formations doit rester formateur.
+- **Désactivation d'un compte = suppression immédiate de ses tokens.**

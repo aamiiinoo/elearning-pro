@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\Api\Admin\CategoryController as AdminCategoryController;
 use App\Http\Controllers\Api\Admin\CourseController as AdminCourseController;
+use App\Http\Controllers\Api\Admin\StatsController as AdminStatsController;
+use App\Http\Controllers\Api\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\CourseController;
@@ -10,6 +12,7 @@ use App\Http\Controllers\Api\LessonController;
 use App\Http\Controllers\Api\ReviewController;
 use App\Http\Controllers\Api\Instructor\CourseController as InstructorCourseController;
 use App\Http\Controllers\Api\Instructor\LessonController as InstructorLessonController;
+use App\Http\Controllers\Api\Instructor\StatsController as InstructorStatsController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -57,6 +60,7 @@ Route::middleware(['auth:sanctum', 'active'])->group(function () {
         Route::post('courses/{course}/cover', [InstructorCourseController::class, 'uploadCover']);
         Route::post('courses/{course}/submit', [InstructorCourseController::class, 'submit']);
         Route::get('courses/{course}/students', [InstructorCourseController::class, 'students']);
+        Route::get('stats', InstructorStatsController::class)->name('stats');
 
         // "reorder" AVANT la resource, sinon il serait pris pour un {lesson}
         Route::put('courses/{course}/lessons/reorder', [InstructorLessonController::class, 'reorder']);
@@ -68,6 +72,8 @@ Route::middleware(['auth:sanctum', 'active'])->group(function () {
 
     // ----- Espace admin -----
     Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function () {
+        Route::get('stats', AdminStatsController::class)->name('stats');
+        Route::apiResource('users', AdminUserController::class)->except('store');
         Route::apiResource('categories', AdminCategoryController::class);
         Route::get('courses', [AdminCourseController::class, 'index']);
         Route::post('courses/{course}/approve', [AdminCourseController::class, 'approve']);
