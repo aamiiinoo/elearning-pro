@@ -19,12 +19,19 @@ Une case cochée = phase terminée, vérifiée (tests/build), commitée et pouss
 - [x] 14. Documentation
 - [x] 15. Vérification finale, dernier commit et push
 
-## Vérification finale (5 décembre 2026)
+## Évolutions : fusion avec le cahier des charges du collègue
+
+- [x] 16. Backend : re-validation des formations publiées modifiées, dernière leçon consultée, activité récente admin, protection du dernier admin, validation stricte YouTube, avis visibles par le formateur (+7 tests)
+- [x] 17. Frontend : barre latérale par rôle, tableau de bord étudiant, page 403, dossiers routes/ et pages/auth/, lucide-react, nouveau design inspiré de la référence visuelle, fiche utilisateur admin
+- [x] 18. Documentation : README en 16 parties avec diagrammes (cas d'utilisation, ER, classes, séquence, cycle de vie), sécurité, GUIDE et DECISIONS mis à jour, CLAUDE.md fusionné
+- [x] 19. Vérification finale, commit et push
+
+## Vérification finale (5 décembre 2026, après les évolutions)
 
 | Critère de la « Définition de terminé » | Résultat |
 |---|---|
 | `php artisan migrate:fresh --seed` | OK, sans erreur |
-| `php artisan test` | 72 tests, 254 assertions, tous verts |
+| `php artisan test` | 79 tests, 300 assertions, tous verts |
 | `npm run lint` (oxlint) | 0 erreur, 0 avertissement |
 | `npm run build` | OK, sans avertissement (pages formateur/admin chargées à la demande) |
 | Serveurs `php artisan serve` et `npm run dev` | Démarrent et communiquent (CORS OK) |

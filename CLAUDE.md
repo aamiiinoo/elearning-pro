@@ -27,7 +27,11 @@ projet portfolio et peut-être la présenter à son professeur.
   Upload des images de couverture sur le disque public (php artisan storage:link).
 - frontend/ : React (Vite), JavaScript (pas TypeScript), Tailwind CSS v4 (plugin Vite), React Router,
   axios (instance avec intercepteur qui ajoute le token et gère les 401), Context API pour l'authentification.
-  Bibliothèques en plus autorisées si utiles : recharts (graphiques), react-hot-toast (notifications).
+  Bibliothèques en plus autorisées si utiles : recharts (graphiques), react-hot-toast (notifications),
+  lucide-react (icônes).
+  Organisation : src/api, src/context, src/hooks, src/layouts (MainLayout public, DashboardLayout avec
+  barre latérale), src/routes (ProtectedRoute, GuestRoute), src/components, src/pages/{public,auth,student,
+  instructor,admin}, src/utils.
 - Interface 100 % en français. Code, tables, colonnes, routes et variables en anglais.
 - URL de l'API côté front dans frontend/.env : VITE_API_URL=http://127.0.0.1:8000/api
 
@@ -40,6 +44,8 @@ projet portfolio et peut-être la présenter à son professeur.
   voit sa progression, laisse un avis.
 - À l'inscription, l'utilisateur choisit étudiant ou formateur. L'admin vient uniquement des seeders.
 - Un compte désactivé ne peut plus se connecter (403 avec un message clair).
+- La plateforme garde toujours au moins un admin actif (impossible de rétrograder, désactiver ou
+  supprimer le dernier : 422).
 
 ## Modèle de données
 - users : id, name, email (unique), password, role (admin|instructor|student, défaut student),
@@ -50,7 +56,8 @@ projet portfolio et peut-être la présenter à son professeur.
   status (draft|pending|published|rejected, défaut draft), rejection_reason (nullable), timestamps
 - lessons : id, course_id (FK), title, content (text), video_url (nullable, lien YouTube), position (int),
   duration_minutes (nullable), timestamps
-- enrollments : id, user_id, course_id, completed_at (nullable), timestamps — unique(user_id, course_id)
+- enrollments : id, user_id, course_id, last_lesson_id (nullable, FK lessons nullOnDelete), completed_at
+  (nullable), last_accessed_at (nullable), timestamps — unique(user_id, course_id)
 - lesson_completions : id, user_id, lesson_id, timestamps — unique(user_id, lesson_id)
 - reviews : id, user_id, course_id, rating (1 à 5), comment (nullable), timestamps — unique(user_id, course_id)
 Clés étrangères avec cascadeOnDelete là où c'est logique.
@@ -58,9 +65,14 @@ Clés étrangères avec cascadeOnDelete là où c'est logique.
 ## Règles métier
 - Cycle d'une formation : draft → (le formateur l'envoie) pending → (l'admin) published ou rejected.
   Une formation rejected peut être corrigée et renvoyée. Seules les formations published sont visibles
-  dans le catalogue public.
+  dans le catalogue public. Une formation pending reste modifiable par son formateur.
+- Re-validation : si le formateur modifie réellement une formation published (titre, description,
+  catégorie, niveau, ou ajout/modification/suppression d'une leçon), elle repasse en pending.
 - Le contenu d'une leçon n'est accessible qu'aux étudiants inscrits, au formateur propriétaire et à l'admin.
-  Les visiteurs voient seulement le programme (titres des leçons).
+  Les visiteurs voient seulement le programme (titres des leçons). Un étudiant inscrit garde l'accès même
+  si la formation repasse en validation.
+- Ouvrir une leçon enregistre la dernière leçon consultée (bouton « Reprendre l'apprentissage »).
+- video_url : uniquement un lien YouTube valide (watch, embed, shorts, youtu.be).
 - Progression = leçons terminées / nombre total de leçons de la formation, en %. À 100 %,
   enrollments.completed_at est rempli et la formation s'affiche « Terminée ».
 - Avis : uniquement par un étudiant inscrit, un seul par formation (modifiable). Note moyenne affichée partout.
@@ -79,24 +91,41 @@ Clés étrangères avec cascadeOnDelete là où c'est logique.
   GET instructor/stats
 - Admin : GET/PUT/DELETE admin/users, CRUD admin/categories, GET admin/courses?status=pending,
   POST admin/courses/{course}/approve, POST admin/courses/{course}/reject, GET admin/stats
+  (avec recent_activity : les 5 derniers événements)
+- GET instructor/courses/{course}/students renvoie aussi les avis de la formation.
 - Réponses JSON homogènes. Erreurs de validation en 422 avec les messages en français
   (installe/configure la langue fr pour la validation).
 
 ## Pages du front
 - Public : Accueil (présentation + formations récentes/populaires), Catalogue (recherche, filtres,
   pagination), Détail d'une formation (description, programme, formateur, avis, bouton S'inscrire),
-  Connexion, Inscription, page 404.
-- Étudiant : Mes formations (cartes + barres de progression), Lecteur de leçon (vidéo YouTube intégrée
+  Connexion, Inscription, page 404, page 403 (rôle non autorisé).
+- Étudiant : Tableau de bord (statistiques + « Reprendre l'apprentissage »),
+  Mes formations (cartes + barres de progression, badge En cours / Terminée), Lecteur de leçon (vidéo YouTube intégrée
   si video_url, contenu, bouton « Marquer comme terminée », leçon précédente/suivante, programme dans
   une barre latérale avec les leçons terminées cochées), Profil.
 - Formateur : Tableau de bord (statistiques + graphique), Mes formations (avec statut), Éditeur de
   formation (infos, catégorie, niveau, upload de couverture avec aperçu, gestion des leçons et de leur
-  ordre, bouton « Envoyer en validation », affichage du motif de refus), Inscrits et progression.
-- Admin : Tableau de bord (statistiques globales + graphiques), Utilisateurs, Validation des formations,
-  Catégories.
-- Routes protégées par rôle. Navbar qui change selon le rôle. Design moderne, propre et responsive
+  ordre, bouton « Envoyer en validation », affichage du motif de refus), Inscrits et progression + avis reçus.
+- Admin : Tableau de bord (statistiques globales + graphiques + activité récente), Utilisateurs (avec
+  fiche détaillée), Validation des formations, Catégories.
+- Routes protégées par rôle. Navbar pour les pages publiques ; barre latérale propre à chaque rôle dans
+  les espaces connectés (tiroir sur mobile). Design moderne, propre et responsive
   (mobile → desktop), états de chargement, états vides, messages d'erreur, notifications toast.
 - Formation sans image : afficher un dégradé de couleur avec l'initiale du titre.
+- Référence visuelle (capture fournie par un collègue) : s'en inspirer sans copier la marque —
+  fond clair chaleureux, grands titres serif, accents orange/jaune, boutons arrondis « pilule »,
+  illustration originale dans le hero, sections catégories / formations populaires / avantages / étapes.
+- Boîte « comptes de démo » sur la page de connexion visible uniquement en développement.
+
+## Sécurité
+- Policies sur chaque ressource (pas d'IDOR), texte toujours échappé par React (pas de
+  dangerouslySetInnerHTML), mots de passe hachés, rate limiting, CORS restreint.
+- Documenter le stockage du token (localStorage) et ses risques. Pour un déploiement public :
+  HTTPS obligatoire, APP_DEBUG=false, comptes de démo supprimés ou mots de passe changés.
+
+## Hors périmètre
+- Pas de paiement, d'abonnement, de certificat, de chat, de gamification ni de temps réel.
 
 ## Données de démo (seeders)
 - Comptes (mot de passe « password » pour tous) :
@@ -110,7 +139,8 @@ Clés étrangères avec cascadeOnDelete là où c'est logique.
 ## Tests
 - Tests Feature PHPUnit (base de test SQLite en mémoire) : inscription/connexion, compte désactivé,
   permissions par rôle (403), cycle de validation d'une formation, inscription à une formation,
-  progression et completed_at, règles des avis, upload de couverture (Storage::fake).
+  progression et completed_at, règles des avis, upload de couverture (Storage::fake),
+  re-validation d'une formation publiée modifiée, dernière leçon consultée, dernier admin protégé.
 - Le front doit passer : npm run build et npm run lint sans erreur.
 
 ## Git et GitHub
@@ -124,10 +154,14 @@ Clés étrangères avec cascadeOnDelete là où c'est logique.
 ## Documentation à produire
 - README.md (en français) : présentation, fonctionnalités, stack, schéma d'architecture, installation
   pas à pas sur Windows avec XAMPP, comptes de démo, liste des endpoints de l'API, commandes de test.
+  En plus : objectifs, rôles, technologies et leur utilité, diagrammes Mermaid (cas d'utilisation,
+  cycle de vie d'une formation, modèle entité-association, classes, séquence d'une requête),
+  sécurité et risques du token, checklist de déploiement, captures d'écran, limites.
 - docs/GUIDE-PRESENTATION.md (en français, pour un débutant) : comment l'application fonctionne de bout
   en bout, le rôle de chaque dossier et des fichiers importants, le trajet d'une requête (React → axios →
   route → controller → policy → model → MySQL → resource JSON → React), et un scénario de démo de
-  10 minutes (qui se connecte, quoi cliquer, quoi dire).
+  10 minutes (qui se connecte, quoi cliquer, quoi dire), et les questions probables du professeur
+  (N+1, 403, IDOR, XSS, token, re-validation...).
 - docs/DECISIONS.md et docs/PROGRESS.md.
 
 ## Ordre des phases
@@ -148,6 +182,8 @@ Clés étrangères avec cascadeOnDelete là où c'est logique.
 13. Finitions : responsive, accessibilité de base, états vides et erreurs, cohérence visuelle.
 14. Documentation.
 15. Vérification finale (voir ci-dessous) puis dernier commit et push.
+16-19. Évolutions issues du cahier des charges du collègue (backend, frontend, documentation,
+   vérification) : voir docs/PROGRESS.md.
 
 ## Définition de terminé
 - php artisan migrate:fresh --seed fonctionne sans erreur.
