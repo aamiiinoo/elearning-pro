@@ -30,3 +30,4 @@ Chaque ligne : la décision, puis la raison.
 - **Statistiques groupées par mois en PHP** (StatsService) : même code pour MySQL et SQLite (tests).
 - **L'admin ne peut ni se désactiver, ni changer son rôle, ni se supprimer** (422) ; un formateur qui possède des formations doit rester formateur.
 - **Désactivation d'un compte = suppression immédiate de ses tokens.**
+- **E-mail Git « noreply » de GitHub, configuré seulement pour ce dépôt** : GitHub refusait le push (GH007, protection de l'e-mail privé) ; les commits non encore poussés ont été réécrits avec cette adresse, sans force push.
