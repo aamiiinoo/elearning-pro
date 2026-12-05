@@ -1,0 +1,27 @@
+# Fichiers d'environnement (secrets)
+.env
+.env.*
+!.env.example
+
+# Dépendances
+vendor/
+node_modules/
+
+# Build et caches
+/frontend/dist/
+/backend/public/build/
+/backend/public/hot
+/backend/public/storage
+/backend/storage/*.key
+/backend/storage/pail
+/backend/bootstrap/cache/*.php
+.phpunit.result.cache
+/backend/.phpunit.cache
+
+# Outils locaux
+.claude/
+.vscode/
+.idea/
+*.log
+Thumbs.db
+.DS_Store
