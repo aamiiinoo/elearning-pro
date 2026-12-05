@@ -24,3 +24,6 @@ Chaque ligne : la décision, puis la raison.
 - **ProgressService** : calcul de progression et de completed_at centralisé ; recalculé aussi quand le formateur ajoute ou supprime une leçon.
 - **Couverture : JPG/PNG/WebP, 2 Mo max**, ancienne image supprimée du disque au remplacement et à la suppression de la formation.
 - **Champ viewer dans GET /courses/{slug}** (token facultatif) : inscription, progression, prochaine leçon et avis de l'utilisateur, pour éviter des appels supplémentaires côté front.
+- **Décocher une leçon (DELETE lessons/{id}/complete) remet completed_at à null** si la formation n'est plus à 100 %.
+- **Double inscription ou deuxième avis = 422** avec un message explicite (l'avis existant se modifie avec PUT).
+- **Inscription/avis réservés au rôle student** ; l'admin peut supprimer n'importe quel avis (modération).

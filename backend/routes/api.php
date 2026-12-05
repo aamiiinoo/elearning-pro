@@ -5,6 +5,9 @@ use App\Http\Controllers\Api\Admin\CourseController as AdminCourseController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\CourseController;
+use App\Http\Controllers\Api\EnrollmentController;
+use App\Http\Controllers\Api\LessonController;
+use App\Http\Controllers\Api\ReviewController;
 use App\Http\Controllers\Api\Instructor\CourseController as InstructorCourseController;
 use App\Http\Controllers\Api\Instructor\LessonController as InstructorLessonController;
 use Illuminate\Support\Facades\Route;
@@ -32,6 +35,21 @@ Route::middleware(['auth:sanctum', 'active'])->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::get('/me', [AuthController::class, 'me']);
     Route::put('/me', [AuthController::class, 'updateProfile']);
+
+    // Lecture d'une leçon : étudiant inscrit, formateur propriétaire ou admin (LessonPolicy)
+    Route::get('/lessons/{lesson}', [LessonController::class, 'show']);
+    // Supprimer un avis : son auteur ou un admin (ReviewPolicy)
+    Route::delete('/reviews/{review}', [ReviewController::class, 'destroy']);
+
+    // ----- Espace étudiant -----
+    Route::middleware('role:student')->group(function () {
+        Route::post('/courses/{course}/enroll', [EnrollmentController::class, 'store']);
+        Route::get('/my/enrollments', [EnrollmentController::class, 'index']);
+        Route::post('/lessons/{lesson}/complete', [LessonController::class, 'complete']);
+        Route::delete('/lessons/{lesson}/complete', [LessonController::class, 'uncomplete']);
+        Route::post('/courses/{course}/reviews', [ReviewController::class, 'store']);
+        Route::put('/reviews/{review}', [ReviewController::class, 'update']);
+    });
 
     // ----- Espace formateur -----
     Route::middleware('role:instructor')->prefix('instructor')->name('instructor.')->group(function () {
