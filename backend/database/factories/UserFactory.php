@@ -30,7 +30,27 @@ class UserFactory extends Factory
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
             'remember_token' => Str::random(10),
+            'role' => User::ROLE_STUDENT,
+            'is_active' => true,
         ];
+    }
+
+    /** User::factory()->admin()->create() */
+    public function admin(): static
+    {
+        return $this->state(fn () => ['role' => User::ROLE_ADMIN]);
+    }
+
+    /** User::factory()->instructor()->create() */
+    public function instructor(): static
+    {
+        return $this->state(fn () => ['role' => User::ROLE_INSTRUCTOR]);
+    }
+
+    /** Compte désactivé par un admin. */
+    public function inactive(): static
+    {
+        return $this->state(fn () => ['is_active' => false]);
     }
 
     /**

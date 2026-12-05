@@ -17,6 +17,10 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
+            // Rôle de l'utilisateur : admin, instructor (formateur) ou student (étudiant)
+            $table->enum('role', ['admin', 'instructor', 'student'])->default('student');
+            // Un compte désactivé ne peut plus se connecter
+            $table->boolean('is_active')->default(true);
             $table->rememberToken();
             $table->timestamps();
         });
