@@ -25,7 +25,7 @@ export default function InstructorDashboardPage() {
   )
 
   return (
-    <div className="container-page space-y-8 py-10">
+    <div className="container-page space-y-8 py-8 lg:py-10">
       <PageHeader title="Tableau de bord" description={`Bonjour ${user.name.split(' ')[0]}, voici l’activité de vos formations.`} actions={newCourseButton} />
 
       {error ? (
@@ -53,13 +53,19 @@ function Dashboard({ stats }) {
       {/* Indicateurs clés */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard
-          icon="book-open"
-          label="Formations"
+          icon="library"
+          label="Formations créées"
           value={totals.courses}
-          detail={`${totals.published} publiée(s) · ${totals.pending} en attente · ${totals.draft + totals.rejected} à compléter`}
+          detail={`${totals.pending} en attente · ${totals.draft + totals.rejected} à compléter`}
         />
-        <StatCard icon="users" label="Étudiants" value={totals.students} detail={`${totals.enrollments} inscription(s) au total`} tone="accent" />
-        <StatCard icon="award" label="Taux de complétion" value={`${totals.completion_rate} %`} detail={`${totals.completed} formation(s) terminée(s)`} tone="success" />
+        <StatCard icon="check-circle" label="Formations publiées" value={totals.published} detail="Visibles dans le catalogue" tone="success" />
+        <StatCard
+          icon="users"
+          label="Étudiants inscrits"
+          value={totals.students}
+          detail={`${totals.enrollments} inscription(s) · ${totals.completion_rate} % de complétion`}
+          tone="accent"
+        />
         <StatCard
           icon="star"
           label="Note moyenne"

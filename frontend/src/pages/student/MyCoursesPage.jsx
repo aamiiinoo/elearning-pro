@@ -31,7 +31,7 @@ export default function MyCoursesPage() {
   const shown = tab === 'completed' ? completed : tab === 'in_progress' ? inProgress : enrollments
 
   return (
-    <div className="container-page py-10">
+    <div className="container-page py-8 lg:py-10">
       <header>
         <h1 className="text-3xl font-bold">Mes formations</h1>
         <p className="mt-2 text-muted">Bonjour {user.name.split(' ')[0]}, reprenez là où vous vous êtes arrêté.</p>
@@ -120,9 +120,14 @@ function EnrollmentCard({ enrollment }) {
     <article className="card flex flex-col overflow-hidden">
       <div className="relative">
         <CourseCover course={course} />
-        {enrollment.is_completed && (
+        {/* Statut de la formation pour l'étudiant */}
+        {enrollment.is_completed ? (
           <span className="badge absolute top-3 left-3 bg-white text-success shadow">
             <Icon name="check-circle" className="size-3.5" /> Terminée
+          </span>
+        ) : (
+          <span className="badge absolute top-3 left-3 bg-white text-primary shadow">
+            <Icon name="trending-up" className="size-3.5" /> En cours
           </span>
         )}
       </div>
@@ -137,7 +142,11 @@ function EnrollmentCard({ enrollment }) {
             {progress.completed_lessons} / {progress.total_lessons} leçons terminées
             {enrollment.is_completed && ` · le ${formatDate(enrollment.completed_at)}`}
           </p>
-          <Link to={`/courses/${course.slug}`} className={`btn mt-4 w-full ${enrollment.is_completed ? 'btn-secondary' : 'btn-primary'}`}>
+          {/* En cours : on reprend directement à la dernière leçon ouverte */}
+          <Link
+            to={!enrollment.is_completed && enrollment.last_lesson_id ? `/lessons/${enrollment.last_lesson_id}` : `/courses/${course.slug}`}
+            className={`btn mt-4 w-full ${enrollment.is_completed ? 'btn-secondary' : 'btn-primary'}`}
+          >
             {enrollment.is_completed ? 'Revoir la formation' : progress.completed_lessons === 0 ? 'Commencer' : 'Continuer'}
             <Icon name="arrow-right" className="size-4" />
           </Link>

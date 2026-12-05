@@ -86,8 +86,8 @@ class StatsController extends Controller
     }
 
     /**
-     * Les 8 derniers événements de la plateforme, du plus récent au plus ancien.
-     * On prend les 5 derniers de chaque type, on les mélange, on trie par date et on garde les 8 premiers.
+     * Les 5 derniers événements de la plateforme, du plus récent au plus ancien.
+     * On prend les 5 derniers de chaque type, on les mélange, on trie par date et on garde les 5 premiers.
      */
     private function recentActivity(): array
     {
@@ -122,7 +122,7 @@ class StatsController extends Controller
 
         return $newUsers->concat($enrollments)->concat($reviews)->concat($submissions)
             ->sortByDesc('date')
-            ->take(8)
+            ->take(5)
             ->map(fn ($item) => [...$item, 'date' => $item['date']->toIso8601String()])
             ->values()
             ->all();

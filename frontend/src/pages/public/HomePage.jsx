@@ -1,177 +1,178 @@
-import { useState } from 'react'
-import { Link, useNavigate } from 'react-router'
+import { Link } from 'react-router'
 import CourseCard, { CourseCardSkeleton } from '../../components/CourseCard'
+import HeroIllustration from '../../components/HeroIllustration'
 import Icon from '../../components/Icon'
 import { useAuth } from '../../context/useAuth'
 import { useApi } from '../../hooks/useApi'
-import { homePathFor } from '../../utils/format'
 import { useDocumentTitle } from '../../hooks/useDocumentTitle'
+import { homePathFor, plural } from '../../utils/format'
+
+// Icône et couleur de chaque catégorie (par slug). Une catégorie inconnue prend l'icône "tag".
+const CATEGORY_STYLES = {
+  'developpement-web': { icon: 'code', className: 'bg-primary-soft text-primary' },
+  'data-science': { icon: 'bar-chart', className: 'bg-sun-soft text-warning' },
+  'design-et-ux': { icon: 'palette', className: 'bg-accent-soft text-accent' },
+  'marketing-digital': { icon: 'megaphone', className: 'bg-sky-100 text-sky-700' },
+  'gestion-de-projet': { icon: 'list-checks', className: 'bg-emerald-100 text-emerald-700' },
+}
+const DEFAULT_CATEGORY_STYLE = { icon: 'tag', className: 'bg-slate-100 text-slate-700' }
+
+// Les avantages de la plateforme : uniquement des fonctionnalités qui existent vraiment
+const ADVANTAGES = [
+  { icon: 'target', title: 'Progression enregistrée', text: 'Chaque leçon terminée fait avancer votre barre de progression, sauvegardée sur votre compte.' },
+  { icon: 'shield-check', title: 'Formations vérifiées', text: 'Un administrateur relit chaque formation avant sa publication dans le catalogue.' },
+  { icon: 'clock', title: 'À votre rythme', text: 'Aucun horaire imposé : reprenez exactement là où vous vous êtes arrêté.' },
+  { icon: 'message-square', title: 'Avis des étudiants', text: 'Les notes et commentaires des inscrits vous aident à choisir la bonne formation.' },
+]
 
 // Étapes du bloc « Comment ça marche »
 const STEPS = [
   { icon: 'search', title: 'Choisissez une formation', text: 'Parcourez le catalogue par catégorie ou par niveau.' },
-  { icon: 'play-circle', title: 'Suivez les leçons', text: 'Avancez à votre rythme, leçon après leçon.' },
-  { icon: 'award', title: 'Terminez et progressez', text: 'Suivez votre progression jusqu’à 100 % et laissez un avis.' },
+  { icon: 'play-circle', title: 'Suivez les leçons', text: 'Lisez le contenu, regardez la vidéo, puis marquez la leçon comme terminée.' },
+  { icon: 'award', title: 'Terminez et donnez votre avis', text: 'Atteignez 100 % et aidez les autres étudiants avec une note.' },
 ]
 
 export default function HomePage() {
   useDocumentTitle('Formations en ligne')
   const { user } = useAuth()
-  const navigate = useNavigate()
-  const [search, setSearch] = useState('')
 
   // Trois appels à l'API publique : formations populaires, récentes, et catégories
   const popular = useApi('/courses', { sort: 'popular', per_page: 3 })
   const recent = useApi('/courses', { sort: 'recent', per_page: 3 })
   const categories = useApi('/categories')
 
-  function handleSearch(event) {
-    event.preventDefault() // empêche le rechargement de la page
-    navigate(search.trim() ? `/courses?q=${encodeURIComponent(search.trim())}` : '/courses')
-  }
+  // Catégories qui ont au moins une formation, les plus fournies d'abord
+  const categoryList = (categories.data?.data ?? [])
+    .filter((category) => category.courses_count > 0)
+    .sort((a, b) => b.courses_count - a.courses_count)
 
   return (
     <>
       {/* ---------- Hero ---------- */}
-      <section className="border-b border-border bg-white">
-        <div className="container-page grid items-center gap-12 py-16 lg:grid-cols-2 lg:py-24">
+      <section className="overflow-hidden">
+        <div className="container-page grid items-center gap-12 py-14 lg:grid-cols-2 lg:py-20">
           <div>
-            <span className="badge bg-primary-soft text-primary">
-              <Icon name="graduation-cap" className="size-3.5" /> Plateforme de formation en ligne
-            </span>
-            <h1 className="mt-5 text-4xl leading-tight font-extrabold tracking-tight sm:text-5xl">
-              Apprenez à votre rythme, <span className="text-primary">progressez pour de vrai.</span>
+            <p className="eyebrow">Plateforme d’apprentissage</p>
+            <h1 className="mt-4 text-4xl leading-[1.1] font-extrabold tracking-tight sm:text-5xl xl:text-6xl">
+              Apprenez à votre rythme, progressez pour de vrai.
             </h1>
-            <p className="mt-5 max-w-xl text-lg text-muted">
-              Des formations concrètes en développement web, data, design et gestion de projet, créées par des
-              formateurs passionnés. Suivez votre progression leçon après leçon.
+            <p className="mt-6 max-w-lg text-lg text-muted">
+              Des formations concrètes en développement web, data, design et gestion de projet, créées par des formateurs
+              et vérifiées par notre équipe. Suivez votre progression leçon après leçon.
             </p>
 
-            {/* Recherche : redirige vers le catalogue avec ?q=... */}
-            <form onSubmit={handleSearch} className="mt-8 flex max-w-xl flex-col gap-2 sm:flex-row" role="search">
-              <label htmlFor="home-search" className="sr-only">
-                Rechercher une formation
-              </label>
-              <div className="relative flex-1">
-                <Icon name="search" className="pointer-events-none absolute top-1/2 left-3 size-5 -translate-y-1/2 text-muted" />
-                <input
-                  id="home-search"
-                  type="search"
-                  value={search}
-                  onChange={(event) => setSearch(event.target.value)}
-                  placeholder="Ex. JavaScript, Python, Scrum…"
-                  className="input py-3 pl-10"
-                />
-              </div>
-              <button type="submit" className="btn btn-primary px-6 py-3">
-                Rechercher
-              </button>
-            </form>
-
-            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted">
-              {popular.data && (
-                <span className="flex items-center gap-1.5">
-                  <Icon name="book-open" className="size-4 text-primary" /> {popular.data.meta.total} formations publiées
+            <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
+              <Link to="/courses" className="btn btn-primary btn-pill">
+                Découvrir les formations <Icon name="arrow-right" className="size-5" />
+              </Link>
+              <a href="#comment-ca-marche" className="group flex items-center gap-3 text-sm font-bold text-foreground">
+                <span className="flex size-12 items-center justify-center rounded-full bg-accent-bright text-white shadow-lg shadow-accent-bright/30 transition-transform duration-150 group-hover:scale-105">
+                  <Icon name="arrow-down" className="size-5" />
                 </span>
-              )}
-              {categories.data && (
-                <span className="flex items-center gap-1.5">
-                  <Icon name="layers" className="size-4 text-primary" /> {categories.data.data.length} catégories
-                </span>
-              )}
-              <span className="flex items-center gap-1.5">
-                <Icon name="check-circle" className="size-4 text-primary" /> Accès gratuit
-              </span>
+                <span className="underline underline-offset-4">Comment ça marche</span>
+              </a>
             </div>
+
+            {/* Quelques chiffres réels, venant de l'API */}
+            <dl className="mt-10 flex flex-wrap gap-x-10 gap-y-4">
+              {popular.data && <HeroStat value={popular.data.meta.total} label="formations publiées" />}
+              {categories.data && <HeroStat value={categories.data.data.length} label="catégories" />}
+              <HeroStat value="100 %" label="gratuit" />
+            </dl>
           </div>
 
-          {/* Illustration décorative : une carte de progression */}
-          <div className="relative mx-auto hidden w-full max-w-md lg:block" aria-hidden="true">
-            <div className="absolute -top-6 -right-6 size-40 rounded-full bg-primary-soft" />
-            <div className="absolute -bottom-8 -left-8 size-32 rounded-full bg-accent-soft" />
-            <div className="card relative p-6 shadow-lg">
-              <div className="flex items-center gap-3">
-                <div className="flex size-12 items-center justify-center rounded-xl bg-linear-to-br from-teal-600 to-emerald-400 text-xl font-extrabold text-white">
-                  J
-                </div>
-                <div>
-                  <p className="font-bold">JavaScript moderne</p>
-                  <p className="text-sm text-muted">Leçon 4 sur 6</p>
-                </div>
-              </div>
-              <div className="mt-5 h-2 rounded-full bg-slate-200">
-                <div className="h-2 w-2/3 rounded-full bg-primary" />
-              </div>
-              <ul className="mt-5 space-y-3 text-sm">
-                {['Variables et types', 'Fonctions fléchées', 'Tableaux et objets'].map((title) => (
-                  <li key={title} className="flex items-center gap-2">
-                    <Icon name="check-circle" className="size-5 text-success" /> {title}
-                  </li>
-                ))}
-                <li className="flex items-center gap-2 font-semibold text-primary">
-                  <Icon name="play-circle" className="size-5" /> Promesses et async/await
-                </li>
-              </ul>
-            </div>
+          <div className="hidden lg:block">
+            <HeroIllustration />
           </div>
         </div>
       </section>
 
-      {/* ---------- Catégories ---------- */}
-      {categories.data && categories.data.data.length > 0 && (
-        <section className="container-page pt-14">
-          <h2 className="text-2xl font-bold">Explorer par catégorie</h2>
-          <div className="mt-5 flex flex-wrap gap-3">
-            {categories.data.data.map((category) => (
-              <Link
-                key={category.id}
-                to={`/courses?category=${category.slug}`}
-                className="card flex items-center gap-2 px-4 py-2.5 text-sm font-semibold transition-colors duration-150 hover:border-primary hover:text-primary"
-              >
-                <Icon name="tag" className="size-4" />
-                {category.name}
-                <span className="rounded-full bg-slate-100 px-2 text-xs text-muted">{category.courses_count}</span>
-              </Link>
-            ))}
+      {/* ---------- Catégories populaires ---------- */}
+      {categoryList.length > 0 && (
+        <section className="container-page pt-8">
+          <h2 className="section-title">Catégories populaires</h2>
+          <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
+            {categoryList.map((category) => {
+              const style = CATEGORY_STYLES[category.slug] ?? DEFAULT_CATEGORY_STYLE
+              return (
+                <Link
+                  key={category.id}
+                  to={`/courses?category=${category.slug}`}
+                  className="card group flex flex-col gap-4 p-5 transition-colors duration-150 hover:border-primary"
+                >
+                  <span className={`flex size-11 items-center justify-center rounded-lg ${style.className}`}>
+                    <Icon name={style.icon} className="size-5" />
+                  </span>
+                  <span>
+                    <span className="block font-bold group-hover:text-primary">{category.name}</span>
+                    <span className="text-sm text-muted">{plural(category.courses_count, 'formation', 'formations')}</span>
+                  </span>
+                </Link>
+              )
+            })}
           </div>
         </section>
       )}
 
-      {/* ---------- Formations populaires puis récentes ---------- */}
-      <CourseSection title="Les plus populaires" subtitle="Les formations qui comptent le plus d’inscrits." result={popular} link="/courses?sort=popular" />
-      <CourseSection title="Nouveautés" subtitle="Les dernières formations publiées." result={recent} link="/courses" />
+      {/* ---------- Formations populaires, sur un bandeau foncé ---------- */}
+      <CourseSection
+        title="Formations populaires"
+        icon="flame"
+        result={popular}
+        link="/courses?sort=popular"
+        highlighted
+      />
 
-      {/* ---------- Comment ça marche ---------- */}
-      <section className="container-page pt-16">
-        <h2 className="text-center text-2xl font-bold">Comment ça marche ?</h2>
-        <div className="mt-8 grid gap-6 md:grid-cols-3">
-          {STEPS.map((step, index) => (
-            <div key={step.title} className="card p-6">
-              <div className="flex items-center gap-3">
-                <span className="flex size-10 items-center justify-center rounded-lg bg-primary-soft text-primary">
-                  <Icon name={step.icon} />
-                </span>
-                <span className="text-sm font-bold text-muted">Étape {index + 1}</span>
-              </div>
-              <h3 className="mt-4 text-lg font-bold">{step.title}</h3>
-              <p className="mt-1 text-sm text-muted">{step.text}</p>
+      {/* ---------- Nouveautés ---------- */}
+      <CourseSection title="Nouveautés" icon="layers" result={recent} link="/courses" />
+
+      {/* ---------- Avantages ---------- */}
+      <section className="container-page pt-20">
+        <h2 className="section-title">Pourquoi apprendre ici ?</h2>
+        <div className="mt-8 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+          {ADVANTAGES.map((advantage) => (
+            <div key={advantage.title}>
+              <span className="flex size-11 items-center justify-center rounded-lg bg-ink text-white">
+                <Icon name={advantage.icon} className="size-5" />
+              </span>
+              <h3 className="mt-4 font-bold">{advantage.title}</h3>
+              <p className="mt-1 text-sm text-muted">{advantage.text}</p>
             </div>
           ))}
         </div>
       </section>
 
+      {/* ---------- Comment ça marche ---------- */}
+      <section id="comment-ca-marche" className="container-page scroll-mt-24 pt-20">
+        <h2 className="section-title">Comment ça marche ?</h2>
+        <ol className="mt-8 grid gap-6 md:grid-cols-3">
+          {STEPS.map((step, index) => (
+            <li key={step.title} className="card p-6">
+              <div className="flex items-center justify-between">
+                <span className="flex size-10 items-center justify-center rounded-lg bg-primary-soft text-primary">
+                  <Icon name={step.icon} />
+                </span>
+                <span className="font-display text-3xl font-bold text-slate-300">0{index + 1}</span>
+              </div>
+              <h3 className="mt-4 text-lg font-bold">{step.title}</h3>
+              <p className="mt-1 text-sm text-muted">{step.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
       {/* ---------- Appel à l'action ---------- */}
-      <section className="container-page pt-16">
+      <section className="container-page pt-20">
         <div className="flex flex-col items-start gap-6 rounded-2xl bg-primary p-8 text-white md:flex-row md:items-center md:justify-between md:p-12">
           <div>
-            <h2 className="text-2xl font-bold">Vous avez un savoir à partager ?</h2>
+            <h2 className="font-display text-3xl font-bold">Vous avez un savoir à partager ?</h2>
             <p className="mt-2 max-w-xl text-teal-50">
               Créez un compte formateur, construisez vos formations leçon par leçon et suivez la progression de vos
               étudiants.
             </p>
           </div>
-          <Link to={user ? homePathFor(user) : '/register'} className="btn shrink-0 bg-white px-6 py-3 text-primary hover:bg-teal-50">
-            {user ? 'Accéder à mon espace' : 'Devenir formateur'} <Icon name="arrow-right" className="size-4" />
+          <Link to={user ? homePathFor(user) : '/register'} className="btn btn-pill shrink-0 bg-white text-primary shadow-none hover:bg-teal-50">
+            {user ? 'Accéder à mon espace' : 'Devenir formateur'} <Icon name="arrow-right" className="size-5" />
           </Link>
         </div>
       </section>
@@ -179,28 +180,49 @@ export default function HomePage() {
   )
 }
 
-/** Une rangée de 3 formations avec un titre et un lien « Tout voir ». */
-function CourseSection({ title, subtitle, result, link }) {
+/** Un chiffre du hero : « 6 formations publiées ». */
+function HeroStat({ value, label }) {
+  return (
+    <div>
+      <dt className="sr-only">{label}</dt>
+      <dd>
+        <span className="block font-display text-3xl font-bold">{value}</span>
+        <span className="text-sm text-muted">{label}</span>
+      </dd>
+    </div>
+  )
+}
+
+/**
+ * Une rangée de 3 formations avec un titre et un lien « Tout voir ».
+ * highlighted : les cartes sont posées sur un bandeau ardoise foncé.
+ */
+function CourseSection({ title, icon, result, link, highlighted = false }) {
   const { data, loading, error } = result
 
   // En cas d'erreur, on n'affiche pas la section (l'accueil reste utilisable)
   if (error) return null
 
   return (
-    <section className="container-page pt-14">
+    <section className="container-page pt-20">
       <div className="flex items-end justify-between gap-4">
-        <div>
-          <h2 className="text-2xl font-bold">{title}</h2>
-          <p className="mt-1 text-muted">{subtitle}</p>
-        </div>
+        <h2 className="section-title flex items-center gap-3">
+          <Icon name={icon} className="size-8 text-accent-bright" />
+          {title}
+        </h2>
         <Link to={link} className="flex shrink-0 items-center gap-1 text-sm font-semibold text-primary hover:underline">
           Tout voir <Icon name="arrow-right" className="size-4" />
         </Link>
       </div>
-      <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {loading && !data
-          ? [1, 2, 3].map((n) => <CourseCardSkeleton key={n} />)
-          : data.data.map((course) => <CourseCard key={course.id} course={course} />)}
+
+      <div className="relative mt-8">
+        {/* Bandeau foncé derrière la moitié basse des cartes */}
+        {highlighted && <div className="absolute inset-x-0 top-24 -bottom-8 rounded-2xl bg-ink sm:-inset-x-6" aria-hidden="true" />}
+        <div className="relative grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {loading && !data
+            ? [1, 2, 3].map((n) => <CourseCardSkeleton key={n} />)
+            : data.data.map((course) => <CourseCard key={course.id} course={course} />)}
+        </div>
       </div>
     </section>
   )

@@ -13,7 +13,7 @@ import LessonFormModal from './LessonFormModal'
  * L'ordre se change avec les flèches ↑ / ↓ (utilisable au clavier, contrairement au glisser-déposer).
  * onChange() prévient la page parente (nombre de leçons, durée totale...).
  */
-export default function LessonManager({ courseId, locked, onChange }) {
+export default function LessonManager({ courseId, onChange }) {
   const { data, loading, error, reload, setData } = useApi(`/instructor/courses/${courseId}/lessons`)
   const [modal, setModal] = useState({ open: false, lesson: null }) // fenêtre d'ajout / modification
   const [toDelete, setToDelete] = useState(null)
@@ -97,8 +97,7 @@ export default function LessonManager({ courseId, locked, onChange }) {
                 </p>
               </div>
 
-              {!locked && (
-                <div className="flex shrink-0 items-center gap-1">
+              <div className="flex shrink-0 items-center gap-1">
                   <button
                     type="button"
                     onClick={() => move(index, -1)}
@@ -134,17 +133,14 @@ export default function LessonManager({ courseId, locked, onChange }) {
                     <Icon name="trash" className="size-4" />
                   </button>
                 </div>
-              )}
             </li>
           ))}
         </ol>
       )}
 
-      {!locked && (
-        <button type="button" onClick={() => setModal({ open: true, lesson: null })} className="btn btn-secondary mt-4">
-          <Icon name="plus" className="size-4" /> Ajouter une leçon
-        </button>
-      )}
+      <button type="button" onClick={() => setModal({ open: true, lesson: null })} className="btn btn-secondary mt-4">
+        <Icon name="plus" className="size-4" /> Ajouter une leçon
+      </button>
 
       <LessonFormModal
         open={modal.open}

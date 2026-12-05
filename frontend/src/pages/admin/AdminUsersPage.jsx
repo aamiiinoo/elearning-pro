@@ -3,7 +3,8 @@ import toast from 'react-hot-toast'
 import api from '../../api/axios'
 import { EmptyState, ErrorState, PageLoader } from '../../components/Feedback'
 import Icon from '../../components/Icon'
-import { ConfirmDialog } from '../../components/Modal'
+import { RoleBadge } from '../../components/Badges'
+import { ConfirmDialog, Modal } from '../../components/Modal'
 import PageHeader from '../../components/PageHeader'
 import Pagination from '../../components/Pagination'
 import { useAuth } from '../../context/useAuth'
@@ -22,6 +23,7 @@ export default function AdminUsersPage() {
   // Action en attente de confirmation : { type: 'toggle' | 'delete', user }
   const [pending, setPending] = useState(null)
   const [busy, setBusy] = useState(false)
+  const [viewing, setViewing] = useState(null) // utilisateur affiché dans la fiche détaillée
 
   function updateFilter(name, value) {
     setFilters({ ...filters, [name]: value })
@@ -145,7 +147,8 @@ export default function AdminUsersPage() {
                     <th scope="col" className="px-5 py-3">Rôle</th>
                     <th scope="col" className="px-5 py-3">Statut</th>
                     <th scope="col" className="px-5 py-3">Activité</th>
-                    <th scope="col" className="px-5 py-3">Inscrit le</th>
+                    {/* Colonne masquée sur les écrans moyens (la date reste visible dans la fiche) */}
+                    <th scope="col" className="hidden px-5 py-3 xl:table-cell">Inscrit le</th>
                     <th scope="col" className="px-5 py-3 text-right">Actions</th>
                   </tr>
                 </thead>
@@ -195,10 +198,20 @@ export default function AdminUsersPage() {
                         <td className="px-5 py-3 whitespace-nowrap text-muted">
                           {user.role === 'admin' ? '—' : user.role === 'instructor' ? `${user.courses_count} formation(s)` : `${user.enrollments_count} inscription(s)`}
                         </td>
-                        <td className="px-5 py-3 whitespace-nowrap text-muted">{formatDate(user.created_at)}</td>
+                        <td className="hidden px-5 py-3 whitespace-nowrap text-muted xl:table-cell">{formatDate(user.created_at)}</td>
                         <td className="px-5 py-3">
+                          <div className="flex justify-end gap-1">
+                            <button
+                              type="button"
+                              onClick={() => setViewing(user)}
+                              className="btn btn-ghost btn-sm px-2"
+                              aria-label={`Voir la fiche de ${user.name}`}
+                              title="Voir la fiche"
+                            >
+                              <Icon name="eye" className="size-4" />
+                            </button>
                           {!isMe && (
-                            <div className="flex justify-end gap-1">
+                            <>
                               <button
                                 type="button"
                                 onClick={() => setPending({ type: 'toggle', user })}
@@ -215,8 +228,9 @@ export default function AdminUsersPage() {
                               >
                                 <Icon name="trash" className="size-4" />
                               </button>
-                            </div>
+                            </>
                           )}
+                          </div>
                         </td>
                       </tr>
                     )
@@ -229,6 +243,11 @@ export default function AdminUsersPage() {
         )}
       </div>
 
+      {/* Fiche détaillée d'un utilisateur */}
+      <Modal open={viewing !== null} onClose={() => setViewing(null)} title="Fiche utilisateur">
+        {viewing && <UserDetails user={viewing} />}
+      </Modal>
+
       <ConfirmDialog
         open={confirm !== null}
         title={confirm?.title}
@@ -239,6 +258,48 @@ export default function AdminUsersPage() {
         onConfirm={() => confirm.action()}
         onCancel={() => setPending(null)}
       />
+    </div>
+  )
+}
+
+/** Contenu de la fiche : identité, rôle, statut et activité de l'utilisateur. */
+function UserDetails({ user }) {
+  // Lignes du tableau d'informations : [libellé, valeur]
+  const rows = [
+    ['Adresse e-mail', user.email],
+    ['Rôle', <RoleBadge key="role" role={user.role} />],
+    [
+      'Statut',
+      user.is_active ? (
+        <span key="status" className="badge bg-success-soft text-success">Actif</span>
+      ) : (
+        <span key="status" className="badge bg-danger-soft text-danger">Désactivé</span>
+      ),
+    ],
+    ['Membre depuis le', formatDate(user.created_at)],
+    ['Formations créées', user.courses_count],
+    ['Inscriptions à des formations', user.enrollments_count],
+  ]
+
+  return (
+    <div>
+      <div className="flex items-center gap-4">
+        <span className="flex size-14 items-center justify-center rounded-full bg-ink text-lg font-bold text-white">
+          {initials(user.name)}
+        </span>
+        <div>
+          <p className="text-lg font-bold">{user.name}</p>
+          <p className="text-sm text-muted">Compte n° {user.id}</p>
+        </div>
+      </div>
+      <dl className="mt-6 divide-y divide-border rounded-lg border border-border">
+        {rows.map(([label, value]) => (
+          <div key={label} className="flex items-center justify-between gap-4 px-4 py-3 text-sm">
+            <dt className="text-muted">{label}</dt>
+            <dd className="text-right font-medium break-all">{value}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
   )
 }

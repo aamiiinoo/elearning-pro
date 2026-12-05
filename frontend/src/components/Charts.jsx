@@ -16,7 +16,7 @@ import {
 import Icon from './Icon'
 
 // Couleurs des graphiques (reprises du design system)
-const CHART_COLORS = ['#0f766e', '#c2410c', '#0369a1', '#7c3aed', '#be185d', '#65a30d']
+const CHART_COLORS = ['#0f766e', '#f97316', '#f5b82e', '#1f2937', '#0369a1', '#65a30d']
 
 // Style commun des infobulles
 const tooltipStyle = { borderRadius: 10, border: '1px solid #e2e8f0', fontSize: 13 }
@@ -77,7 +77,8 @@ export function DonutChart({ data, name }) {
           ))}
         </Pie>
         <Tooltip contentStyle={tooltipStyle} formatter={(value) => [value, name]} />
-        <Legend iconType="circle" wrapperStyle={{ fontSize: 13 }} />
+        {/* formatter : texte de la légende en couleur foncée (lisible), seule la pastille est colorée */}
+        <Legend iconType="circle" wrapperStyle={{ fontSize: 13 }} formatter={(value) => <span style={{ color: '#102a28' }}>{value}</span>} />
       </PieChart>
     </ResponsiveContainer>
   )
@@ -90,8 +91,8 @@ export function HorizontalBarChart({ data, name, color = CHART_COLORS[0] }) {
       <BarChart data={data} layout="vertical" margin={{ top: 0, right: 20, left: 0, bottom: 0 }}>
         <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" horizontal={false} />
         <XAxis type="number" allowDecimals={false} tick={{ fontSize: 12, fill: '#475569' }} tickLine={false} axisLine={false} />
-        <YAxis type="category" dataKey="name" width={170} tick={{ fontSize: 12, fill: '#134e4a' }} tickLine={false} axisLine={false} />
-        <Tooltip contentStyle={tooltipStyle} cursor={{ fill: '#f0fdfa' }} />
+        <YAxis type="category" dataKey="name" width={170} tick={{ fontSize: 12, fill: '#102a28' }} tickLine={false} axisLine={false} />
+        <Tooltip contentStyle={tooltipStyle} cursor={{ fill: '#faf8f4' }} />
         <Bar dataKey="value" name={name} fill={color} radius={[0, 6, 6, 0]} barSize={22} />
       </BarChart>
     </ResponsiveContainer>

@@ -2,38 +2,23 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useNavigate } from 'react-router'
 import toast from 'react-hot-toast'
 import { useAuth } from '../context/useAuth'
-import { ROLES, initials } from '../utils/format'
+import { ROLES, homePathFor, initials } from '../utils/format'
 import Icon from './Icon'
 import Logo from './Logo'
 
-// Liens du menu selon le rôle ("end: true" = actif seulement sur l'URL exacte)
-const LINKS = {
-  guest: [
-    { to: '/', label: 'Accueil', end: true },
-    { to: '/courses', label: 'Catalogue' },
-  ],
-  student: [
-    { to: '/courses', label: 'Catalogue' },
-    { to: '/my-courses', label: 'Mes formations' },
-  ],
-  instructor: [
-    { to: '/instructor', label: 'Tableau de bord', end: true },
-    { to: '/instructor/courses', label: 'Mes formations' },
-    { to: '/courses', label: 'Catalogue' },
-  ],
-  admin: [
-    { to: '/admin', label: 'Tableau de bord', end: true },
-    { to: '/admin/courses', label: 'Validation' },
-    { to: '/admin/users', label: 'Utilisateurs' },
-    { to: '/admin/categories', label: 'Catégories' },
-    { to: '/courses', label: 'Catalogue' },
-  ],
-}
+/**
+ * Barre de navigation des pages publiques (accueil, catalogue, détail, leçon...).
+ * Les menus propres à chaque rôle sont dans la sidebar de son espace (DashboardLayout).
+ */
+const LINKS = [
+  { to: '/', label: 'Accueil', end: true }, // end: true = actif seulement sur l'URL exacte
+  { to: '/courses', label: 'Catalogue' },
+]
 
-// Classes d'un lien selon qu'il est actif (page courante) ou non
+// Lien actif = texte foncé + petit trait teal en dessous (pseudo-élément "after")
 function linkClass({ isActive }) {
-  return `rounded-lg px-3 py-2 text-sm font-medium transition-colors duration-150 ${
-    isActive ? 'bg-primary-soft text-primary' : 'text-muted hover:bg-slate-100 hover:text-foreground'
+  return `relative px-3 py-2 text-sm font-semibold transition-colors duration-150 after:absolute after:inset-x-3 after:-bottom-1 after:h-0.5 after:rounded-full ${
+    isActive ? 'text-foreground after:bg-primary' : 'text-muted after:bg-transparent hover:text-foreground'
   }`
 }
 
@@ -43,8 +28,6 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false) // menu mobile ouvert ?
   const [userMenuOpen, setUserMenuOpen] = useState(false) // menu du compte ouvert ?
   const userMenuRef = useRef(null)
-
-  const links = LINKS[user?.role ?? 'guest']
 
   // Ferme le menu du compte quand on clique ailleurs ou qu'on appuie sur Échap
   useEffect(() => {
@@ -75,14 +58,23 @@ export default function Navbar() {
     navigate('/')
   }
 
+  // Recherche rapide : envoie vers le catalogue avec ?q=...
+  function handleSearch(event) {
+    event.preventDefault()
+    const q = new FormData(event.target).get('q').trim()
+    event.target.reset()
+    closeMenus()
+    navigate(q ? `/courses?q=${encodeURIComponent(q)}` : '/courses')
+  }
+
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-white/95 backdrop-blur">
-      <nav className="container-page flex h-16 items-center justify-between gap-4" aria-label="Navigation principale">
+    <header className="sticky top-0 z-40 border-b border-border/70 bg-background/95 backdrop-blur">
+      <nav className="container-page flex h-18 items-center justify-between gap-4" aria-label="Navigation principale">
         <Logo onClick={closeMenus} />
 
         {/* Liens (ordinateur) */}
-        <div className="hidden items-center gap-1 md:flex">
-          {links.map((link) => (
+        <div className="hidden items-center gap-2 md:flex">
+          {LINKS.map((link) => (
             <NavLink key={link.to} to={link.to} end={link.end} className={linkClass}>
               {link.label}
             </NavLink>
@@ -90,58 +82,74 @@ export default function Navbar() {
         </div>
 
         <div className="flex items-center gap-2">
-          {user ? (
-            // Menu du compte
-            <div className="relative" ref={userMenuRef}>
-              <button
-                type="button"
-                onClick={() => setUserMenuOpen(!userMenuOpen)}
-                className="flex cursor-pointer items-center gap-2 rounded-lg p-1.5 transition-colors duration-150 hover:bg-slate-100"
-                aria-expanded={userMenuOpen}
-                aria-haspopup="menu"
-              >
-                <span className="flex size-8 items-center justify-center rounded-full bg-primary text-xs font-bold text-white">
-                  {initials(user.name)}
-                </span>
-                <span className="hidden text-left text-sm leading-tight lg:block">
-                  <span className="block font-semibold">{user.name}</span>
-                  <span className="block text-xs text-muted">{ROLES[user.role]}</span>
-                </span>
-                <Icon name="chevron-down" className="hidden size-4 text-muted sm:block" />
-              </button>
+          {/* Recherche en « pilule » (grand écran) */}
+          <form onSubmit={handleSearch} role="search" className="relative hidden lg:block">
+            <label htmlFor="nav-search" className="sr-only">
+              Rechercher une formation
+            </label>
+            <Icon name="search" className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted" />
+            <input
+              id="nav-search"
+              name="q"
+              type="search"
+              placeholder="Rechercher une formation"
+              className="h-10 w-60 rounded-full border border-border bg-white pr-4 pl-10 text-sm placeholder:text-slate-400 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+            />
+          </form>
 
-              {userMenuOpen && (
-                <div className="card absolute right-0 mt-2 w-56 p-1.5 shadow-lg" role="menu">
-                  <div className="border-b border-border px-3 py-2 lg:hidden">
-                    <p className="truncate text-sm font-semibold">{user.name}</p>
-                    <p className="text-xs text-muted">{ROLES[user.role]}</p>
+          {user ? (
+            <>
+              <Link to={homePathFor(user)} className="btn btn-primary hidden rounded-full sm:inline-flex">
+                <Icon name="dashboard" className="size-4" /> Mon espace
+              </Link>
+
+              {/* Menu du compte */}
+              <div className="relative" ref={userMenuRef}>
+                <button
+                  type="button"
+                  onClick={() => setUserMenuOpen(!userMenuOpen)}
+                  className="flex cursor-pointer items-center gap-1 rounded-full p-1 transition-colors duration-150 hover:bg-slate-100"
+                  aria-expanded={userMenuOpen}
+                  aria-haspopup="menu"
+                  aria-label={`Menu du compte de ${user.name}`}
+                >
+                  <span className="flex size-9 items-center justify-center rounded-full bg-ink text-xs font-bold text-white">
+                    {initials(user.name)}
+                  </span>
+                  <Icon name="chevron-down" className="hidden size-4 text-muted sm:block" />
+                </button>
+
+                {userMenuOpen && (
+                  <div className="card absolute right-0 mt-2 w-60 p-1.5 shadow-lg" role="menu">
+                    <div className="border-b border-border px-3 py-2">
+                      <p className="truncate text-sm font-semibold">{user.name}</p>
+                      <p className="text-xs text-muted">{ROLES[user.role]}</p>
+                    </div>
+                    <MenuLink to={homePathFor(user)} icon="dashboard" onClick={closeMenus}>
+                      Mon espace
+                    </MenuLink>
+                    <MenuLink to="/profile" icon="user" onClick={closeMenus}>
+                      Mon profil
+                    </MenuLink>
+                    <button
+                      type="button"
+                      onClick={handleLogout}
+                      role="menuitem"
+                      className="flex w-full cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-danger hover:bg-danger-soft"
+                    >
+                      <Icon name="log-out" className="size-4" /> Se déconnecter
+                    </button>
                   </div>
-                  <Link
-                    to="/profile"
-                    onClick={closeMenus}
-                    role="menuitem"
-                    className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm hover:bg-slate-100"
-                  >
-                    <Icon name="user" className="size-4 text-muted" /> Mon profil
-                  </Link>
-                  <button
-                    type="button"
-                    onClick={handleLogout}
-                    role="menuitem"
-                    className="flex w-full cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-danger hover:bg-danger-soft"
-                  >
-                    <Icon name="log-out" className="size-4" /> Se déconnecter
-                  </button>
-                </div>
-              )}
-            </div>
+                )}
+              </div>
+            </>
           ) : (
             // Visiteur : boutons de connexion / inscription
             <div className="hidden items-center gap-2 sm:flex">
               <Link to="/login" className="btn btn-ghost">
                 Connexion
               </Link>
-              <Link to="/register" className="btn btn-primary">
+              <Link to="/register" className="btn btn-primary rounded-full px-5">
                 S’inscrire
               </Link>
             </div>
@@ -165,12 +173,23 @@ export default function Navbar() {
       {mobileOpen && (
         <div id="mobile-menu" className="border-t border-border bg-white md:hidden">
           <div className="container-page flex flex-col gap-1 py-3">
-            {links.map((link) => (
-              <NavLink key={link.to} to={link.to} end={link.end} className={linkClass} onClick={closeMenus}>
+            <form onSubmit={handleSearch} role="search" className="relative mb-2">
+              <label htmlFor="mobile-search" className="sr-only">
+                Rechercher une formation
+              </label>
+              <Icon name="search" className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted" />
+              <input id="mobile-search" name="q" type="search" placeholder="Rechercher une formation" className="input pl-9" />
+            </form>
+            {LINKS.map((link) => (
+              <NavLink key={link.to} to={link.to} end={link.end} className="rounded-lg px-3 py-2 text-sm font-semibold hover:bg-slate-100" onClick={closeMenus}>
                 {link.label}
               </NavLink>
             ))}
-            {!user && (
+            {user ? (
+              <Link to={homePathFor(user)} onClick={closeMenus} className="btn btn-primary mt-2">
+                <Icon name="dashboard" className="size-4" /> Mon espace
+              </Link>
+            ) : (
               <div className="mt-2 grid grid-cols-2 gap-2 border-t border-border pt-3">
                 <Link to="/login" onClick={closeMenus} className="btn btn-secondary">
                   Connexion
@@ -184,5 +203,14 @@ export default function Navbar() {
         </div>
       )}
     </header>
+  )
+}
+
+/** Un lien du menu du compte. */
+function MenuLink({ to, icon, onClick, children }) {
+  return (
+    <Link to={to} onClick={onClick} role="menuitem" className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm hover:bg-slate-100">
+      <Icon name={icon} className="size-4 text-muted" /> {children}
+    </Link>
   )
 }

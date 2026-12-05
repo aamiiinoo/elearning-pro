@@ -11,7 +11,7 @@ import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 // Les deux rôles proposés à l'inscription (l'admin vient uniquement des seeders)
 const ROLE_CHOICES = [
   { value: 'student', icon: 'graduation-cap', title: 'Étudiant', text: 'Je veux suivre des formations.' },
-  { value: 'instructor', icon: 'book-open', title: 'Formateur', text: 'Je veux créer et publier des formations.' },
+  { value: 'instructor', icon: 'presentation', title: 'Formateur', text: 'Je veux créer et publier des formations.' },
 ]
 
 export default function RegisterPage() {

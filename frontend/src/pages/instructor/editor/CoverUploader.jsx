@@ -10,7 +10,7 @@ const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp']
 const MAX_SIZE = 2 * 1024 * 1024 // 2 Mo, comme la règle de validation de l'API
 
 /** Upload de l'image de couverture avec aperçu avant l'envoi. */
-export default function CoverUploader({ course, locked, onUploaded }) {
+export default function CoverUploader({ course, onUploaded }) {
   const [file, setFile] = useState(null)
   const [preview, setPreview] = useState(null) // adresse temporaire de l'image choisie
   const [error, setError] = useState('')
@@ -87,9 +87,9 @@ export default function CoverUploader({ course, locked, onUploaded }) {
           </div>
         ) : (
           // Le vrai <input type="file"> est caché : on clique sur le label stylé comme un bouton
-          <label className={`btn btn-secondary w-fit has-focus-visible:outline-2 has-focus-visible:outline-primary ${locked ? 'pointer-events-none opacity-50' : ''}`}>
+          <label className="btn btn-secondary w-fit has-focus-visible:outline-2 has-focus-visible:outline-primary">
             <Icon name="image" className="size-4" /> Choisir une image
-            <input type="file" accept="image/jpeg,image/png,image/webp" onChange={handleChange} className="sr-only" disabled={locked} />
+            <input type="file" accept="image/jpeg,image/png,image/webp" onChange={handleChange} className="sr-only" />
           </label>
         )}
 

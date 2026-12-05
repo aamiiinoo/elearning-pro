@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router'
 import { EmptyState, ErrorState, PageLoader } from '../../components/Feedback'
 import Icon from '../../components/Icon'
 import ProgressBar from '../../components/ProgressBar'
+import { RatingSummary, Stars } from '../../components/StarRating'
 import { useApi } from '../../hooks/useApi'
 import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 import { formatDate, initials } from '../../utils/format'
@@ -30,7 +31,7 @@ export default function CourseStudentsPage() {
     : 0
 
   return (
-    <div className="container-page py-10">
+    <div className="container-page py-8 lg:py-10">
       <Link to="/instructor/courses" className="flex w-fit items-center gap-1 text-sm text-muted hover:text-primary">
         <Icon name="arrow-left" className="size-4" /> Mes formations
       </Link>
@@ -112,6 +113,41 @@ export default function CourseStudentsPage() {
           </div>
         </>
       )}
+
+      <ReviewsSection reviews={data.reviews} />
     </div>
+  )
+}
+
+/** Avis laissés par les étudiants sur cette formation. */
+function ReviewsSection({ reviews }) {
+  const average = reviews.length ? reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length : null
+
+  return (
+    <section className="mt-10" aria-labelledby="reviews-title">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <h2 id="reviews-title" className="text-xl font-bold">
+          Avis des étudiants
+        </h2>
+        <RatingSummary rating={average} count={reviews.length} />
+      </div>
+
+      {reviews.length === 0 ? (
+        <p className="card mt-4 p-6 text-sm text-muted">Aucun avis pour le moment. Les étudiants inscrits peuvent noter la formation.</p>
+      ) : (
+        <ul className="mt-4 grid gap-4 md:grid-cols-2">
+          {reviews.map((review) => (
+            <li key={review.id} className="card p-5">
+              <div className="flex items-center justify-between gap-3">
+                <p className="font-semibold">{review.user?.name}</p>
+                <Stars rating={review.rating} />
+              </div>
+              <p className="mt-1 text-xs text-muted">{formatDate(review.created_at)}</p>
+              {review.comment && <p className="mt-3 text-sm">{review.comment}</p>}
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
   )
 }

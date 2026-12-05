@@ -60,7 +60,6 @@ export default function CourseEditorPage() {
 
   // ---------- Mode modification ----------
   const current = course.data.data
-  const locked = current.status === 'pending' // pas de modification pendant la validation
   const canSubmit = ['draft', 'rejected'].includes(current.status) && current.lessons_count > 0
 
   async function handleSubmitForReview() {
@@ -107,19 +106,19 @@ export default function CourseEditorPage() {
 
       <div className="mt-8 space-y-8">
         <EditorSection title="Informations générales" description="Le titre, la description, la catégorie et le niveau.">
-          <CourseInfoForm key={current.id} course={current} categories={categoryList} locked={locked} onSaved={() => course.reload()} />
+          {/* onSaved recharge la formation : son statut peut avoir changé (retour en validation) */}
+          <CourseInfoForm key={current.id} course={current} categories={categoryList} onSaved={() => course.reload()} />
         </EditorSection>
 
         <EditorSection title="Image de couverture" description="Elle apparaît dans le catalogue et sur la page de la formation.">
           <CoverUploader
             course={current}
-            locked={locked}
             onUploaded={(coverUrl) => course.setData((previous) => ({ ...previous, data: { ...previous.data, cover_url: coverUrl } }))}
           />
         </EditorSection>
 
         <EditorSection title="Leçons" description="Le programme de la formation, dans l’ordre où les étudiants le suivront.">
-          <LessonManager courseId={current.id} locked={locked} onChange={() => course.reload()} />
+          <LessonManager courseId={current.id} onChange={() => course.reload()} />
         </EditorSection>
       </div>
     </div>
@@ -158,12 +157,13 @@ function StatusBanner({ course }) {
     pending: {
       className: 'border-warning/30 bg-warning-soft text-warning',
       icon: 'clock',
-      text: 'En attente de validation par un administrateur. Les modifications sont bloquées pendant l’examen.',
+      text: 'En attente de validation par un administrateur. Vous pouvez encore la corriger : l’administrateur examinera la dernière version.',
     },
     published: {
       className: 'border-success/30 bg-success-soft text-success',
       icon: 'check-circle',
-      text: 'Publiée : la formation est visible dans le catalogue. Vos modifications sont visibles immédiatement.',
+      text:
+        'Publiée : la formation est visible dans le catalogue. Attention : modifier le titre, la description, la catégorie, le niveau ou les leçons la renverra en validation (les étudiants déjà inscrits gardent leur accès). Changer l’image ou l’ordre des leçons ne la renvoie pas en validation.',
     },
     rejected: {
       className: 'border-danger/30 bg-danger-soft text-danger',

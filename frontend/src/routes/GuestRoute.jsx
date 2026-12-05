@@ -1,7 +1,7 @@
 import { Navigate, Outlet } from 'react-router'
+import { PageLoader } from '../components/Feedback'
 import { useAuth } from '../context/useAuth'
 import { homePathFor } from '../utils/format'
-import { PageLoader } from './Feedback'
 
 /** Pages réservées aux visiteurs (connexion, inscription) : un utilisateur connecté est redirigé. */
 export default function GuestRoute() {

@@ -2,21 +2,28 @@
 @import "tailwindcss";
 
 /*
-  Design system E-Learning Pro (généré avec la skill ui-ux-pro-max puis ajusté pour le contraste).
+  Design system E-Learning Pro (skill ui-ux-pro-max, puis inspiré de la référence visuelle fournie :
+  fond blanc cassé chaud, teal + orange, titres de section en serif, boutons « pilule » sur l'accueil).
   Chaque variable --color-xxx crée automatiquement les classes bg-xxx, text-xxx, border-xxx...
   Exemple : --color-primary  =>  bg-primary, text-primary, ring-primary
 */
 @theme {
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  /* Police d'affichage (serif) : titres de section et logo => classe font-display */
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
 
   --color-primary: #0f766e; /* teal : boutons principaux, liens (contraste 5,5:1 avec du blanc) */
   --color-primary-hover: #115e59;
   --color-primary-soft: #ccfbf1; /* fonds légers : badges, zones sélectionnées */
-  --color-accent: #c2410c; /* orange : appels à l'action secondaires, étoiles */
+  --color-accent: #c2410c; /* orange foncé : textes et étoiles (contraste suffisant sur blanc) */
+  --color-accent-bright: #f97316; /* orange vif : éléments décoratifs (jamais pour du petit texte) */
   --color-accent-soft: #ffedd5;
-  --color-background: #f0fdfa; /* fond des pages */
-  --color-foreground: #134e4a; /* texte principal */
-  --color-muted: #475569; /* texte secondaire */
+  --color-sun: #f5b82e; /* jaune chaud : touches de couleur dans les illustrations */
+  --color-sun-soft: #fef3d7;
+  --color-ink: #1f2937; /* ardoise foncée : bandeaux contrastés */
+  --color-background: #faf8f4; /* fond des pages : blanc cassé chaud */
+  --color-foreground: #102a28; /* texte principal : presque noir, teinté de teal */
+  --color-muted: #4b5563; /* texte secondaire */
   --color-border: #e2e8f0;
   --color-danger: #dc2626;
   --color-danger-soft: #fee2e2;
@@ -98,6 +105,21 @@
   /* Petites étiquettes (statut, niveau, rôle) */
   .badge {
     @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold;
+  }
+
+  /* Petite accroche au-dessus d'un grand titre (ex. « Plateforme d'apprentissage ») */
+  .eyebrow {
+    @apply text-sm font-bold tracking-[0.18em] text-accent;
+  }
+
+  /* Titre de section en serif (accueil, sections publiques) */
+  .section-title {
+    @apply font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl;
+  }
+
+  /* Bouton « pilule » des grandes actions de l'accueil */
+  .btn-pill {
+    @apply rounded-full px-6 py-3 text-base shadow-lg shadow-primary/20;
   }
 }
 

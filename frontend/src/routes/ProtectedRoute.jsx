@@ -1,12 +1,12 @@
 import { Navigate, Outlet, useLocation } from 'react-router'
+import { PageLoader } from '../components/Feedback'
 import { useAuth } from '../context/useAuth'
-import { homePathFor } from '../utils/format'
-import { PageLoader } from './Feedback'
+import ForbiddenPage from '../pages/public/ForbiddenPage'
 
 /**
  * Protège un groupe de routes.
  * - pas connecté          -> redirection vers /login (on retient la page demandée)
- * - mauvais rôle          -> redirection vers la page d'accueil de son rôle
+ * - mauvais rôle          -> page 403 « Accès refusé »
  * - roles non précisé     -> il suffit d'être connecté
  *
  * Exemple dans App.jsx : <Route element={<ProtectedRoute roles={['admin']} />}> ... </Route>
@@ -23,7 +23,7 @@ export default function ProtectedRoute({ roles }) {
   }
 
   if (roles && !roles.includes(user.role)) {
-    return <Navigate to={homePathFor(user)} replace />
+    return <ForbiddenPage />
   }
 
   // <Outlet /> affiche la route enfant demandée

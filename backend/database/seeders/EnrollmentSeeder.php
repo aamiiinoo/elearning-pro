@@ -83,7 +83,7 @@ class EnrollmentSeeder extends Seeder
             'user_id' => $student->id,
             'course_id' => $course->id,
             // Formation terminée = 100 % des leçons
-            'completed_at' => $done === $total ? $date->copy()->addDays(10) : null,
+            'completed_at' => $done === $total ? $this->notInFuture($date->copy()->addDays(10)) : null,
             'created_at' => $date,
             'updated_at' => $date,
         ]);
@@ -92,8 +92,8 @@ class EnrollmentSeeder extends Seeder
             LessonCompletion::create([
                 'user_id' => $student->id,
                 'lesson_id' => $lesson->id,
-                'created_at' => $date->copy()->addDays($i + 1),
-                'updated_at' => $date->copy()->addDays($i + 1),
+                'created_at' => $this->notInFuture($date->copy()->addDays($i + 1)),
+                'updated_at' => $this->notInFuture($date->copy()->addDays($i + 1)),
             ]);
         }
 
@@ -101,7 +101,7 @@ class EnrollmentSeeder extends Seeder
         if ($done > 0) {
             $enrollment->update([
                 'last_lesson_id' => $course->lessons[$done - 1]->id,
-                'last_accessed_at' => $date->copy()->addDays($done),
+                'last_accessed_at' => $this->notInFuture($date->copy()->addDays($done)),
             ]);
         }
 
@@ -112,10 +112,16 @@ class EnrollmentSeeder extends Seeder
                 'course_id' => $course->id,
                 'rating' => $rating,
                 'comment' => $comments[mt_rand(0, count($comments) - 1)],
-                'created_at' => $enrollment->created_at->copy()->addDays(12),
-                'updated_at' => $enrollment->created_at->copy()->addDays(12),
+                'created_at' => $this->notInFuture($enrollment->created_at->copy()->addDays(12)),
+                'updated_at' => $this->notInFuture($enrollment->created_at->copy()->addDays(12)),
             ]);
         }
+    }
+
+    /** Une date de démo ne doit jamais être dans le futur : on la limite à « maintenant ». */
+    private function notInFuture(Carbon $date): Carbon
+    {
+        return $date->isFuture() ? now() : $date;
     }
 
     /** Note entre 2 et 5, avec plus de bonnes notes que de mauvaises. */

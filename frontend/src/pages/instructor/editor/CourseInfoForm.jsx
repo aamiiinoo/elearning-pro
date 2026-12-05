@@ -10,7 +10,7 @@ import { LEVELS, getErrorMessage, getFieldErrors } from '../../../utils/format'
  * - course = {...} : modification (PUT /instructor/courses/{id})
  * onSaved(courseRenvoyéParLApi) est appelé après l'enregistrement.
  */
-export default function CourseInfoForm({ course, categories, locked = false, onSaved }) {
+export default function CourseInfoForm({ course, categories, onSaved }) {
   const [form, setForm] = useState({
     title: course?.title ?? '',
     description: course?.description ?? '',
@@ -52,8 +52,8 @@ export default function CourseInfoForm({ course, categories, locked = false, onS
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5" noValidate>
-      {/* fieldset disabled : désactive tous les champs d'un coup quand la formation est en validation */}
-      <fieldset disabled={locked} className="space-y-5">
+      {/* fieldset disabled : désactive tous les champs d'un coup pendant l'enregistrement (pas de double envoi) */}
+      <fieldset disabled={saving} className="space-y-5">
         <div>
           <label htmlFor="title" className="label">
             Titre de la formation <span className="text-danger">*</span>

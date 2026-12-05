@@ -119,7 +119,9 @@ export default function LoginPage() {
           </p>
         </form>
 
-        {/* Comptes de démonstration */}
+        {/* Comptes de démonstration : affichés seulement en développement (npm run dev),
+            jamais dans la version de production (npm run build) */}
+        {import.meta.env.DEV && (
         <div className="mt-6 rounded-xl border border-dashed border-primary/40 bg-white/60 p-5">
           <p className="flex items-center gap-2 text-sm font-semibold">
             <Icon name="user-check" className="size-4 text-primary" /> Comptes de démonstration
@@ -133,6 +135,7 @@ export default function LoginPage() {
             ))}
           </div>
         </div>
+        )}
       </div>
     </div>
   )

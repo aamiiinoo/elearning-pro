@@ -95,5 +95,25 @@ export function homePathFor(user) {
   if (!user) return '/'
   if (user.role === 'admin') return '/admin'
   if (user.role === 'instructor') return '/instructor'
-  return '/my-courses'
+  return '/student'
+}
+
+/** "2026-12-05T10:00:00Z" -> "il y a 3 jours" (dates récentes du tableau de bord). */
+export function timeAgo(isoDate) {
+  if (!isoDate) return '—'
+  const seconds = Math.round((new Date(isoDate).getTime() - Date.now()) / 1000)
+  // Intl.RelativeTimeFormat : formatage des durées relatives fourni par le navigateur, en français
+  const formatter = new Intl.RelativeTimeFormat('fr', { numeric: 'auto' })
+  const units = [
+    ['year', 31536000],
+    ['month', 2592000],
+    ['week', 604800],
+    ['day', 86400],
+    ['hour', 3600],
+    ['minute', 60],
+  ]
+  for (const [unit, size] of units) {
+    if (Math.abs(seconds) >= size) return formatter.format(Math.round(seconds / size), unit)
+  }
+  return 'à l’instant'
 }
