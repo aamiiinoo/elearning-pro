@@ -3,7 +3,7 @@
 Une case cochée = phase terminée, vérifiée (tests/build), commitée et poussée.
 
 - [x] 0. Vérifier l'environnement, créer la base, git init, premier commit, remote, premier push
-- [ ] 1. Backend : projet Laravel, .env MySQL, install:api, CORS, langue fr
+- [x] 1. Backend : projet Laravel, .env MySQL, install:api, CORS, langue fr
 - [ ] 2. Migrations, models, relations, factories, seeders
 - [ ] 3. Authentification + rôles + middleware + compte désactivé
 - [ ] 4. Catégories, formations, leçons, upload, policies, cycle de validation
