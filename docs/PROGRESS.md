@@ -11,7 +11,7 @@ Une case cochée = phase terminée, vérifiée (tests/build), commitée et pouss
 - [x] 6. Statistiques formateur et admin, gestion des utilisateurs
 - [x] 7. Tests backend (tous verts) — 72 tests Feature, 254 assertions
 - [x] 8. Frontend : Vite + React + Tailwind + Router + axios + AuthContext + layout
-- [ ] 9. Pages publiques
+- [x] 9. Pages publiques
 - [ ] 10. Pages étudiant
 - [ ] 11. Pages formateur
 - [ ] 12. Pages admin
