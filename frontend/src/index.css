@@ -1,0 +1,114 @@
+/* Tailwind CSS v4 : une seule ligne importe tout le framework */
+@import "tailwindcss";
+
+/*
+  Design system E-Learning Pro (généré avec la skill ui-ux-pro-max puis ajusté pour le contraste).
+  Chaque variable --color-xxx crée automatiquement les classes bg-xxx, text-xxx, border-xxx...
+  Exemple : --color-primary  =>  bg-primary, text-primary, ring-primary
+*/
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-primary: #0f766e; /* teal : boutons principaux, liens (contraste 5,5:1 avec du blanc) */
+  --color-primary-hover: #115e59;
+  --color-primary-soft: #ccfbf1; /* fonds légers : badges, zones sélectionnées */
+  --color-accent: #c2410c; /* orange : appels à l'action secondaires, étoiles */
+  --color-accent-soft: #ffedd5;
+  --color-background: #f0fdfa; /* fond des pages */
+  --color-foreground: #134e4a; /* texte principal */
+  --color-muted: #475569; /* texte secondaire */
+  --color-border: #e2e8f0;
+  --color-danger: #dc2626;
+  --color-danger-soft: #fee2e2;
+  --color-success: #15803d;
+  --color-success-soft: #dcfce7;
+  --color-warning: #b45309;
+  --color-warning-soft: #fef3c7;
+}
+
+/* Styles de base */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance; /* titres courts mieux répartis sur plusieurs lignes */
+  }
+
+  /* Anneau de focus visible pour la navigation au clavier (accessibilité) */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+}
+
+/* Composants réutilisables : on les écrit une fois ici au lieu de répéter les classes partout */
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .card {
+    @apply rounded-xl border border-border bg-white shadow-sm;
+  }
+
+  /* Boutons */
+  .btn {
+    @apply inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-sm {
+    @apply min-h-8 px-3 py-1.5 text-xs;
+  }
+  .btn-primary {
+    @apply bg-primary text-white hover:bg-primary-hover;
+  }
+  .btn-accent {
+    @apply bg-accent text-white hover:bg-orange-800;
+  }
+  .btn-secondary {
+    @apply border border-border bg-white text-foreground hover:bg-slate-50;
+  }
+  .btn-ghost {
+    @apply text-muted hover:bg-slate-100 hover:text-foreground;
+  }
+  .btn-danger {
+    @apply bg-danger text-white hover:bg-red-700;
+  }
+
+  /* Champs de formulaire */
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-foreground;
+  }
+  .input {
+    @apply block w-full rounded-lg border border-border bg-white px-3 py-2.5 text-base text-foreground placeholder:text-slate-400 transition-colors duration-150 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 sm:text-sm;
+  }
+  .input-error {
+    @apply border-danger focus:border-danger focus:ring-danger/20;
+  }
+  .field-error {
+    @apply mt-1.5 text-sm text-danger;
+  }
+
+  /* Petites étiquettes (statut, niveau, rôle) */
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold;
+  }
+}
+
+/* Respecte le réglage "réduire les animations" du système */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

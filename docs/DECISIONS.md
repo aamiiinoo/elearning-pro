@@ -30,4 +30,9 @@ Chaque ligne : la décision, puis la raison.
 - **Statistiques groupées par mois en PHP** (StatsService) : même code pour MySQL et SQLite (tests).
 - **L'admin ne peut ni se désactiver, ni changer son rôle, ni se supprimer** (422) ; un formateur qui possède des formations doit rester formateur.
 - **Désactivation d'un compte = suppression immédiate de ses tokens.**
+- **Design system (ui-ux-pro-max, style Flat)** ajusté : primary #0F766E au lieu de #0D9488 et accent #C2410C au lieu de #D97706 (contraste ≥ 4,5:1 avec du texte blanc), police Plus Jakarta Sans au lieu de Baloo 2/Comic Neue (destinées aux enfants), bordures grises #E2E8F0.
+- **Icônes SVG écrites dans components/Icon.jsx** (tracés Lucide, licence ISC) plutôt que la bibliothèque lucide-react : le cahier des charges n'autorise que recharts et react-hot-toast en plus.
+- **Lint du front avec oxlint** : c'est l'outil fourni par le template Vite actuel (`npm run lint`).
+- **Token Sanctum dans le localStorage** : simple à comprendre et suffisant pour une API à tokens Bearer ; un 401 vide le token et renvoie vers la connexion.
+- **React Router en mode « déclaratif » (`<BrowserRouter>` + `<Routes>`)** : la forme la plus proche du cours, sans loaders ni data router.
 - **E-mail Git « noreply » de GitHub, configuré seulement pour ce dépôt** : GitHub refusait le push (GH007, protection de l'e-mail privé) ; les commits non encore poussés ont été réécrits avec cette adresse, sans force push.

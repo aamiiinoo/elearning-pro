@@ -10,7 +10,7 @@ Une case cochée = phase terminée, vérifiée (tests/build), commitée et pouss
 - [x] 5. Inscriptions, progression, avis
 - [x] 6. Statistiques formateur et admin, gestion des utilisateurs
 - [x] 7. Tests backend (tous verts) — 72 tests Feature, 254 assertions
-- [ ] 8. Frontend : Vite + React + Tailwind + Router + axios + AuthContext + layout
+- [x] 8. Frontend : Vite + React + Tailwind + Router + axios + AuthContext + layout
 - [ ] 9. Pages publiques
 - [ ] 10. Pages étudiant
 - [ ] 11. Pages formateur
@@ -22,4 +22,4 @@ Une case cochée = phase terminée, vérifiée (tests/build), commitée et pouss
 ## Notes pour la reprise
 
 - Push GitHub opérationnel (e-mail noreply configuré localement dans le dépôt).
-- Prochaine étape : phase 8 (frontend), en commençant par générer le design system avec la skill ui-ux-pro-max.
+- Design system : tokens dans frontend/src/index.css (@theme), classes .btn/.input/.card/.badge ; voir DECISIONS.md.
