@@ -5,6 +5,7 @@ import Icon from '../../components/Icon'
 import Pagination from '../../components/Pagination'
 import { useApi } from '../../hooks/useApi'
 import { LEVELS } from '../../utils/format'
+import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 
 const SORTS = {
   recent: 'Plus récentes',
@@ -19,6 +20,7 @@ const SORTS = {
  * et le bouton « retour » du navigateur fonctionne.
  */
 export default function CatalogPage() {
+  useDocumentTitle('Catalogue')
   const [searchParams, setSearchParams] = useSearchParams()
 
   // Valeurs lues dans l'URL

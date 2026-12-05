@@ -6,9 +6,11 @@ import PageHeader from '../../components/PageHeader'
 import StatCard from '../../components/StatCard'
 import { useApi } from '../../hooks/useApi'
 import { formatRating } from '../../utils/format'
+import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 
 /** Tableau de bord de l'administrateur : statistiques globales de la plateforme. */
 export default function AdminDashboardPage() {
+  useDocumentTitle('Tableau de bord admin')
   const { data, loading, error, reload } = useApi('/admin/stats')
 
   if (loading && !data) return <PageLoader />

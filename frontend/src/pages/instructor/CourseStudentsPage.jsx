@@ -3,12 +3,14 @@ import { EmptyState, ErrorState, PageLoader } from '../../components/Feedback'
 import Icon from '../../components/Icon'
 import ProgressBar from '../../components/ProgressBar'
 import { useApi } from '../../hooks/useApi'
+import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 import { formatDate, initials } from '../../utils/format'
 
 /** Inscrits d'une formation du formateur, avec la progression de chacun. */
 export default function CourseStudentsPage() {
   const { id } = useParams()
   const { data, loading, error, reload } = useApi(`/instructor/courses/${id}/students`)
+  useDocumentTitle(data ? `Inscrits : ${data.meta.course.title}` : 'Inscrits')
 
   if (loading && !data) return <PageLoader />
 

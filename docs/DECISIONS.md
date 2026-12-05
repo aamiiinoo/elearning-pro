@@ -35,4 +35,11 @@ Chaque ligne : la décision, puis la raison.
 - **Lint du front avec oxlint** : c'est l'outil fourni par le template Vite actuel (`npm run lint`).
 - **Token Sanctum dans le localStorage** : simple à comprendre et suffisant pour une API à tokens Bearer ; un 401 vide le token et renvoie vers la connexion.
 - **React Router en mode « déclaratif » (`<BrowserRouter>` + `<Routes>`)** : la forme la plus proche du cours, sans loaders ni data router.
+- **Custom hook useApi** pour tous les chargements (data / loading / error / reload) : évite de répéter le même useEffect dans chaque page ; `loading` est calculé pendant le rendu (pas de setState synchrone dans l'effet).
+- **Filtres du catalogue dans l'URL** (useSearchParams) : lien partageable et bouton « retour » du navigateur fonctionnel.
+- **Ordre des leçons avec des flèches ↑/↓** plutôt qu'un glisser-déposer : utilisable au clavier, sans bibliothèque supplémentaire.
+- **Fenêtres de confirmation avec l'élément natif `<dialog>`** : Échap, focus et fond grisé gérés par le navigateur.
+- **Pages formateur et admin chargées avec React.lazy** : recharts n'est téléchargé que sur les tableaux de bord (bundle principal ~408 Ko au lieu de ~848 Ko).
+- **Titre d'onglet par page (useDocumentTitle)** : repère pour l'utilisateur et les lecteurs d'écran.
+- **Comptes de démonstration cliquables sur la page de connexion** : facilite la présentation (ils n'existent qu'avec les seeders).
 - **E-mail Git « noreply » de GitHub, configuré seulement pour ce dépôt** : GitHub refusait le push (GH007, protection de l'e-mail privé) ; les commits non encore poussés ont été réécrits avec cette adresse, sans force push.

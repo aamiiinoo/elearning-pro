@@ -1,14 +1,7 @@
+import { lazy } from 'react'
 import { Route, Routes } from 'react-router'
 import GuestRoute from './components/GuestRoute'
 import ProtectedRoute from './components/ProtectedRoute'
-import AdminCategoriesPage from './pages/admin/AdminCategoriesPage'
-import AdminCoursesPage from './pages/admin/AdminCoursesPage'
-import AdminDashboardPage from './pages/admin/AdminDashboardPage'
-import AdminUsersPage from './pages/admin/AdminUsersPage'
-import CourseEditorPage from './pages/instructor/CourseEditorPage'
-import CourseStudentsPage from './pages/instructor/CourseStudentsPage'
-import InstructorCoursesPage from './pages/instructor/InstructorCoursesPage'
-import InstructorDashboardPage from './pages/instructor/InstructorDashboardPage'
 import LessonPage from './pages/student/LessonPage'
 import MyCoursesPage from './pages/student/MyCoursesPage'
 import ProfilePage from './pages/student/ProfilePage'
@@ -19,6 +12,19 @@ import HomePage from './pages/public/HomePage'
 import LoginPage from './pages/public/LoginPage'
 import NotFoundPage from './pages/public/NotFoundPage'
 import RegisterPage from './pages/public/RegisterPage'
+
+// Pages formateur et admin chargées « à la demande » (lazy) : leur code (et la bibliothèque
+// de graphiques recharts) n'est téléchargé que lorsqu'on les ouvre. Les visiteurs et les
+// étudiants téléchargent donc un fichier JavaScript beaucoup plus léger.
+// Le <Suspense> de MainLayout affiche un chargement pendant ce téléchargement.
+const InstructorDashboardPage = lazy(() => import('./pages/instructor/InstructorDashboardPage'))
+const InstructorCoursesPage = lazy(() => import('./pages/instructor/InstructorCoursesPage'))
+const CourseEditorPage = lazy(() => import('./pages/instructor/CourseEditorPage'))
+const CourseStudentsPage = lazy(() => import('./pages/instructor/CourseStudentsPage'))
+const AdminDashboardPage = lazy(() => import('./pages/admin/AdminDashboardPage'))
+const AdminCoursesPage = lazy(() => import('./pages/admin/AdminCoursesPage'))
+const AdminUsersPage = lazy(() => import('./pages/admin/AdminUsersPage'))
+const AdminCategoriesPage = lazy(() => import('./pages/admin/AdminCategoriesPage'))
 
 /** Table des routes de l'application. */
 export default function App() {

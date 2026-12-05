@@ -7,9 +7,11 @@ import { ConfirmDialog } from '../../components/Modal'
 import PageHeader from '../../components/PageHeader'
 import { useApi } from '../../hooks/useApi'
 import { getErrorMessage, getFieldErrors } from '../../utils/format'
+import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 
 /** Gestion des catégories : ajout, renommage et suppression (si elle ne contient aucune formation). */
 export default function AdminCategoriesPage() {
+  useDocumentTitle('Catégories')
   const { data, loading, error, reload } = useApi('/admin/categories')
   const [name, setName] = useState('') // champ « nouvelle catégorie »
   const [formError, setFormError] = useState('')

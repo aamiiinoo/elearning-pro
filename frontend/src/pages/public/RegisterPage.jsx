@@ -6,6 +6,7 @@ import Icon from '../../components/Icon'
 import PasswordInput from '../../components/PasswordInput'
 import { useAuth } from '../../context/useAuth'
 import { getErrorMessage, getFieldErrors, homePathFor } from '../../utils/format'
+import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 
 // Les deux rôles proposés à l'inscription (l'admin vient uniquement des seeders)
 const ROLE_CHOICES = [
@@ -14,6 +15,7 @@ const ROLE_CHOICES = [
 ]
 
 export default function RegisterPage() {
+  useDocumentTitle('Créer un compte')
   const { register } = useAuth()
   const navigate = useNavigate()
 

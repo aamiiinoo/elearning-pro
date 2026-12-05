@@ -6,9 +6,11 @@ import { Spinner } from '../../components/Feedback'
 import PasswordInput from '../../components/PasswordInput'
 import { useAuth } from '../../context/useAuth'
 import { formatDate, getErrorMessage, getFieldErrors, initials } from '../../utils/format'
+import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 
 /** Profil de l'utilisateur connecté (tous les rôles) : nom, e-mail, mot de passe. */
 export default function ProfilePage() {
+  useDocumentTitle('Mon profil')
   const { user, setUser } = useAuth()
   const [form, setForm] = useState({
     name: user.name,

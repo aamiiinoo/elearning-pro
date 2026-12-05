@@ -11,6 +11,7 @@ import PageHeader from '../../components/PageHeader'
 import Pagination from '../../components/Pagination'
 import { useApi } from '../../hooks/useApi'
 import { formatDate, getErrorMessage, getFieldErrors, plural } from '../../utils/format'
+import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 
 const TABS = [
   { value: 'pending', label: 'En attente' },
@@ -22,6 +23,7 @@ const TABS = [
 
 /** Validation des formations : l'admin publie ou refuse (avec un motif) les formations en attente. */
 export default function AdminCoursesPage() {
+  useDocumentTitle('Validation des formations')
   const [status, setStatus] = useState('pending')
   const [page, setPage] = useState(1)
   const { data, loading, error, reload } = useApi('/admin/courses', { status, page })

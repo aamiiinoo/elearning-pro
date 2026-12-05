@@ -1,8 +1,10 @@
 import { Link } from 'react-router'
 import Icon from '../../components/Icon'
+import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 
 /** Page 404 : affichée pour toute URL inconnue. */
 export default function NotFoundPage() {
+  useDocumentTitle('Page introuvable')
   return (
     <div className="container-page flex flex-col items-center py-24 text-center">
       <p className="text-7xl font-extrabold text-primary">404</p>

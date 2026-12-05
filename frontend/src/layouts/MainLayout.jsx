@@ -1,5 +1,6 @@
-import { useEffect } from 'react'
+import { Suspense, useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router'
+import { PageLoader } from '../components/Feedback'
 import Footer from '../components/Footer'
 import Navbar from '../components/Navbar'
 
@@ -23,7 +24,10 @@ export default function MainLayout() {
       </a>
       <Navbar />
       <main id="main" className="flex-1">
-        <Outlet />
+        {/* Suspense : affiche un chargement le temps de télécharger une page "lazy" (voir App.jsx) */}
+        <Suspense fallback={<PageLoader />}>
+          <Outlet />
+        </Suspense>
       </main>
       <Footer />
     </div>

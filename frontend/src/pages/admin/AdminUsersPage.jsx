@@ -9,9 +9,11 @@ import Pagination from '../../components/Pagination'
 import { useAuth } from '../../context/useAuth'
 import { useApi } from '../../hooks/useApi'
 import { ROLES, formatDate, getErrorMessage, initials } from '../../utils/format'
+import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 
 /** Gestion des utilisateurs : filtre par rôle/statut, changement de rôle, activation, suppression. */
 export default function AdminUsersPage() {
+  useDocumentTitle('Utilisateurs')
   const { user: me } = useAuth()
   const [filters, setFilters] = useState({ role: '', status: '', q: '' })
   const [page, setPage] = useState(1)

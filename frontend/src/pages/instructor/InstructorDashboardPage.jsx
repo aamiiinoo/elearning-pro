@@ -8,9 +8,11 @@ import StatCard from '../../components/StatCard'
 import { useAuth } from '../../context/useAuth'
 import { useApi } from '../../hooks/useApi'
 import { formatRating } from '../../utils/format'
+import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 
 /** Tableau de bord du formateur : statistiques de SES formations + graphique des inscriptions. */
 export default function InstructorDashboardPage() {
+  useDocumentTitle('Tableau de bord formateur')
   const { user } = useAuth()
   const { data, loading, error, reload } = useApi('/instructor/stats')
 

@@ -12,6 +12,7 @@ import ReviewForm from '../../components/ReviewForm'
 import { RatingSummary, Stars } from '../../components/StarRating'
 import { useAuth } from '../../context/useAuth'
 import { useApi } from '../../hooks/useApi'
+import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 import { formatDate, formatDuration, formatRating, getErrorMessage, initials, plural } from '../../utils/format'
 
 /** Détail d'une formation : description, programme, formateur, avis et bouton d'inscription. */
@@ -22,6 +23,7 @@ export default function CourseDetailPage() {
   const location = useLocation()
   const { data, loading, error, reload } = useApi(`/courses/${slug}`)
   const [enrolling, setEnrolling] = useState(false)
+  useDocumentTitle(data?.data.title ?? 'Formation')
 
   if (loading && !data) return <PageLoader />
 

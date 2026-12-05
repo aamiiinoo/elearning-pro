@@ -6,6 +6,7 @@ import { StatusBadge } from '../../components/Badges'
 import { ErrorState, PageLoader, Spinner } from '../../components/Feedback'
 import Icon from '../../components/Icon'
 import { useApi } from '../../hooks/useApi'
+import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 import { formatDuration, getErrorMessage, plural } from '../../utils/format'
 import CourseInfoForm from './editor/CourseInfoForm'
 import CoverUploader from './editor/CoverUploader'
@@ -23,6 +24,7 @@ export default function CourseEditorPage() {
   // Pas d'appel API pour la formation en mode création (url = null)
   const course = useApi(id ? `/instructor/courses/${id}` : null)
   const [submitting, setSubmitting] = useState(false)
+  useDocumentTitle(id ? `Modifier : ${course.data?.data.title ?? 'formation'}` : 'Nouvelle formation')
 
   if (categories.loading || (id && course.loading && !course.data)) return <PageLoader />
   if (categories.error) return <ErrorState message={categories.error.message} onRetry={categories.reload} />

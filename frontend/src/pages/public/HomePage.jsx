@@ -5,6 +5,7 @@ import Icon from '../../components/Icon'
 import { useAuth } from '../../context/useAuth'
 import { useApi } from '../../hooks/useApi'
 import { homePathFor } from '../../utils/format'
+import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 
 // Étapes du bloc « Comment ça marche »
 const STEPS = [
@@ -14,6 +15,7 @@ const STEPS = [
 ]
 
 export default function HomePage() {
+  useDocumentTitle('Formations en ligne')
   const { user } = useAuth()
   const navigate = useNavigate()
   const [search, setSearch] = useState('')

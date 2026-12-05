@@ -15,7 +15,7 @@ Une case cochée = phase terminée, vérifiée (tests/build), commitée et pouss
 - [x] 10. Pages étudiant
 - [x] 11. Pages formateur
 - [x] 12. Pages admin
-- [ ] 13. Finitions : responsive, accessibilité, états vides et erreurs, cohérence visuelle
+- [x] 13. Finitions : responsive, accessibilité, états vides et erreurs, cohérence visuelle
 - [ ] 14. Documentation
 - [ ] 15. Vérification finale, dernier commit et push
 

@@ -6,6 +6,7 @@ import { EmptyState, ErrorState, PageLoader, Spinner } from '../../components/Fe
 import Icon from '../../components/Icon'
 import ProgressBar from '../../components/ProgressBar'
 import { useApi } from '../../hooks/useApi'
+import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 import { formatDuration, getErrorMessage, youtubeEmbedUrl } from '../../utils/format'
 
 /**
@@ -16,6 +17,7 @@ export default function LessonPage() {
   const { id } = useParams()
   const { data, loading, error, reload, setData } = useApi(`/lessons/${id}`)
   const [saving, setSaving] = useState(false)
+  useDocumentTitle(data?.data.title ?? 'Leçon')
 
   if (loading && !data) return <PageLoader label="Chargement de la leçon…" />
 
@@ -176,14 +178,19 @@ export default function LessonPage() {
           <div className="mt-6 flex justify-between gap-3">
             {navigation.previous_lesson_id ? (
               <Link to={`/lessons/${navigation.previous_lesson_id}`} className="btn btn-secondary">
-                <Icon name="chevron-left" className="size-4" /> Leçon précédente
+                {/* Libellé court sur mobile pour que le bouton tienne sur une ligne */}
+                <Icon name="chevron-left" className="size-4" />
+                <span className="sm:hidden">Précédente</span>
+                <span className="hidden sm:inline">Leçon précédente</span>
               </Link>
             ) : (
               <span />
             )}
             {navigation.next_lesson_id ? (
               <Link to={`/lessons/${navigation.next_lesson_id}`} className={`btn ${data.is_completed ? 'btn-primary' : 'btn-secondary'}`}>
-                Leçon suivante <Icon name="chevron-right" className="size-4" />
+                <span className="sm:hidden">Suivante</span>
+                <span className="hidden sm:inline">Leçon suivante</span>
+                <Icon name="chevron-right" className="size-4" />
               </Link>
             ) : (
               <Link to={`/courses/${course.slug}`} className="btn btn-secondary">

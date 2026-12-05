@@ -6,6 +6,7 @@ import Icon from '../../components/Icon'
 import PasswordInput from '../../components/PasswordInput'
 import { useAuth } from '../../context/useAuth'
 import { getErrorMessage, getFieldErrors, homePathFor } from '../../utils/format'
+import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 
 // Comptes créés par les seeders (mot de passe : "password") — pratique pour la démonstration
 const DEMO_ACCOUNTS = [
@@ -15,6 +16,7 @@ const DEMO_ACCOUNTS = [
 ]
 
 export default function LoginPage() {
+  useDocumentTitle('Connexion')
   const { login } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()

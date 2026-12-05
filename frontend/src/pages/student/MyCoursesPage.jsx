@@ -7,6 +7,7 @@ import ProgressBar from '../../components/ProgressBar'
 import { useAuth } from '../../context/useAuth'
 import { useApi } from '../../hooks/useApi'
 import { formatDate } from '../../utils/format'
+import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 
 // Onglets de filtre
 const TABS = [
@@ -17,6 +18,7 @@ const TABS = [
 
 /** Espace étudiant : les formations auxquelles je suis inscrit, avec ma progression. */
 export default function MyCoursesPage() {
+  useDocumentTitle('Mes formations')
   const { user } = useAuth()
   const { data, loading, error, reload } = useApi('/my/enrollments')
   const [tab, setTab] = useState('all')

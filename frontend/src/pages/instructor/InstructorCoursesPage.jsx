@@ -11,6 +11,7 @@ import PageHeader from '../../components/PageHeader'
 import Pagination from '../../components/Pagination'
 import { useApi } from '../../hooks/useApi'
 import { formatRating, getErrorMessage, plural } from '../../utils/format'
+import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 
 const FILTERS = [
   { value: '', label: 'Toutes' },
@@ -22,6 +23,7 @@ const FILTERS = [
 
 /** Liste des formations du formateur connecté, tous statuts confondus. */
 export default function InstructorCoursesPage() {
+  useDocumentTitle('Mes formations')
   const [status, setStatus] = useState('')
   const [page, setPage] = useState(1)
   const { data, loading, error, reload } = useApi('/instructor/courses', { status, page })
