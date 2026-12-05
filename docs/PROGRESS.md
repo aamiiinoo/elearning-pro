@@ -6,7 +6,7 @@ Une case cochée = phase terminée, vérifiée (tests/build), commitée et pouss
 - [x] 1. Backend : projet Laravel, .env MySQL, install:api, CORS, langue fr
 - [x] 2. Migrations, models, relations, factories, seeders
 - [x] 3. Authentification + rôles + middleware + compte désactivé
-- [ ] 4. Catégories, formations, leçons, upload, policies, cycle de validation
+- [x] 4. Catégories, formations, leçons, upload, policies, cycle de validation
 - [ ] 5. Inscriptions, progression, avis
 - [ ] 6. Statistiques formateur et admin, gestion des utilisateurs
 - [ ] 7. Tests backend (tous verts)

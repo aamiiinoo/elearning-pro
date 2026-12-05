@@ -17,3 +17,10 @@ Chaque ligne : la décision, puis la raison.
 - **Rate limit auth : 10 essais/minute par e-mail + IP** ; limite générale API : 120 requêtes/minute.
 - **Model::preventLazyLoading() hors production** : tout oubli d'eager loading (N+1) fait échouer les tests.
 - **PUT /api/me ajouté** pour la page Profil (nom, e-mail, mot de passe avec mot de passe actuel).
+- **Formation non publiée = 404 pour les visiteurs** (pas 403) : on ne révèle pas l'existence d'un brouillon ; le propriétaire et l'admin peuvent la prévisualiser.
+- **Modification interdite pendant la validation (pending)** : l'admin examine exactement ce qui a été soumis ; une formation publiée reste modifiable sans repasser en validation.
+- **Envoi en validation impossible sans au moins une leçon** (422).
+- **Deux resources de leçon** : LessonSummaryResource (programme, sans contenu) pour le public, LessonResource (complète) pour les personnes autorisées.
+- **ProgressService** : calcul de progression et de completed_at centralisé ; recalculé aussi quand le formateur ajoute ou supprime une leçon.
+- **Couverture : JPG/PNG/WebP, 2 Mo max**, ancienne image supprimée du disque au remplacement et à la suppression de la formation.
+- **Champ viewer dans GET /courses/{slug}** (token facultatif) : inscription, progression, prochaine leçon et avis de l'utilisateur, pour éviter des appels supplémentaires côté front.
