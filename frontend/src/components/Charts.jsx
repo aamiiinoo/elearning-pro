@@ -43,12 +43,15 @@ export function ChartCard({ title, description, isEmpty, children }) {
 
 /** Courbe d'une valeur par mois. data = [{ label: 'déc. 2026', count: 4 }, ...] */
 export function MonthlyChart({ data, name, color = CHART_COLORS[0] }) {
+  // Identifiant du dégradé SVG : construit avec la couleur (ex. fill-0f766e), jamais d'espace dedans
+  const gradientId = `fill-${color.slice(1)}`
+
   return (
     <ResponsiveContainer width="100%" height={260}>
       <AreaChart data={data} margin={{ top: 5, right: 10, left: -20, bottom: 0 }}>
         <defs>
           {/* Dégradé sous la courbe */}
-          <linearGradient id={`fill-${name}`} x1="0" y1="0" x2="0" y2="1">
+          <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor={color} stopOpacity={0.25} />
             <stop offset="100%" stopColor={color} stopOpacity={0} />
           </linearGradient>
@@ -57,7 +60,7 @@ export function MonthlyChart({ data, name, color = CHART_COLORS[0] }) {
         <XAxis dataKey="label" tick={{ fontSize: 12, fill: '#475569' }} tickLine={false} axisLine={false} />
         <YAxis allowDecimals={false} tick={{ fontSize: 12, fill: '#475569' }} tickLine={false} axisLine={false} />
         <Tooltip contentStyle={tooltipStyle} />
-        <Area type="monotone" dataKey="count" name={name} stroke={color} strokeWidth={2} fill={`url(#fill-${name})`} />
+        <Area type="monotone" dataKey="count" name={name} stroke={color} strokeWidth={2} fill={`url(#${gradientId})`} />
       </AreaChart>
     </ResponsiveContainer>
   )

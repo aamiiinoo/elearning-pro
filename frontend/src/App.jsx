@@ -1,6 +1,10 @@
 import { Route, Routes } from 'react-router'
 import GuestRoute from './components/GuestRoute'
 import ProtectedRoute from './components/ProtectedRoute'
+import AdminCategoriesPage from './pages/admin/AdminCategoriesPage'
+import AdminCoursesPage from './pages/admin/AdminCoursesPage'
+import AdminDashboardPage from './pages/admin/AdminDashboardPage'
+import AdminUsersPage from './pages/admin/AdminUsersPage'
 import CourseEditorPage from './pages/instructor/CourseEditorPage'
 import CourseStudentsPage from './pages/instructor/CourseStudentsPage'
 import InstructorCoursesPage from './pages/instructor/InstructorCoursesPage'
@@ -52,6 +56,14 @@ export default function App() {
           <Route path="/instructor/courses/new" element={<CourseEditorPage />} />
           <Route path="/instructor/courses/:id/edit" element={<CourseEditorPage />} />
           <Route path="/instructor/courses/:id/students" element={<CourseStudentsPage />} />
+        </Route>
+
+        {/* ----- Espace administrateur ----- */}
+        <Route element={<ProtectedRoute roles={['admin']} />}>
+          <Route path="/admin" element={<AdminDashboardPage />} />
+          <Route path="/admin/courses" element={<AdminCoursesPage />} />
+          <Route path="/admin/users" element={<AdminUsersPage />} />
+          <Route path="/admin/categories" element={<AdminCategoriesPage />} />
         </Route>
 
         {/* Toute autre URL : page 404 */}
