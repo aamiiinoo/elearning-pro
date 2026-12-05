@@ -56,6 +56,17 @@ export function initials(name = '') {
     .join('')
 }
 
+/**
+ * Lien YouTube -> adresse à mettre dans une <iframe>.
+ * "https://www.youtube.com/watch?v=abcdefghijk" ou "https://youtu.be/abcdefghijk"
+ *   -> "https://www.youtube-nocookie.com/embed/abcdefghijk"
+ * (un identifiant de vidéo YouTube fait toujours 11 caractères)
+ */
+export function youtubeEmbedUrl(url) {
+  const match = url?.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/)
+  return match ? `https://www.youtube-nocookie.com/embed/${match[1]}` : null
+}
+
 // ---------- Erreurs renvoyées par l'API ----------
 
 /** Message général d'une erreur axios, en français. */

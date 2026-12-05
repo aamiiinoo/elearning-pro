@@ -1,5 +1,9 @@
 import { Route, Routes } from 'react-router'
 import GuestRoute from './components/GuestRoute'
+import ProtectedRoute from './components/ProtectedRoute'
+import LessonPage from './pages/student/LessonPage'
+import MyCoursesPage from './pages/student/MyCoursesPage'
+import ProfilePage from './pages/student/ProfilePage'
 import MainLayout from './layouts/MainLayout'
 import CatalogPage from './pages/public/CatalogPage'
 import CourseDetailPage from './pages/public/CourseDetailPage'
@@ -23,6 +27,18 @@ export default function App() {
         <Route element={<GuestRoute />}>
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
+        </Route>
+
+        {/* ----- Tout utilisateur connecté ----- */}
+        <Route element={<ProtectedRoute />}>
+          <Route path="/profile" element={<ProfilePage />} />
+          {/* Étudiant inscrit, formateur propriétaire ou admin : l'API vérifie les droits (LessonPolicy) */}
+          <Route path="/lessons/:id" element={<LessonPage />} />
+        </Route>
+
+        {/* ----- Espace étudiant ----- */}
+        <Route element={<ProtectedRoute roles={['student']} />}>
+          <Route path="/my-courses" element={<MyCoursesPage />} />
         </Route>
 
         {/* Toute autre URL : page 404 */}
