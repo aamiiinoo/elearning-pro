@@ -9,6 +9,7 @@ use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\CourseController;
 use App\Http\Controllers\Api\EnrollmentController;
 use App\Http\Controllers\Api\LessonController;
+use App\Http\Controllers\Api\PlatformController;
 use App\Http\Controllers\Api\ReviewController;
 use App\Http\Controllers\Api\Instructor\CourseController as InstructorCourseController;
 use App\Http\Controllers\Api\Instructor\LessonController as InstructorLessonController;
@@ -32,6 +33,11 @@ Route::get('/categories', [CategoryController::class, 'index']);
 Route::get('/courses', [CourseController::class, 'index']);
 // {course:slug} : Laravel cherche la formation par son slug au lieu de son id
 Route::get('/courses/{course:slug}', [CourseController::class, 'show']);
+
+// ---------- Données publiques de l'accueil (lecture seule) ----------
+Route::get('/stats', [PlatformController::class, 'stats']);
+Route::get('/instructors', [PlatformController::class, 'instructors']);
+Route::get('/reviews/featured', [PlatformController::class, 'featuredReviews']);
 
 // ---------- Routes réservées aux utilisateurs connectés et actifs ----------
 Route::middleware(['auth:sanctum', 'active'])->group(function () {

@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Storage;
 use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable
@@ -25,7 +26,7 @@ class User extends Authenticatable
     public const ROLES = [self::ROLE_ADMIN, self::ROLE_INSTRUCTOR, self::ROLE_STUDENT];
 
     // Champs qu'on peut remplir avec User::create([...])
-    protected $fillable = ['name', 'email', 'password', 'role', 'is_active'];
+    protected $fillable = ['name', 'email', 'password', 'role', 'is_active', 'avatar_path'];
 
     // Champs jamais renvoyés dans le JSON
     protected $hidden = ['password', 'remember_token'];
@@ -87,6 +88,12 @@ class User extends Authenticatable
     public function isStudent(): bool
     {
         return $this->role === self::ROLE_STUDENT;
+    }
+
+    /** URL publique de la photo de profil (ou null : le front affiche alors les initiales). */
+    public function avatarUrl(): ?string
+    {
+        return $this->avatar_path ? Storage::disk('public')->url($this->avatar_path) : null;
     }
 
     /** Vrai si l'utilisateur est inscrit à la formation donnée. */
