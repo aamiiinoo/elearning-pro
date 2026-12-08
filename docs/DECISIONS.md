@@ -77,4 +77,5 @@ Chaque ligne : la décision, puis la raison.
 - **Images de couverture des 8 formations de démo créées en HTML/CSS puis converties en JPG 1280 × 720** (Edge sans interface) : créations originales aux couleurs du site, sans logo officiel ni photo soumise à des droits.
 - **Deux aide-mémoires PDF de démonstration** (HTML/CSS et JavaScript) écrits pour le projet et attachés à la première leçon de ces formations : la fonctionnalité est visible dès `migrate:fresh --seed`.
 - **Fichiers de démo dans `database/seeders/assets/`** (versionnés) et copiés sur les disques par `CourseSeeder` : `storage/` n'est pas versionné.
+- **GUIDE-PRESENTATION centré sur la démonstration** : la soutenance est une démo du site sans questions sur le code ; préparation, scénario clic par clic, questions sur le fonctionnement et dépannage passent en premier, la partie technique devient une annexe.
 - **Prop `size="lg"` sur le component Modal** pour le formulaire de leçon, plus large, sans changer les autres fenêtres.

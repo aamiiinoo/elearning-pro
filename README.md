@@ -685,7 +685,7 @@ Les tests couvrent : inscription et connexion, compte désactivé, permissions d
 
 ## 16. Documentation complémentaire et limites
 
-- [docs/GUIDE-PRESENTATION.md](docs/GUIDE-PRESENTATION.md) : fonctionnement de bout en bout, rôle de chaque dossier, trajet d'une requête, scénario de démonstration de 10 minutes et questions probables avec leurs réponses.
+- [docs/GUIDE-PRESENTATION.md](docs/GUIDE-PRESENTATION.md) : préparation de la soutenance, scénario de démonstration de 10 minutes clic par clic, questions probables sur le fonctionnement, dépannage pendant la démo ; en annexe, le fonctionnement technique de bout en bout.
 - [docs/DECISIONS.md](docs/DECISIONS.md) : choix techniques et leurs raisons.
 - [docs/PROGRESS.md](docs/PROGRESS.md) : avancement du projet par phase.
 

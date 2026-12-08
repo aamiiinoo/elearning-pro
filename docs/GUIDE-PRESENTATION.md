@@ -1,10 +1,188 @@
 # Guide de présentation — E-Learning
 
-Ce guide explique, pour un débutant, **comment l'application fonctionne de bout en bout**, à quoi sert chaque dossier, ce qui se passe quand on clique sur un bouton, et propose un **scénario de démonstration de 10 minutes**.
+La présentation est une **démonstration du site** : le professeur regarde l'application fonctionner, il ne pose pas de questions sur le code. Ce guide contient donc d'abord tout ce qu'il faut pour une démo sans accroc :
+
+1. la préparation (la veille et 15 minutes avant) ;
+2. le scénario de démo, clic par clic, avec les phrases à dire ;
+3. les questions probables sur le **fonctionnement** du site ;
+4. que faire si quelque chose ne marche pas pendant la démo.
+
+Les explications techniques (dossiers, trajet d'une requête, questions sur le code) sont à la fin, en **annexe**, pour la culture générale.
 
 ---
 
-## 1. L'idée générale : deux programmes qui se parlent
+## 1. Préparation
+
+### La veille
+
+- [ ] Faire une répétition complète du scénario ci-dessous, chronomètre en main (objectif : 10 minutes).
+- [ ] Vérifier que le dépôt est à jour : `git pull`.
+- [ ] Décider qui parle à quel moment si vous êtes plusieurs (par exemple : une personne par rôle).
+
+### 15 minutes avant
+
+1. Démarrer **MySQL** dans le panneau XAMPP.
+2. Terminal 1 (API) :
+   ```
+   cd C:\dev\FullStack\elearning-pro\backend
+   php artisan migrate:fresh --seed
+   php artisan serve
+   ```
+   `migrate:fresh --seed` remet les données de démo à neuf : tout ce qui a été modifié pendant les répétitions disparaît.
+3. Terminal 2 (site) :
+   ```
+   cd C:\dev\FullStack\elearning-pro\frontend
+   npm run dev
+   ```
+4. Ouvrir http://localhost:5173 dans le navigateur, **plus une fenêtre de navigation privée** (Ctrl + Maj + N) pour l'étape « compte désactivé ».
+5. Si un compte était resté connecté avant la remise à zéro : se déconnecter et se reconnecter.
+6. Zoom du navigateur à 100 % ou 110 % pour que le projecteur soit lisible. Fermer les onglets et notifications inutiles.
+
+### Les comptes (mot de passe : `password` pour tous)
+
+Sur la page **Connexion**, la boîte **« Comptes de démo »** remplit le formulaire en un clic. Elle n'existe qu'en mode développement.
+
+| Rôle | E-mail | Nom affiché | Ce qu'il a déjà |
+|---|---|---|---|
+| Étudiante | `etudiant@elearning.test` | Sara Idrissi | HTML/CSS **terminée**, JavaScript à **50 %**, Python à 17 % |
+| Formateur | `formateur@elearning.test` | Youssef El Amrani | 3 formations publiées + React **en attente** de validation |
+| Admin | `admin@elearning.test` | Administrateur | Tout le site |
+| Étudiant (à désactiver) | `omar.tazi@elearning.test` | Omar Tazi | Quelques inscriptions |
+
+---
+
+## 2. Scénario de démonstration (10 minutes)
+
+Chaque étape : **ce qu'on clique**, puis **ce qu'on dit** (en italique).
+
+### Étape 1 — Le visiteur (1 min 30)
+
+1. Page d'**Accueil** : faire défiler (catégories, formations populaires, avantages, étapes).
+   *« E-Learning est une plateforme de formation en ligne avec trois rôles : étudiant, formateur et administrateur. Chaque formation a son image. »*
+2. Cliquer **« Tout voir »** → **Catalogue**. Taper « java » dans la recherche puis Entrée, puis filtrer la catégorie **Développement web** et le niveau **Débutant**.
+   *« Le catalogue n'affiche que les formations validées par l'administrateur. On peut chercher, filtrer et trier. »*
+3. Ouvrir **« Les bases du HTML et du CSS »**.
+   *« Sans compte, on voit la description, le programme, le formateur et les avis, mais les leçons sont verrouillées : il faut s'inscrire. »*
+
+### Étape 2 — L'étudiante Sara (3 min)
+
+1. **Connexion** → boîte « Comptes de démo » → **Étudiant**.
+2. **Tableau de bord** : montrer les chiffres, puis cliquer **« Reprendre l'apprentissage »**.
+   *« Le site se souvient de la dernière leçon ouverte : l'étudiante reprend exactement où elle s'était arrêtée. »*
+3. Barre latérale → **Mes formations**.
+   *« HTML/CSS est terminée à 100 %, JavaScript est en cours à 50 %. »*
+4. Ouvrir **JavaScript moderne pour débutants** → leçon 1 **« Variables et types de données »** → carte **Support PDF** → **« Lire ici »**, puis **« Télécharger »**.
+   *« Une leçon peut contenir du texte, une vidéo YouTube et un fichier PDF. Le PDF n'est accessible qu'aux étudiants inscrits. »*
+5. Aller à la leçon 4 (**« Tableaux et objets »**) avec la barre latérale « Programme » → **« Marquer comme terminée »**.
+   *« La progression passe de 50 % à 67 % et la leçon est cochée dans le programme. À 100 %, la formation devient "Terminée". »*
+6. Barre latérale → **Catalogue** → ouvrir **« Les fondamentaux du design d'interface »** → **« S'inscrire »**.
+   *« L'inscription est immédiate et la formation apparaît dans "Mes formations". »*
+7. Revenir sur **JavaScript** (page de la formation) → laisser un avis **4 étoiles** avec un commentaire → **« Publier mon avis »**.
+   *« Un seul avis par étudiant et par formation, modifiable ensuite. La note moyenne est mise à jour partout. »*
+
+### Étape 3 — Le formateur Youssef (3 min)
+
+1. Se déconnecter → **Connexion** → **Formateur**.
+2. **Tableau de bord** : chiffres et graphique des inscriptions.
+   *« Le formateur suit ses inscrits et ses notes. »*
+3. **Mes formations** → **Nouvelle formation** :
+   - titre « Introduction à Git » ;
+   - catégorie Développement web, niveau Débutant ;
+   - description d'au moins 20 caractères, par exemple « Apprendre à versionner son code avec Git. ».
+
+   Cliquer **« Créer la formation »**.
+   *« Une nouvelle formation commence en brouillon, invisible dans le catalogue. Sans image, elle affiche un dégradé avec son initiale. »*
+4. **« Ajouter une leçon »** :
+   - titre et contenu de quelques mots ;
+   - section **Supports de la leçon** : laisser **Lien YouTube** vide, sauf si vous avez un vrai lien YouTube à coller ;
+   - **Fichier PDF** → « Choisir un PDF » → `C:\dev\FullStack\elearning-pro\backend\database\seeders\assets\pdfs\aide-memoire-html-css.pdf`.
+
+   Cliquer **« Enregistrer »**.
+   *« Pour chaque leçon, le formateur peut mettre un lien YouTube, un PDF, ou les deux. »*
+5. Cliquer **« Envoyer en validation »**.
+   *« La formation passe "en attente" : c'est l'administrateur qui décide si elle est publiée. »*
+6. **Mes formations** → sur une formation publiée (HTML/CSS) → **Inscrits**.
+   *« Le formateur voit la progression de chaque étudiant et les avis reçus. Il ne voit et ne modifie que ses propres formations. »*
+
+### Étape 4 — L'administrateur (2 min)
+
+1. Se déconnecter → **Connexion** → **Administrateur**.
+2. **Tableau de bord** : chiffres clés, graphiques, **activité récente** (on y voit l'inscription et l'avis de Sara faits il y a quelques minutes).
+3. **Validation des formations** :
+   - **React** → **« Examiner »** (aperçu du contenu) → **« Publier »** ;
+   - **Introduction à Git** → **« Refuser »** avec le motif « Ajoutez au moins trois leçons avec des exemples. ».
+
+   *« Rien n'est publié sans validation. Un refus est toujours expliqué au formateur. »*
+4. **Utilisateurs** → filtrer **Étudiant** → icône œil sur **Omar Tazi** (fiche détaillée), fermer la fiche → **« Désactiver »** sur sa ligne → confirmer.
+5. Dans la **fenêtre privée** : essayer de se connecter avec `omar.tazi@elearning.test` / `password`.
+   *« Un compte désactivé ne peut plus se connecter et reçoit un message clair. »*
+
+### Étape 5 — La fin (30 s)
+
+1. Se reconnecter en **formateur** → **Mes formations** : « Introduction à Git » est **Refusée**, avec le motif affiché.
+   *« Le formateur corrige et renvoie la formation. »*
+2. Ouvrir le **Catalogue** : **React** y apparaît maintenant.
+3. Bonus responsive : F12 → icône téléphone (Ctrl + Maj + M) → choisir un iPhone. Le menu devient un tiroir.
+   *« Le site s'adapte au téléphone, à la tablette et à l'ordinateur. »*
+
+---
+
+## 3. Questions probables sur le fonctionnement
+
+**Un visiteur peut-il lire une leçon sans s'inscrire ?**
+Non. Il voit le programme (les titres des leçons) mais le contenu, la vidéo et le PDF sont réservés aux étudiants inscrits, au formateur de la formation et à l'admin.
+
+**Peut-on s'inscrire comme administrateur ?**
+Non. À l'inscription, on choisit seulement « étudiant » ou « formateur ». Le compte admin est créé à l'installation.
+
+**Que se passe-t-il si le formateur modifie une formation déjà publiée ?**
+Si le contenu change (titre, description, catégorie, niveau, leçons, PDF), elle repasse « en attente » et sort du catalogue jusqu'à la nouvelle validation. Les étudiants déjà inscrits gardent l'accès à leurs leçons.
+
+**Un formateur peut-il modifier la formation d'un collègue ?**
+Non : il ne voit que ses formations, et le serveur refuse toute modification d'une formation qui n'est pas à lui.
+
+**Comment est calculée la progression ?**
+Leçons terminées ÷ nombre de leçons de la formation. À 100 %, la formation s'affiche « Terminée ». Si le formateur ajoute une leçon, la progression est recalculée.
+
+**Que se passe-t-il quand on clique sur une page interdite (ex. un étudiant tape `/admin` dans l'adresse) ?**
+Une page « Accès refusé » (403) s'affiche. À montrer si on vous le demande : connecté en étudiante, taper http://localhost:5173/admin.
+
+**Quels fichiers peut-on mettre dans une leçon ?**
+Un lien YouTube et/ou un PDF de 10 Mo maximum. Un faux PDF (par exemple une image renommée en `.pdf`) est refusé.
+
+**Et sur téléphone ?**
+Tout le site est utilisable. Seule différence : le PDF se télécharge au lieu de s'afficher dans la page, car les navigateurs mobiles affichent mal un PDF intégré.
+
+**Peut-on payer une formation, obtenir un certificat ?**
+Non, c'est volontairement hors du projet : pas de paiement, d'abonnement, de certificat, de chat. Il n'y a pas non plus de « mot de passe oublié » par e-mail.
+
+**Un étudiant peut-il laisser plusieurs avis ?**
+Non : un seul avis par formation, qu'il peut modifier. Il faut être inscrit pour donner un avis.
+
+**L'admin peut-il se supprimer lui-même ?**
+Non. Le site garde toujours au moins un administrateur actif.
+
+---
+
+## 4. Si quelque chose ne marche pas pendant la démo
+
+| Ce que vous voyez | Cause | Que faire |
+|---|---|---|
+| Message « Impossible de contacter le serveur » | L'API n'est pas lancée | Terminal 1 : `php artisan serve` |
+| Erreur de connexion à la base au lancement | MySQL arrêté | Démarrer MySQL dans XAMPP |
+| Renvoyé sur la page Connexion | Session expirée (par exemple après `migrate:fresh`) | Se reconnecter |
+| « Trop de tentatives. Réessayez dans une minute. » | Plus de 10 essais en 1 minute avec le même e-mail | Attendre 1 minute ou utiliser un autre compte |
+| Les données ne correspondent plus au scénario | Modifications faites pendant la répétition | `php artisan migrate:fresh --seed`, puis se reconnecter |
+| Le site ne s'ouvre pas sur localhost:5173 | `npm run dev` non lancé | Terminal 2 : `npm run dev` |
+| Les images des formations ne s'affichent pas | Lien `storage` manquant | `php artisan storage:link` dans `backend`, puis recharger la page |
+
+---
+
+# Annexe — Comment l'application fonctionne (technique)
+
+Cette partie n'est pas nécessaire pour la démo. Elle explique le code pour la culture générale ou un oral technique.
+
+## A1. L'idée générale : deux programmes qui se parlent
 
 L'application est composée de **deux projets séparés** qui communiquent en JSON :
 
@@ -31,7 +209,7 @@ Navigateur (React)  ──── requête HTTP + token ────▶  API Lara
 
 ---
 
-## 2. Rôle de chaque dossier et des fichiers importants
+## A2. Rôle de chaque dossier et des fichiers importants
 
 ### Backend (`backend/`)
 
@@ -85,7 +263,7 @@ Navigateur (React)  ──── requête HTTP + token ────▶  API Lara
 
 ---
 
-## 3. Le trajet d'une requête, étape par étape
+## A3. Le trajet d'une requête, étape par étape
 
 Exemple : **l'étudiante Sara clique sur « Marquer comme terminée »** dans une leçon.
 
@@ -193,7 +371,7 @@ Puis `CourseResource` transforme chaque formation en JSON (`title`, `slug`, `ave
 
 ---
 
-## 4. Les notions clés en une phrase
+## A4. Les notions clés en une phrase
 
 | Notion | Explication simple | Où la voir |
 |---|---|---|
@@ -213,26 +391,7 @@ Puis `CourseResource` transforme chaque formation en JSON (`title`, `slug`, `ave
 
 ---
 
-## 5. Scénario de démonstration (10 minutes)
-
-**Avant la démo** :
-- Démarrer MySQL dans XAMPP.
-- `cd backend` puis `php artisan migrate:fresh --seed` (données propres) puis `php artisan serve`.
-- Dans un second terminal : `cd frontend` puis `npm run dev`.
-- Ouvrir http://localhost:5173, ainsi qu'une **fenêtre de navigation privée** (pour montrer un deuxième utilisateur en même temps).
-
-| Temps | Qui | Quoi cliquer | Quoi dire |
-|---|---|---|---|
-| 0:00 – 1:00 | Visiteur | Accueil → « Tout voir » → Catalogue : filtrer par catégorie « Développement web », trier par « Mieux notées ». Ouvrir « Les bases du HTML et du CSS ». | « Deux applications séparées : une API Laravel qui renvoie du JSON et une interface React. Le catalogue n'affiche que les formations publiées. Le visiteur voit le programme mais les leçons sont verrouillées (cadenas). » |
-| 1:00 – 3:30 | Étudiante (`etudiant@`) | Connexion → bouton « Étudiant » de la boîte démo (visible uniquement en développement). **Tableau de bord étudiant** : statistiques et carte « Reprendre l'apprentissage » qui rouvre la dernière leçon consultée. **Mes formations** : montrer 1 terminée, 2 en cours. Ouvrir la leçon 1 de JavaScript : **support PDF** → « Lire ici » puis « Télécharger ». Lire la leçon → **Marquer comme terminée** (la barre passe de 50 % à 67 %). Leçon suivante. Retour à la formation → laisser un **avis** 4 étoiles. | « La progression est calculée côté serveur : leçons terminées / total. À 100 %, `completed_at` est rempli et la formation s'affiche "Terminée" (montrer HTML/CSS). Un seul avis par formation, modifiable : c'est une contrainte `unique` en base et une règle dans la policy. » |
-| 3:30 – 6:00 | Formateur (`formateur@`) | Se déconnecter, connexion « Formateur ». **Tableau de bord** : chiffres + graphique. **Mes formations** → **Nouvelle formation** « Introduction à Git » (catégorie Développement web, Débutant, description de 20 caractères min.) → Créer. Ajouter une leçon (titre + contenu). Montrer les flèches ↑/↓. **Envoyer en validation**. Ouvrir « Inscrits » d'une formation publiée : progression de chaque étudiant et avis reçus. | « Une formation suit un cycle : brouillon → en attente → publiée ou refusée. Si le formateur modifie le contenu d'une formation **déjà publiée**, elle repasse automatiquement en attente : l'admin revalide toujours ce que voient les étudiants. Le formateur ne voit et ne modifie que ses formations : sinon l'API répond 403. » |
-| 6:00 – 8:30 | Admin (`admin@`) | Se déconnecter, connexion « Administrateur ». **Tableau de bord** : chiffres clés (dont « En attente », cliquable), graphiques et **activité récente**. **Validation** : « Examiner » React (aperçu du contenu), puis **Publier**. Sur « Introduction à Git » → **Refuser** avec le motif « Ajoutez au moins trois leçons avec des exemples. ». **Utilisateurs** : filtrer « Étudiant », ouvrir une fiche (icône œil), **Désactiver** Omar Tazi. Dans la fenêtre privée, essayer de se connecter avec `omar.tazi@elearning.test` / `password`. | « L'admin vient uniquement des seeders : impossible de s'inscrire comme admin. Un compte désactivé reçoit un 403 avec un message clair, et ses tokens sont supprimés : il est déconnecté immédiatement. L'admin ne peut pas se désactiver lui-même, et la plateforme garde toujours au moins un admin actif. » |
-| 8:30 – 9:15 | Formateur | Se reconnecter en formateur → Mes formations : « Introduction à Git » est **Refusée** avec le motif affiché. Le catalogue public contient maintenant React. | « Le formateur voit le motif, corrige, et peut renvoyer la formation. » |
-| 9:15 – 10:00 | Code | Ouvrir `routes/api.php` puis `app/Policies/CoursePolicy.php`. Dans un terminal : `php artisan test` (88 tests verts). Bonus : dans l'URL, taper `/admin` en étant étudiant → page 403. | « Chaque route est protégée par des middlewares et des policies. Les tests vérifient automatiquement les 403, le cycle de validation, la re-validation, la progression, les avis et l'upload. Côté React, une page 403 explique l'accès refusé, mais la vraie protection reste l'API. » |
-
----
-
-## 6. Questions probables du professeur
+## A5. Questions techniques (si on vous interroge sur le code)
 
 **Pourquoi séparer le backend et le frontend ?**
 Chacun a un rôle clair : l'API peut servir d'autres clients (application mobile...) et React offre une interface fluide sans rechargement. Ils communiquent uniquement en JSON.

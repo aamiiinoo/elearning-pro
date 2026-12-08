@@ -26,6 +26,7 @@ Une case cochée = phase terminée, vérifiée (tests/build), commitée et pouss
 - [x] 18. Documentation : README en 16 parties avec diagrammes (cas d'utilisation, ER, classes, séquence, cycle de vie), sécurité, GUIDE et DECISIONS mis à jour, CLAUDE.md fusionné
 - [x] 19. Vérification finale, commit et push
 - [x] 20. Retours du propriétaire : nom « E-Learning », support PDF des leçons (+9 tests), images de couverture et aide-mémoires PDF de démonstration
+- [x] 21. GUIDE-PRESENTATION réorganisé pour une soutenance en démonstration seule (scénario détaillé, questions sur le fonctionnement, dépannage ; technique en annexe)
 
 ## Vérification finale (5 décembre 2026, après les évolutions)
 

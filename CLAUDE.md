@@ -166,11 +166,13 @@ Clés étrangères avec cascadeOnDelete là où c'est logique.
   En plus : objectifs, rôles, technologies et leur utilité, diagrammes Mermaid (cas d'utilisation,
   cycle de vie d'une formation, modèle entité-association, classes, séquence d'une requête),
   sécurité et risques du token, checklist de déploiement, captures d'écran, limites.
-- docs/GUIDE-PRESENTATION.md (en français, pour un débutant) : comment l'application fonctionne de bout
-  en bout, le rôle de chaque dossier et des fichiers importants, le trajet d'une requête (React → axios →
-  route → controller → policy → model → MySQL → resource JSON → React), et un scénario de démo de
-  10 minutes (qui se connecte, quoi cliquer, quoi dire), et les questions probables du professeur
-  (N+1, 403, IDOR, XSS, token, re-validation...).
+- docs/GUIDE-PRESENTATION.md (en français, pour un débutant). La soutenance est une démonstration du site
+  (le professeur ne questionne pas sur le code), donc le guide commence par : la préparation, un scénario
+  de démo de 10 minutes clic par clic (qui se connecte, quoi cliquer, quoi dire, en mots simples), les
+  questions probables sur le fonctionnement du site et un tableau « si quelque chose ne marche pas ».
+  En annexe : comment l'application fonctionne de bout en bout, le rôle de chaque dossier, le trajet d'une
+  requête (React → axios → route → controller → policy → model → MySQL → resource JSON → React) et les
+  questions techniques (N+1, 403, IDOR, XSS, token, re-validation...).
 - docs/DECISIONS.md et docs/PROGRESS.md.
 
 ## Ordre des phases
