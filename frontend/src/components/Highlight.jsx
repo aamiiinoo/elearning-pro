@@ -11,7 +11,8 @@ export default function Highlight({ children, variant = 'underline', tone = 'dar
   const textColor = tone === 'light' ? 'text-accent-light' : 'text-accent'
 
   return (
-    <span className={`relative inline-block whitespace-nowrap italic ${textColor}`}>
+    // Le cercle déborde autour du mot : on lui laisse un peu de place à gauche et à droite
+    <span className={`relative inline-block whitespace-nowrap italic ${textColor} ${variant === 'circle' ? 'mx-[0.18em]' : ''}`}>
       {/* Le mot reste du vrai texte : lisible par les lecteurs d'écran et sélectionnable */}
       <span className="relative z-10">{children}</span>
 

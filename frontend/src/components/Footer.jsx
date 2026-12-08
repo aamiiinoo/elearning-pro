@@ -50,7 +50,7 @@ export default function Footer() {
           <ul className="mt-4 space-y-3 text-sm text-background/85">
             <li>
               <a href="mailto:contact@elearning.test" className="inline-flex items-center gap-2 hover:text-white hover:underline">
-                <Icon name="send" className="size-4" /> contact@elearning.test
+                <Icon name="mail" className="size-4" /> contact@elearning.test
               </a>
             </li>
             <li>
