@@ -48,10 +48,12 @@ export default function ReviewsCarousel({ reviews, stats }) {
           </div>
         </div>
 
-        {/* Bande d'avis (défilement horizontal, cartes « aimantées » avec scroll-snap) */}
+        {/* Bande d'avis (défilement horizontal, cartes « aimantées » avec scroll-snap).
+            « relative » est important : sans lui, les textes sr-only (position absolute) des cartes
+            cachées ne sont pas coupés par la bande et élargissent toute la page sur mobile. */}
         <ul
           ref={trackRef}
-          className="-mx-4 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth px-4 pb-4 [scrollbar-width:none]"
+          className="relative -mx-4 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth px-4 pb-4 [scrollbar-width:none]"
           tabIndex={0}
           aria-label="Avis d’étudiants (défilement horizontal)"
         >
