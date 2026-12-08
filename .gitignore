@@ -26,3 +26,6 @@ node_modules/
 *.log
 Thumbs.db
 .DS_Store
+
+# Maquettes d’inspiration d’un autre designer (ne jamais publier)
+docs/inspiration/
