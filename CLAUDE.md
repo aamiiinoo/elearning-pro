@@ -49,7 +49,7 @@ projet portfolio et peut-être la présenter à son professeur.
 
 ## Modèle de données
 - users : id, name, email (unique), password, role (admin|instructor|student, défaut student),
-  is_active (bool, défaut true), timestamps
+  avatar_path (nullable, disque public), is_active (bool, défaut true), timestamps
 - categories : id, name, slug (unique), timestamps
 - courses : id, instructor_id (FK users), category_id (FK categories), title, slug (unique), description,
   level (beginner|intermediate|advanced), cover_image (nullable),
@@ -84,7 +84,8 @@ Clés étrangères avec cascadeOnDelete là où c'est logique.
 ## API (préfixe /api) — à compléter si nécessaire
 - Auth : POST register, POST login, POST logout, GET me
 - Public : GET categories, GET courses (recherche q, filtre category et level, tri, pagination),
-  GET courses/{slug} (détail + programme + note moyenne + avis)
+  GET courses/{slug} (détail + programme + note moyenne + avis),
+  GET stats, GET instructors, GET reviews/featured (données réelles de la page d'accueil, sans e-mail)
 - Étudiant : POST courses/{course}/enroll, GET my/enrollments (avec progression),
   GET lessons/{lesson}, GET lessons/{lesson}/pdf, POST lessons/{lesson}/complete, DELETE lessons/{lesson}/complete,
   POST courses/{course}/reviews, PUT reviews/{review}, DELETE reviews/{review}
@@ -140,6 +141,8 @@ Clés étrangères avec cascadeOnDelete là où c'est logique.
 - N'invente PAS d'URL YouTube : laisse video_url à null dans les seeders.
 - Chaque formation de démo a une image de couverture originale (pas de logo officiel ni de photo sous droits)
   et deux leçons ont un aide-mémoire PDF ; fichiers dans backend/database/seeders/assets, copiés par CourseSeeder.
+- Les 3 formateurs de démo ont une photo Unsplash (assets/avatars, copiées par InstructorAvatarSeeder).
+  Photos du site dans frontend/src/assets/photos, créditées dans docs/PHOTOS.md.
 - Nom affiché de la plateforme : « E-Learning ». Les noms techniques (dossier elearning-pro, dépôt GitHub,
   base elearning_pro_db) ne changent pas.
 - Des inscriptions, des leçons terminées et des avis variés, pour que les tableaux de bord aient des données.

@@ -79,3 +79,17 @@ Chaque ligne : la décision, puis la raison.
 - **Fichiers de démo dans `database/seeders/assets/`** (versionnés) et copiés sur les disques par `CourseSeeder` : `storage/` n'est pas versionné.
 - **GUIDE-PRESENTATION centré sur la démonstration** : la soutenance est une démo du site sans questions sur le code ; préparation, scénario clic par clic, questions sur le fonctionnement et dépannage passent en premier, la partie technique devient une annexe.
 - **Prop `size="lg"` sur le component Modal** pour le formulaire de leçon, plus large, sans changer les autres fenêtres.
+
+## Refonte visuelle (branche `redesign`)
+
+- **Travail sur une branche `redesign`** : `main` reste intact, on compare avec `git switch main` / `git switch redesign`.
+- **Maquettes d'inspiration ignorées par Git** (`docs/inspiration/`) : elles appartiennent à un autre designer ; on reprend l'ambiance, jamais les noms, logos ni textes.
+- **Palette vert sapin / orange brûlé / crème choisie à la main** : la proposition du skill ui-ux-pro-max (indigo, polices enfantines) ne correspondait pas à la maquette. Chaque couleur de texte a été vérifiée à 4,5:1 minimum (WCAG AA) ; l'orange vif `#d9762f` sert seulement à la décoration.
+- **Fraunces (serif) pour les titres + Plus Jakarta Sans pour le texte**, via Google Fonts comme avant : pas de nouvelle dépendance npm.
+- **Tableaux de bord : couleurs seulement**, même mise en page, pour ne rien casser dans les parcours de démonstration.
+- **Photos Unsplash téléchargées dans le dépôt** (WebP, 1600 px et 250 Ko maximum) plutôt que chargées depuis Unsplash : le site marche hors ligne pendant la démo. Crédits dans `docs/PHOTOS.md`.
+- **Colonne `users.avatar_path` facultative** + `InstructorAvatarSeeder` (idempotent) : les 3 formateurs de démo ont une photo ; sans photo, on affiche les initiales.
+- **Trois endpoints publics en lecture seule** (`GET /stats`, `/instructors`, `/reviews/featured`) avec API Resources sans e-mail et eager loading : l'accueil n'affiche que de vraies données, jamais de chiffres inventés.
+- **Animations en CSS + IntersectionObserver, sans bibliothèque**, toutes coupées par `prefers-reduced-motion`.
+- **Carrousel d'avis en défilement natif (scroll-snap)** plutôt qu'en JavaScript : il marche aussi au doigt et au clavier. La bande est `position: relative` pour que les textes `sr-only` des cartes hors écran ne débordent pas de la page.
+- **Pages 404/403 partagées dans un component `ErrorScreen`** ; la 403 s'affiche dans l'espace connecté, à côté de la barre latérale.

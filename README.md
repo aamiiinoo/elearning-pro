@@ -25,7 +25,8 @@ Projet universitaire full-stack : une **API REST Laravel 13** et une **applicati
 13. [Sécurité](#13-sécurité)
 14. [Tests](#14-tests)
 15. [Captures d'écran](#15-captures-décran)
-16. [Documentation complémentaire et limites](#16-documentation-complémentaire-et-limites)
+16. [Design de l'interface](#16-design-de-linterface)
+17. [Documentation complémentaire et limites](#17-documentation-complémentaire-et-limites)
 
 ---
 
@@ -47,7 +48,7 @@ Le périmètre est volontairement limité à un projet de classe : pas de paieme
 ## 2. Fonctionnalités des trois rôles
 
 ### Visiteur (non connecté)
-- Accueil : présentation, catégories populaires, formations populaires et récentes, avantages, appel à l'action.
+- Accueil : hero avec recherche et mosaïque de photos, bandeau de catégories qui défile, chiffres clés réels (apprenants, formations publiées, note moyenne, formations terminées), formations populaires, « Comment ça marche », vrais avis d'étudiants, formateurs, FAQ, appel à l'action.
 - Catalogue : recherche, filtres (catégorie, niveau), tri (récentes, populaires, mieux notées, titre), pagination, note et nombre de leçons sur chaque carte.
 - Détail d'une formation : image, description, formateur, niveau, durée estimée, programme (titres des leçons seulement), notes et avis.
 - Inscription (en tant qu'**étudiant** ou **formateur**) et connexion. Un compte administrateur ne peut **jamais** être créé depuis le formulaire public.
@@ -225,7 +226,7 @@ elearning-pro/
 
 | Table | Contenu | Points importants |
 |---|---|---|
-| `users` | Comptes | `role` (admin, instructor, student), `is_active`, e-mail unique, mot de passe haché |
+| `users` | Comptes | `role` (admin, instructor, student), `is_active`, e-mail unique, mot de passe haché, `avatar_path` (photo facultative, disque public) |
 | `categories` | Catégories | `slug` unique |
 | `courses` | Formations | `instructor_id`, `category_id`, `slug` unique, `level`, `status` (index), `rejection_reason`, `cover_image` |
 | `lessons` | Leçons | `course_id`, `position` (ordre), `video_url`, `pdf_path` et `pdf_name` (support PDF privé), `duration_minutes` |
@@ -506,6 +507,9 @@ Format des réponses : `{ "data": ... }` pour les ressources, `{ "message": "...
 | GET | `/categories` | Catégories avec leur nombre de formations publiées |
 | GET | `/courses` | Formations publiées. Paramètres : `q`, `category` (slug), `level`, `sort` (`recent`, `popular`, `rating`, `title`), `page`, `per_page` |
 | GET | `/courses/{slug}` | Détail + programme + avis. Avec un token : champ `viewer` (inscription, progression, prochaine leçon, mon avis) |
+| GET | `/stats` | Chiffres clés de l'accueil : apprenants, formations publiées, formateurs, inscriptions, formations terminées, nombre d'avis, note moyenne |
+| GET | `/instructors` | Formateurs actifs ayant au moins une formation publiée (photo, catégorie principale, nombre de formations, d'inscrits, note moyenne). Jamais d'e-mail |
+| GET | `/reviews/featured` | Jusqu'à 9 avis récents (note ≥ 4 avec un commentaire) sur des formations publiées |
 
 ### Étudiant
 
@@ -649,7 +653,7 @@ Le token est stocké dans le **`localStorage`** du navigateur. C'est simple, ada
 ## 14. Tests
 
 ```powershell
-# Backend : 88 tests Feature (base SQLite en mémoire, la base MySQL n'est pas touchée)
+# Backend : 92 tests Feature (base SQLite en mémoire, la base MySQL n'est pas touchée)
 cd backend
 php artisan test
 
@@ -681,12 +685,29 @@ Les tests couvrent : inscription et connexion, compte désactivé, permissions d
 |---|---|
 | ![Formulaire d'une leçon](docs/screenshots/formulaire-lecon.png) | ![Tableau de bord admin](docs/screenshots/dashboard-admin.png) |
 
+| Connexion |
+|---|
+| ![Connexion](docs/screenshots/connexion.png) |
+
 ---
 
-## 16. Documentation complémentaire et limites
+## 16. Design de l'interface
+
+- **Couleurs** : vert sapin (`#1f4d3c`), orange brûlé (`#ad4a17`) et fond crème (`#f6f2ea`), définis une seule fois dans `frontend/src/index.css` (`@theme` de Tailwind). Les contrastes texte/fond respectent le niveau WCAG AA (détail dans [docs/REDESIGN.md](docs/REDESIGN.md)).
+- **Typographie** : titres en serif (Fraunces), texte en Plus Jakarta Sans. Dans chaque titre de section, un mot en italique orange est souligné ou entouré par un trait dessiné à la main (component `Highlight`).
+- **Boutons « pilule »** : le bouton principal est orange avec une flèche dans un cercle (`ArrowDot`).
+- **Pages** : navbar en pilule verte, footer vert foncé avec le nom en très grand, connexion et inscription à côté d'une photo, pages 404 et 403 plein écran sur une photo en noir et blanc.
+- **Photos** : photos Unsplash libres de droits, compressées en WebP, créditées dans [docs/PHOTOS.md](docs/PHOTOS.md). Les formateurs de démo ont une photo (`InstructorAvatarSeeder`).
+- **Animations légères** sans bibliothèque : bandeau de catégories qui défile, apparition des sections au défilement (`IntersectionObserver`), survol des cartes. Toutes désactivées si le système demande de réduire les animations (`prefers-reduced-motion`).
+- **Données réelles uniquement** : les chiffres, avis et formateurs de l'accueil viennent de l'API (`/stats`, `/reviews/featured`, `/instructors`).
+
+---
+
+## 17. Documentation complémentaire et limites
 
 - [docs/GUIDE-PRESENTATION.md](docs/GUIDE-PRESENTATION.md) : préparation de la soutenance, scénario de démonstration de 10 minutes clic par clic, questions probables sur le fonctionnement, dépannage pendant la démo ; en annexe, le fonctionnement technique de bout en bout.
 - [docs/DECISIONS.md](docs/DECISIONS.md) : choix techniques et leurs raisons.
+- [docs/REDESIGN.md](docs/REDESIGN.md) : étapes de la refonte visuelle, palette et contrastes. [docs/PHOTOS.md](docs/PHOTOS.md) : crédits des photos.
 - [docs/PROGRESS.md](docs/PROGRESS.md) : avancement du projet par phase.
 
 ### Limites connues (choix de périmètre)

@@ -57,9 +57,9 @@ Chaque étape : **ce qu'on clique**, puis **ce qu'on dit** (en italique).
 
 ### Étape 1 — Le visiteur (1 min 30)
 
-1. Page d'**Accueil** : faire défiler (catégories, formations populaires, avantages, étapes).
-   *« E-Learning est une plateforme de formation en ligne avec trois rôles : étudiant, formateur et administrateur. Chaque formation a son image. »*
-2. Cliquer **« Tout voir »** → **Catalogue**. Taper « java » dans la recherche puis Entrée, puis filtrer la catégorie **Développement web** et le niveau **Débutant**.
+1. Page d'**Accueil** : faire défiler (chiffres clés, catégories qui défilent, formations populaires, « Comment ça marche », avis, formateurs, FAQ).
+   *« E-Learning est une plateforme de formation en ligne avec trois rôles : étudiant, formateur et administrateur. Tous les chiffres et avis de l'accueil viennent de la base de données. »*
+2. Cliquer **« Toutes les formations »** → **Catalogue**. Taper « java » dans la recherche puis Entrée, puis filtrer la catégorie **Développement web** et le niveau **Débutant**.
    *« Le catalogue n'affiche que les formations validées par l'administrateur. On peut chercher, filtrer et trier. »*
 3. Ouvrir **« Les bases du HTML et du CSS »**.
    *« Sans compte, on voit la description, le programme, le formateur et les avis, mais les leçons sont verrouillées : il faut s'inscrire. »*
@@ -232,7 +232,7 @@ Navigateur (React)  ──── requête HTTP + token ────▶  API Lara
 | `app/Providers/AppServiceProvider.php` | Rate limiting (10 essais de connexion par minute) et protection contre les requêtes N+1. |
 | `app/Models/Course.php` → `sendBackToReviewIfPublished()` | La règle de **re-validation** : une formation publiée dont le contenu change repasse « en attente ». |
 | `app/Http/Controllers/Api/Admin/StatsController.php` | Statistiques globales et **activité récente** (5 derniers événements) du tableau de bord admin. |
-| `tests/Feature/` | 88 tests automatiques de l'API. |
+| `tests/Feature/` | 92 tests automatiques de l'API. |
 | `database/seeders/assets/` | Les images de couverture et les PDF de démonstration, copiés sur les disques par `CourseSeeder`. |
 
 ### Frontend (`frontend/src/`)

@@ -14,7 +14,7 @@ Une case cochée = étape terminée, vérifiée (lint, build, tests), commitée 
 - [x] 6. Données réelles : endpoints publics (chiffres, formateurs, avis mis en avant) + tests
 - [x] 7. Animations légères (défilement, apparition, survol), désactivées avec prefers-reduced-motion
 - [x] 8. Écrans : cible ordinateur 1280 px, responsive existant conservé
-- [ ] 9. Vérification finale : lint, build, tests, parcours dans le navigateur, captures, README, DECISIONS
+- [x] 9. Vérification finale : lint, build, tests, parcours dans le navigateur, captures, README, DECISIONS
 
 ## Design system retenu
 
@@ -34,3 +34,17 @@ Une case cochée = étape terminée, vérifiée (lint, build, tests), commitée 
 - Texte : **Plus Jakarta Sans**.
 - Boutons « pilule » ; bouton principal orange avec une petite flèche dans un rond.
 - La skill ui-ux-pro-max proposait une palette indigo et des polices pour enfants (catégorie « éducation ») : écartées, car la direction (vert, orange, crème, serif) était imposée ; ses règles d'accessibilité (contraste AA, focus visible, reduced-motion, alt) sont appliquées.
+
+## Tester la refonte
+
+```powershell
+git switch redesign
+cd backend
+php artisan migrate:fresh --seed   # nouvelle colonne avatar_path + photos des formateurs
+php artisan serve
+# dans un autre terminal
+cd frontend
+npm run dev
+```
+
+Revenir à l'ancienne version : `git switch main` (puis `php artisan migrate:fresh --seed`).
