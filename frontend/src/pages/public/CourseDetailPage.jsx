@@ -5,6 +5,7 @@ import api from '../../api/axios'
 import { LevelBadge, StatusBadge } from '../../components/Badges'
 import CourseCover from '../../components/CourseCover'
 import { EmptyState, ErrorState, PageLoader, Spinner } from '../../components/Feedback'
+import Highlight from '../../components/Highlight'
 import Icon from '../../components/Icon'
 import { ConfirmDialog } from '../../components/Modal'
 import ProgressBar from '../../components/ProgressBar'
@@ -75,16 +76,16 @@ export default function CourseDetailPage() {
 
   return (
     <>
-      {/* ---------- En-tête ---------- */}
-      <section className="border-b border-border bg-white">
-        <div className="container-page py-10">
+      {/* ---------- En-tête : grand bloc vert arrondi ---------- */}
+      <section className="container-page pt-4">
+        <div className="rounded-[2.5rem] bg-primary px-6 py-10 text-background sm:px-10 lg:py-14">
           {/* Fil d'Ariane */}
-          <nav className="mb-5 flex items-center gap-1 text-sm text-muted" aria-label="Fil d’Ariane">
-            <Link to="/courses" className="hover:text-primary">
+          <nav className="mb-6 flex items-center gap-1 text-sm text-background/75" aria-label="Fil d’Ariane">
+            <Link to="/courses" className="hover:text-white hover:underline">
               Catalogue
             </Link>
             <Icon name="chevron-right" className="size-4" />
-            <Link to={`/courses?category=${course.category.slug}`} className="hover:text-primary">
+            <Link to={`/courses?category=${course.category.slug}`} className="hover:text-white hover:underline">
               {course.category.name}
             </Link>
           </nav>
@@ -101,25 +102,28 @@ export default function CourseDetailPage() {
           <div className="grid gap-10 lg:grid-cols-3">
             <div className="lg:col-span-2">
               <div className="flex flex-wrap gap-2">
-                <span className="badge bg-primary-soft text-primary">{course.category.name}</span>
+                <span className="badge bg-white/15 text-white">{course.category.name}</span>
                 <LevelBadge level={course.level} />
               </div>
-              <h1 className="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">{course.title}</h1>
-              <p className="mt-3 flex items-center gap-2 text-muted">
-                <span className="flex size-7 items-center justify-center rounded-full bg-primary text-xs font-bold text-white">
+              <h1 className="mt-5 font-display text-4xl leading-[1.1] font-light tracking-tight sm:text-5xl">{course.title}</h1>
+              <p className="mt-4 flex items-center gap-2 text-background/85">
+                <span className="flex size-8 items-center justify-center rounded-full bg-accent-soft text-xs font-bold text-accent">
                   {initials(course.instructor.name)}
                 </span>
-                Formation créée par <span className="font-semibold text-foreground">{course.instructor.name}</span>
+                Formation créée par <span className="font-semibold text-white">{course.instructor.name}</span>
               </p>
-              <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
-                <RatingSummary rating={course.average_rating} count={course.reviews_count} />
-                <span className="flex items-center gap-1.5 text-muted">
+              <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
+                {/* Pastille blanche : les étoiles et le texte gris restent bien lisibles */}
+                <span className="rounded-full bg-white px-3 py-1 text-foreground">
+                  <RatingSummary rating={course.average_rating} count={course.reviews_count} />
+                </span>
+                <span className="flex items-center gap-1.5 text-background/85">
                   <Icon name="users" className="size-4" /> {plural(course.students_count, 'inscrit', 'inscrits')}
                 </span>
-                <span className="flex items-center gap-1.5 text-muted">
+                <span className="flex items-center gap-1.5 text-background/85">
                   <Icon name="book-open" className="size-4" /> {plural(course.lessons_count, 'leçon', 'leçons')}
                 </span>
-                <span className="flex items-center gap-1.5 text-muted">
+                <span className="flex items-center gap-1.5 text-background/85">
                   <Icon name="clock" className="size-4" /> {formatDuration(course.total_duration)}
                 </span>
               </div>
@@ -132,14 +136,18 @@ export default function CourseDetailPage() {
         {/* ---------- Colonne principale ---------- */}
         <div className="space-y-10 lg:col-span-2">
           <section>
-            <h2 className="text-xl font-bold">À propos de cette formation</h2>
+            <h2 className="font-display text-3xl font-light">
+              À propos de cette <Highlight>formation</Highlight>
+            </h2>
             <p className="mt-3 leading-relaxed whitespace-pre-line text-stone-700">{course.description}</p>
           </section>
 
           <Program course={course} canAccess={viewer?.can_access_content} />
 
           <section>
-            <h2 className="text-xl font-bold">Avis des étudiants</h2>
+            <h2 className="font-display text-3xl font-light">
+              Avis des <Highlight>étudiants</Highlight>
+            </h2>
             <div className="mt-4 space-y-4">
               {viewer?.can_review && (
                 <ReviewForm key={viewer.my_review?.id ?? 'new'} courseId={course.id} myReview={viewer.my_review} onChange={reload} />
@@ -152,7 +160,7 @@ export default function CourseDetailPage() {
         {/* ---------- Carte d'action (reste visible au défilement sur grand écran) ---------- */}
         {/* order-first : sur mobile, la carte d'inscription apparaît avant la description */}
         <aside className="order-first lg:order-last">
-          <div className="card overflow-hidden lg:sticky lg:top-24">
+          <div className="card overflow-hidden rounded-3xl lg:sticky lg:top-24">
             <CourseCover course={course} size="text-7xl" />
             <div className="space-y-4 p-6">
               <ActionPanel
@@ -232,7 +240,7 @@ function ActionPanel({ course, viewer, user, firstLessonId, enrolling, onEnroll 
   // Visiteur ou étudiant non inscrit
   return (
     <>
-      <p className="text-2xl font-extrabold">Gratuit</p>
+      <p className="font-display text-3xl font-light">Gratuit</p>
       <button type="button" onClick={onEnroll} className="btn btn-accent w-full py-3 text-base" disabled={enrolling || !firstLessonId}>
         {enrolling && <Spinner />}
         S’inscrire à la formation
@@ -247,7 +255,9 @@ function Program({ course, canAccess }) {
   return (
     <section>
       <div className="flex flex-wrap items-end justify-between gap-2">
-        <h2 className="text-xl font-bold">Programme</h2>
+        <h2 className="font-display text-3xl font-light">
+          Le <Highlight>programme</Highlight>
+        </h2>
         <p className="text-sm text-muted">
           {plural(course.lessons_count, 'leçon', 'leçons')} · {formatDuration(course.total_duration)}
         </p>

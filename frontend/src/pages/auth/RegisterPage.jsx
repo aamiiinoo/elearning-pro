@@ -2,11 +2,13 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import toast from 'react-hot-toast'
 import { Spinner } from '../../components/Feedback'
+import Highlight from '../../components/Highlight'
 import Icon from '../../components/Icon'
 import PasswordInput from '../../components/PasswordInput'
 import { useAuth } from '../../context/useAuth'
 import { getErrorMessage, getFieldErrors, homePathFor } from '../../utils/format'
 import { useDocumentTitle } from '../../hooks/useDocumentTitle'
+import AuthLayout from './AuthLayout'
 
 // Les deux rôles proposés à l'inscription (l'admin vient uniquement des seeders)
 const ROLE_CHOICES = [
@@ -81,14 +83,15 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="container-page flex justify-center py-12 sm:py-16">
-      <div className="w-full max-w-lg">
-        <div className="text-center">
-          <h1 className="text-3xl font-bold">Créer un compte</h1>
-          <p className="mt-2 text-muted">C’est gratuit et cela prend moins d’une minute.</p>
-        </div>
-
-        <form onSubmit={handleSubmit} className="card mt-8 space-y-5 p-6 sm:p-8" noValidate>
+    <AuthLayout
+      title={
+        <>
+          Rejoignez la <Highlight>communauté</Highlight>
+        </>
+      }
+      subtitle="Créez votre compte : c’est gratuit et cela prend moins d’une minute."
+    >
+        <form onSubmit={handleSubmit} className="card space-y-5 rounded-3xl p-6 sm:p-8" noValidate>
           {/* Choix du rôle : deux "cartes" radio */}
           <fieldset>
             <legend className="label">Je m’inscris en tant que</legend>
@@ -154,7 +157,7 @@ export default function RegisterPage() {
             />
           </div>
 
-          <button type="submit" className="btn btn-primary w-full py-3" disabled={submitting}>
+          <button type="submit" className="btn btn-primary w-full py-3 text-base" disabled={submitting}>
             {submitting && <Spinner />}
             Créer mon compte
           </button>
@@ -166,7 +169,6 @@ export default function RegisterPage() {
             </Link>
           </p>
         </form>
-      </div>
-    </div>
+    </AuthLayout>
   )
 }

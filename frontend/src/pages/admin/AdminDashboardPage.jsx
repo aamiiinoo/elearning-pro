@@ -58,7 +58,7 @@ function Dashboard({ stats }) {
           tone="success"
         />
         {/* Carte cliquable : mène directement à la file de validation */}
-        <Link to="/admin/courses" className="rounded-xl transition-transform duration-150 hover:-transtone-y-0.5" aria-label={`${courses.pending} formation(s) en attente de validation : examiner`}>
+        <Link to="/admin/courses" className="rounded-xl transition-transform duration-150 hover:-translate-y-0.5" aria-label={`${courses.pending} formation(s) en attente de validation : examiner`}>
           <StatCard icon="clock" label="En attente de validation" value={courses.pending} detail="Cliquez pour examiner" tone="warning" />
         </Link>
       </div>
