@@ -696,6 +696,7 @@ Les tests couvrent : inscription et connexion, compte désactivé, permissions d
 - **Couleurs** : vert sapin (`#1f4d3c`), orange brûlé (`#ad4a17`) et fond crème (`#f6f2ea`), définis une seule fois dans `frontend/src/index.css` (`@theme` de Tailwind). Les contrastes texte/fond respectent le niveau WCAG AA (détail dans [docs/REDESIGN.md](docs/REDESIGN.md)).
 - **Typographie** : titres en serif (Fraunces), texte en Plus Jakarta Sans. Dans chaque titre de section, un mot en italique orange est souligné ou entouré par un trait dessiné à la main (component `Highlight`).
 - **Boutons « pilule »** : le bouton principal est orange avec une flèche dans un cercle (`ArrowDot`).
+- **Logo** : une plume d'écriture avec une goutte d'encre, sans fond (verte sur fond clair, crème sur le footer vert) ; l'onglet du navigateur garde un carré vert. Fichiers PNG transparents 512 × 512 dans [docs/logo/](docs/logo/).
 - **Pages** : navbar en pilule verte, footer vert foncé avec le nom en très grand, connexion et inscription à côté d'une photo, pages 404 et 403 plein écran sur une photo en noir et blanc.
 - **Photos** : photos Unsplash libres de droits, compressées en WebP, créditées dans [docs/PHOTOS.md](docs/PHOTOS.md). Les formateurs de démo ont une photo (`InstructorAvatarSeeder`).
 - **Animations légères** sans bibliothèque : bandeau de catégories qui défile, apparition des sections au défilement (`IntersectionObserver`), survol des cartes. Toutes désactivées si le système demande de réduire les animations (`prefers-reduced-motion`).

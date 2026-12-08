@@ -94,3 +94,4 @@ Chaque ligne : la décision, puis la raison.
 - **Carrousel d'avis en défilement natif (scroll-snap)** plutôt qu'en JavaScript : il marche aussi au doigt et au clavier. La bande est `position: relative` pour que les textes `sr-only` des cartes hors écran ne débordent pas de la page.
 - **Pages 404/403 partagées dans un component `ErrorScreen`** ; la 403 s'affiche dans l'espace connecté, à côté de la barre latérale.
 - **Logo plume** (choix du propriétaire parmi 3 propositions) : une plume crème avec une goutte d'encre orange, plus lisible en petit qu'un livre ouvert ; le nom « E-Learning » ne change pas.
+- **Logo plume sans fond** (choix du propriétaire) : plume verte sur fond clair, crème sur le footer ; trous faits avec un `<mask>` SVG (vraie transparence) et `useId` pour un id de masque unique par logo. Le favicon garde un carré vert pour rester visible sur un onglet sombre. PNG transparents exportés dans docs/logo/.
