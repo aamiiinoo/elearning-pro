@@ -10,7 +10,7 @@ Une case cochée = étape terminée, vérifiée (lint, build, tests), commitée 
 - [x] 2. Navbar (pilule verte) et footer vert avec le nom en très grand
 - [ ] 3. Page d'accueil : hero en mosaïque, bandeau de catégories, chiffres clés, formations populaires, étapes, avis, formateurs, FAQ, appel à l'action
 - [ ] 4. Autres pages publiques : catalogue, détail, connexion, inscription, 404, 403
-- [ ] 5. Photos Unsplash (docs/PHOTOS.md) et photos des formateurs de démo
+- [x] 5. Photos Unsplash (docs/PHOTOS.md) et photos des formateurs de démo
 - [x] 6. Données réelles : endpoints publics (chiffres, formateurs, avis mis en avant) + tests
 - [ ] 7. Animations légères (défilement, apparition, survol), désactivées avec prefers-reduced-motion
 - [ ] 8. Écrans : cible ordinateur 1280 px, responsive existant conservé
