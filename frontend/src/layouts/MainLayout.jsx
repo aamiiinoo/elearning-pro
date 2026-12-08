@@ -6,12 +6,18 @@ import Navbar from '../components/Navbar'
 
 /** Mise en page commune à toutes les pages : barre de navigation, contenu, pied de page. */
 export default function MainLayout() {
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
 
-  // À chaque changement de page, on remonte en haut (sinon on garde la position de la page précédente)
+  // À chaque changement de page, on remonte en haut (sinon on garde la position de la page précédente).
+  // Si l'adresse contient une ancre (ex. /#faq), on fait défiler jusqu'à la section correspondante.
   useEffect(() => {
+    if (hash) {
+      // Petit délai : la page doit d'abord être affichée pour que la section existe
+      const timer = setTimeout(() => document.getElementById(hash.slice(1))?.scrollIntoView(), 50)
+      return () => clearTimeout(timer)
+    }
     window.scrollTo(0, 0)
-  }, [pathname])
+  }, [pathname, hash])
 
   return (
     <div className="flex min-h-dvh flex-col">

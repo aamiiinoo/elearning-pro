@@ -7,7 +7,7 @@ Une case cochée = étape terminée, vérifiée (lint, build, tests), commitée 
 
 - [x] 0. Branche `redesign`, `docs/inspiration/` ignoré par Git, maquettes étudiées, design system choisi (skill ui-ux-pro-max)
 - [x] 1. Design system : couleurs vert sapin / orange brûlé / crème, typographie, component `Highlight`, boutons pilule, nouveau logo
-- [ ] 2. Navbar (pilule verte) et footer vert avec le nom en très grand
+- [x] 2. Navbar (pilule verte) et footer vert avec le nom en très grand
 - [ ] 3. Page d'accueil : hero en mosaïque, bandeau de catégories, chiffres clés, formations populaires, étapes, avis, formateurs, FAQ, appel à l'action
 - [ ] 4. Autres pages publiques : catalogue, détail, connexion, inscription, 404, 403
 - [ ] 5. Photos Unsplash (docs/PHOTOS.md) et photos des formateurs de démo
