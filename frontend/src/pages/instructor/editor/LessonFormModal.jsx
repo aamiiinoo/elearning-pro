@@ -210,7 +210,7 @@ function LessonForm({ courseId, lesson, onClose, onSaved }) {
 
             {pdfFile || currentPdf ? (
               // Un PDF est choisi (nouveau) ou déjà enregistré : on l'affiche avec ses actions
-              <div className="flex items-center gap-2 rounded-lg border border-border bg-slate-50 px-3 py-2">
+              <div className="flex items-center gap-2 rounded-lg border border-border bg-stone-50 px-3 py-2">
                 <Icon name="file-text" className="size-4 shrink-0 text-primary" />
                 <span className="min-w-0 flex-1 truncate text-sm font-medium" title={pdfFile?.name ?? currentPdf}>
                   {pdfFile?.name ?? currentPdf}

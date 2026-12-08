@@ -54,11 +54,11 @@ export default function CourseCard({ course }) {
 export function CourseCardSkeleton() {
   return (
     <div className="card overflow-hidden" aria-hidden="true">
-      <div className="aspect-video animate-pulse bg-slate-200" />
+      <div className="aspect-video animate-pulse bg-stone-200" />
       <div className="space-y-3 p-5">
-        <div className="h-4 w-1/3 animate-pulse rounded bg-slate-200" />
-        <div className="h-5 w-4/5 animate-pulse rounded bg-slate-200" />
-        <div className="h-4 w-1/2 animate-pulse rounded bg-slate-200" />
+        <div className="h-4 w-1/3 animate-pulse rounded bg-stone-200" />
+        <div className="h-5 w-4/5 animate-pulse rounded bg-stone-200" />
+        <div className="h-4 w-1/2 animate-pulse rounded bg-stone-200" />
       </div>
     </div>
   )

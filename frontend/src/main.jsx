@@ -17,8 +17,8 @@ createRoot(document.getElementById('root')).render(
           position="top-right"
           toastOptions={{
             duration: 3500,
-            style: { fontFamily: 'inherit', fontSize: '14px', borderRadius: '10px', color: '#134e4a' },
-            success: { iconTheme: { primary: '#0f766e', secondary: '#fff' } },
+            style: { fontFamily: 'inherit', fontSize: '14px', borderRadius: '14px', color: '#15271f' },
+            success: { iconTheme: { primary: '#1f4d3c', secondary: '#fff' } },
           }}
         />
       </AuthProvider>

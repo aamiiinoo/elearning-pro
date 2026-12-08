@@ -69,7 +69,7 @@ export default function CatalogPage() {
             Rechercher
           </label>
           <div className="relative">
-            <Icon name="search" className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted" />
+            <Icon name="search" className="pointer-events-none absolute top-1/2 left-3 size-4 -transtone-y-1/2 text-muted" />
             {/* key={q} : le champ est recréé (et donc remis à jour) quand q change dans l'URL */}
             <input
               key={q}

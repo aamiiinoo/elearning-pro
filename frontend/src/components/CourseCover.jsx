@@ -1,13 +1,14 @@
 // Dégradés utilisés quand une formation n'a pas d'image.
 // (Classes écrites en entier : Tailwind ne détecte que les classes présentes telles quelles dans le code.)
 const GRADIENTS = [
-  'from-teal-600 to-emerald-400',
-  'from-orange-600 to-amber-400',
-  'from-sky-700 to-cyan-400',
-  'from-slate-700 to-slate-500',
-  'from-rose-600 to-orange-400',
-  'from-emerald-700 to-lime-400',
-  'from-amber-700 to-yellow-500',
+  // Teintes du design system : vert sapin, orange brûlé, ocre, sauge
+  'from-primary to-emerald-700',
+  'from-accent to-accent-bright',
+  'from-forest to-primary',
+  'from-amber-700 to-sun',
+  'from-primary to-accent-bright',
+  'from-stone-600 to-stone-400',
+  'from-emerald-800 to-emerald-500',
 ]
 
 /**
@@ -34,7 +35,7 @@ export default function CourseCover({ course, className = '', size = 'text-5xl' 
       className={`flex aspect-video w-full items-center justify-center bg-linear-to-br ${gradient} ${className}`}
       aria-hidden="true"
     >
-      <span className={`${size} font-extrabold text-white/90 drop-shadow-sm`}>
+      <span className={`${size} font-display font-medium text-white/90 italic drop-shadow-sm`}>
         {course.title.charAt(0).toUpperCase()}
       </span>
     </div>

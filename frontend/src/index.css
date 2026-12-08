@@ -2,35 +2,57 @@
 @import "tailwindcss";
 
 /*
-  Design system E-Learning (skill ui-ux-pro-max, puis inspiré de la référence visuelle fournie :
-  fond blanc cassé chaud, teal + orange, titres de section en serif, boutons « pilule » sur l'accueil).
+  Design system E-Learning (refonte : vert sapin + orange brûlé + crème, titres en serif).
   Chaque variable --color-xxx crée automatiquement les classes bg-xxx, text-xxx, border-xxx...
   Exemple : --color-primary  =>  bg-primary, text-primary, ring-primary
+  Contrastes vérifiés (WCAG AA) : voir docs/REDESIGN.md.
 */
 @theme {
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  /* Police d'affichage (serif) : titres de section et logo => classe font-display */
+  /* Police d'affichage (serif) : grands titres et logo => classe font-display */
   --font-display: "Fraunces", Georgia, "Times New Roman", serif;
 
-  --color-primary: #0f766e; /* teal : boutons principaux, liens (contraste 5,5:1 avec du blanc) */
-  --color-primary-hover: #115e59;
-  --color-primary-soft: #ccfbf1; /* fonds légers : badges, zones sélectionnées */
-  --color-accent: #c2410c; /* orange foncé : textes et étoiles (contraste suffisant sur blanc) */
-  --color-accent-bright: #f97316; /* orange vif : éléments décoratifs (jamais pour du petit texte) */
-  --color-accent-soft: #ffedd5;
-  --color-sun: #f5b82e; /* jaune chaud : touches de couleur dans les illustrations */
-  --color-sun-soft: #fef3d7;
-  --color-ink: #1f2937; /* ardoise foncée : bandeaux contrastés */
-  --color-background: #faf8f4; /* fond des pages : blanc cassé chaud */
-  --color-foreground: #102a28; /* texte principal : presque noir, teinté de teal */
-  --color-muted: #4b5563; /* texte secondaire */
-  --color-border: #e2e8f0;
-  --color-danger: #dc2626;
-  --color-danger-soft: #fee2e2;
-  --color-success: #15803d;
-  --color-success-soft: #dcfce7;
-  --color-warning: #b45309;
-  --color-warning-soft: #fef3c7;
+  /* Vert sapin : navigation, sections sombres, liens, éléments sélectionnés */
+  --color-primary: #1f4d3c; /* 9,6:1 avec du blanc */
+  --color-primary-hover: #173d30;
+  --color-primary-soft: #e1ece5; /* fonds légers : badges, zones sélectionnées */
+  --color-forest: #173d30; /* vert profond : footer, grands blocs sombres */
+
+  /* Orange brûlé : boutons d'action et mots mis en avant */
+  --color-accent: #ad4a17; /* 5,6:1 avec du blanc, 5,0:1 sur crème : utilisable pour du petit texte */
+  --color-accent-hover: #8f3b10;
+  --color-accent-bright: #d9762f; /* décor seulement (traits dessinés, formes) : jamais pour du texte */
+  --color-accent-light: #e8955a; /* mot mis en avant sur fond vert (grand texte, 4,1:1) */
+  --color-accent-soft: #fbe7d8;
+
+  /* Ocre : étoiles des notes, petites touches chaudes */
+  --color-sun: #e3a23b;
+  --color-sun-soft: #fbf0d9;
+
+  --color-ink: #173d30; /* bandeaux contrastés (même vert profond que le footer) */
+  --color-background: #f6f2ea; /* fond des pages : crème */
+  --color-foreground: #15271f; /* texte principal : presque noir, teinté de vert */
+  --color-muted: #55605a; /* texte secondaire (5,9:1 sur crème) */
+  --color-border: #e4ddcf; /* bordures chaudes, assorties au crème */
+  --color-danger: #c0262d;
+  --color-danger-soft: #fde4e4;
+  --color-success: #2f7a4c;
+  --color-success-soft: #e0f0e5;
+  --color-warning: #9a5b07;
+  --color-warning-soft: #fbefd5;
+
+  /* Animations réutilisables (désactivées avec prefers-reduced-motion, voir en bas) */
+  --animate-marquee: marquee 40s linear infinite;
+}
+
+/* Défilement horizontal infini : la bande contient deux fois la même liste, on la décale de 50 % */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 /* Styles de base */
@@ -51,7 +73,7 @@
 
   /* Anneau de focus visible pour la navigation au clavier (accessibilité) */
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-primary;
+    @apply outline-2 outline-offset-2 outline-accent;
   }
 }
 
@@ -62,30 +84,48 @@
   }
 
   .card {
-    @apply rounded-xl border border-border bg-white shadow-sm;
+    @apply rounded-2xl border border-border bg-white shadow-sm;
   }
 
-  /* Boutons */
+  /* Boutons « pilule » (bords entièrement arrondis) */
   .btn {
-    @apply inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-2 text-sm font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50;
   }
   .btn-sm {
-    @apply min-h-8 px-3 py-1.5 text-xs;
+    @apply min-h-8 px-3.5 py-1.5 text-xs;
   }
+  /* Bouton d'action principal : orange brûlé */
   .btn-primary {
-    @apply bg-primary text-white hover:bg-primary-hover;
+    @apply bg-accent text-white hover:bg-accent-hover;
   }
   .btn-accent {
-    @apply bg-accent text-white hover:bg-orange-800;
+    @apply bg-accent text-white hover:bg-accent-hover;
+  }
+  /* Bouton vert sapin (actions secondaires mises en avant, fonds clairs) */
+  .btn-dark {
+    @apply bg-primary text-white hover:bg-primary-hover;
   }
   .btn-secondary {
-    @apply border border-border bg-white text-foreground hover:bg-slate-50;
+    @apply border border-border bg-white text-foreground hover:border-primary/40 hover:bg-primary-soft/40;
   }
   .btn-ghost {
-    @apply text-muted hover:bg-slate-100 hover:text-foreground;
+    @apply text-muted hover:bg-primary-soft/60 hover:text-foreground;
   }
   .btn-danger {
-    @apply bg-danger text-white hover:bg-red-700;
+    @apply bg-danger text-white hover:bg-red-800;
+  }
+  /* Grand bouton des pages publiques */
+  .btn-lg {
+    @apply min-h-12 py-2.5 pr-2.5 pl-6 text-base;
+  }
+
+  /* Petite flèche dans un rond, à droite d'un bouton (component ArrowDot) */
+  .arrow-dot {
+    @apply flex size-8 shrink-0 items-center justify-center rounded-full bg-white text-accent transition-transform duration-200;
+  }
+  .btn:hover .arrow-dot,
+  a:hover > .arrow-dot {
+    @apply translate-x-0.5;
   }
 
   /* Champs de formulaire */
@@ -93,7 +133,7 @@
     @apply mb-1.5 block text-sm font-medium text-foreground;
   }
   .input {
-    @apply block w-full rounded-lg border border-border bg-white px-3 py-2.5 text-base text-foreground placeholder:text-slate-400 transition-colors duration-150 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 sm:text-sm;
+    @apply block w-full rounded-xl border border-border bg-white px-3.5 py-2.5 text-base text-foreground placeholder:text-stone-400 transition-colors duration-150 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 sm:text-sm;
   }
   .input-error {
     @apply border-danger focus:border-danger focus:ring-danger/20;
@@ -112,15 +152,29 @@
     @apply text-sm font-bold tracking-[0.18em] text-accent;
   }
 
-  /* Titre de section en serif (accueil, sections publiques) */
+  /* Titre de section en serif (pages publiques) : fin et élégant, comme dans l'inspiration */
   .section-title {
-    @apply font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl;
+    @apply font-display text-4xl leading-[1.1] font-normal tracking-tight text-foreground sm:text-5xl;
   }
+  .section-subtitle {
+    @apply mt-4 text-base text-muted;
+  }
+}
 
-  /* Bouton « pilule » des grandes actions de l'accueil */
-  .btn-pill {
-    @apply rounded-full px-6 py-3 text-base shadow-lg shadow-primary/20;
-  }
+/*
+  Apparition douce des sections au défilement (component Reveal + IntersectionObserver).
+  Sans JavaScript ou avec « réduire les animations », le contenu reste visible.
+*/
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.6s ease-out,
+    transform 0.6s ease-out;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
 }
 
 /* Respecte le réglage "réduire les animations" du système */
@@ -132,5 +186,13 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  /* Le bandeau des catégories ne défile plus : on peut le parcourir à la main */
+  .marquee-track {
+    animation: none !important;
   }
 }

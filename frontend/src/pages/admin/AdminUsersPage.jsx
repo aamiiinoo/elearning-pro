@@ -101,7 +101,7 @@ export default function AdminUsersPage() {
             Rechercher
           </label>
           <div className="relative">
-            <Icon name="search" className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted" />
+            <Icon name="search" className="pointer-events-none absolute top-1/2 left-3 size-4 -transtone-y-1/2 text-muted" />
             <input id="user-search" name="q" type="search" placeholder="Nom ou e-mail, puis Entrée" className="input pl-9" />
           </div>
         </form>
@@ -141,7 +141,7 @@ export default function AdminUsersPage() {
           <>
             <div className={`card overflow-x-auto transition-opacity ${loading ? 'opacity-60' : ''}`}>
               <table className="w-full text-left text-sm">
-                <thead className="bg-slate-50 text-xs font-semibold tracking-wide text-muted uppercase">
+                <thead className="bg-stone-50 text-xs font-semibold tracking-wide text-muted uppercase">
                   <tr>
                     <th scope="col" className="px-5 py-3">Utilisateur</th>
                     <th scope="col" className="px-5 py-3">Rôle</th>
@@ -156,7 +156,7 @@ export default function AdminUsersPage() {
                   {data.data.map((user) => {
                     const isMe = user.id === me.id // l'admin ne peut pas se modifier lui-même
                     return (
-                      <tr key={user.id} className={user.is_active ? '' : 'bg-slate-50/70'}>
+                      <tr key={user.id} className={user.is_active ? '' : 'bg-stone-50/70'}>
                         <td className="px-5 py-3">
                           <div className="flex items-center gap-3">
                             <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary-soft text-xs font-bold text-primary">

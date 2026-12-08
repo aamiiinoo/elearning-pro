@@ -15,7 +15,7 @@ const LINKS = [
   { to: '/courses', label: 'Catalogue' },
 ]
 
-// Lien actif = texte foncé + petit trait teal en dessous (pseudo-élément "after")
+// Lien actif = texte foncé + petit trait en dessous (pseudo-élément "after")
 function linkClass({ isActive }) {
   return `relative px-3 py-2 text-sm font-semibold transition-colors duration-150 after:absolute after:inset-x-3 after:-bottom-1 after:h-0.5 after:rounded-full ${
     isActive ? 'text-foreground after:bg-primary' : 'text-muted after:bg-transparent hover:text-foreground'
@@ -87,13 +87,13 @@ export default function Navbar() {
             <label htmlFor="nav-search" className="sr-only">
               Rechercher une formation
             </label>
-            <Icon name="search" className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted" />
+            <Icon name="search" className="pointer-events-none absolute top-1/2 left-3.5 size-4 -transtone-y-1/2 text-muted" />
             <input
               id="nav-search"
               name="q"
               type="search"
               placeholder="Rechercher une formation"
-              className="h-10 w-60 rounded-full border border-border bg-white pr-4 pl-10 text-sm placeholder:text-slate-400 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+              className="h-10 w-60 rounded-full border border-border bg-white pr-4 pl-10 text-sm placeholder:text-stone-400 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
             />
           </form>
 
@@ -108,7 +108,7 @@ export default function Navbar() {
                 <button
                   type="button"
                   onClick={() => setUserMenuOpen(!userMenuOpen)}
-                  className="flex cursor-pointer items-center gap-1 rounded-full p-1 transition-colors duration-150 hover:bg-slate-100"
+                  className="flex cursor-pointer items-center gap-1 rounded-full p-1 transition-colors duration-150 hover:bg-stone-100"
                   aria-expanded={userMenuOpen}
                   aria-haspopup="menu"
                   aria-label={`Menu du compte de ${user.name}`}
@@ -177,11 +177,11 @@ export default function Navbar() {
               <label htmlFor="mobile-search" className="sr-only">
                 Rechercher une formation
               </label>
-              <Icon name="search" className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted" />
+              <Icon name="search" className="pointer-events-none absolute top-1/2 left-3 size-4 -transtone-y-1/2 text-muted" />
               <input id="mobile-search" name="q" type="search" placeholder="Rechercher une formation" className="input pl-9" />
             </form>
             {LINKS.map((link) => (
-              <NavLink key={link.to} to={link.to} end={link.end} className="rounded-lg px-3 py-2 text-sm font-semibold hover:bg-slate-100" onClick={closeMenus}>
+              <NavLink key={link.to} to={link.to} end={link.end} className="rounded-lg px-3 py-2 text-sm font-semibold hover:bg-stone-100" onClick={closeMenus}>
                 {link.label}
               </NavLink>
             ))}
@@ -209,7 +209,7 @@ export default function Navbar() {
 /** Un lien du menu du compte. */
 function MenuLink({ to, icon, onClick, children }) {
   return (
-    <Link to={to} onClick={onClick} role="menuitem" className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm hover:bg-slate-100">
+    <Link to={to} onClick={onClick} role="menuitem" className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm hover:bg-stone-100">
       <Icon name={icon} className="size-4 text-muted" /> {children}
     </Link>
   )

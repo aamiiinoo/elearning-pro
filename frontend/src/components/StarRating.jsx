@@ -11,7 +11,7 @@ export function Stars({ rating, className = 'size-4' }) {
         <Icon
           key={star}
           name="star"
-          className={`${className} ${star <= rounded ? '' : 'text-slate-300'}`}
+          className={`${className} ${star <= rounded ? '' : 'text-stone-300'}`}
           fill="currentColor"
           strokeWidth="1"
         />
@@ -61,7 +61,7 @@ export function RatingInput({ value, onChange }) {
                 fill="currentColor"
                 strokeWidth="1"
                 className={`size-8 rounded transition-colors duration-150 peer-focus-visible:outline-2 peer-focus-visible:outline-primary ${
-                  star <= shown ? 'text-accent' : 'text-slate-300'
+                  star <= shown ? 'text-accent' : 'text-stone-300'
                 }`}
               />
               <span className="sr-only">

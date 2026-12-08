@@ -97,7 +97,7 @@ export default function RegisterPage() {
                 <label
                   key={choice.value}
                   className={`flex cursor-pointer gap-3 rounded-xl border-2 p-4 transition-colors duration-150 has-focus-visible:outline-2 has-focus-visible:outline-primary ${
-                    form.role === choice.value ? 'border-primary bg-primary-soft/50' : 'border-border hover:border-slate-300'
+                    form.role === choice.value ? 'border-primary bg-primary-soft/50' : 'border-border hover:border-stone-300'
                   }`}
                 >
                   <input

@@ -15,7 +15,7 @@ const CATEGORY_STYLES = {
   'marketing-digital': { icon: 'megaphone', className: 'bg-sky-100 text-sky-700' },
   'gestion-de-projet': { icon: 'list-checks', className: 'bg-emerald-100 text-emerald-700' },
 }
-const DEFAULT_CATEGORY_STYLE = { icon: 'tag', className: 'bg-slate-100 text-slate-700' }
+const DEFAULT_CATEGORY_STYLE = { icon: 'tag', className: 'bg-stone-100 text-stone-700' }
 
 // Les avantages de la plateforme : uniquement des fonctionnalités qui existent vraiment
 const ADVANTAGES = [
@@ -152,7 +152,7 @@ export default function HomePage() {
                 <span className="flex size-10 items-center justify-center rounded-lg bg-primary-soft text-primary">
                   <Icon name={step.icon} />
                 </span>
-                <span className="font-display text-3xl font-bold text-slate-300">0{index + 1}</span>
+                <span className="font-display text-3xl font-bold text-stone-300">0{index + 1}</span>
               </div>
               <h3 className="mt-4 text-lg font-bold">{step.title}</h3>
               <p className="mt-1 text-sm text-muted">{step.text}</p>

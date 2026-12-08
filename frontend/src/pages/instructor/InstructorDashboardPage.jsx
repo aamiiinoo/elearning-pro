@@ -84,7 +84,7 @@ function Dashboard({ stats }) {
         <h2 className="border-b border-border px-5 py-4 font-bold">Résultats par formation</h2>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="bg-slate-50 text-xs font-semibold tracking-wide text-muted uppercase">
+            <thead className="bg-stone-50 text-xs font-semibold tracking-wide text-muted uppercase">
               <tr>
                 <th scope="col" className="px-5 py-3">Formation</th>
                 <th scope="col" className="px-5 py-3">Statut</th>
@@ -96,7 +96,7 @@ function Dashboard({ stats }) {
             </thead>
             <tbody className="divide-y divide-border">
               {stats.courses.map((course) => (
-                <tr key={course.id} className="hover:bg-slate-50">
+                <tr key={course.id} className="hover:bg-stone-50">
                   <td className="px-5 py-3 font-medium">
                     <Link to={`/instructor/courses/${course.id}/edit`} className="hover:text-primary">
                       {course.title}

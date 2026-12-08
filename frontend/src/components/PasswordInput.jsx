@@ -21,7 +21,7 @@ export default function PasswordInput({ id, value, onChange, error, autoComplete
       <button
         type="button"
         onClick={() => setVisible(!visible)}
-        className="absolute top-1/2 right-1 flex size-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-md text-muted hover:text-foreground"
+        className="absolute top-1/2 right-1 flex size-9 -transtone-y-1/2 cursor-pointer items-center justify-center rounded-md text-muted hover:text-foreground"
         aria-label={visible ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
       >
         <Icon name={visible ? 'eye-off' : 'eye'} className="size-4" />

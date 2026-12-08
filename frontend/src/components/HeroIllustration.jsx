@@ -39,7 +39,7 @@ export default function HeroIllustration() {
             <p className="text-xs text-muted">Leçon 3 sur 6</p>
           </div>
         </div>
-        <div className="mt-4 h-2 rounded-full bg-slate-200">
+        <div className="mt-4 h-2 rounded-full bg-stone-200">
           <div className="h-2 w-1/2 rounded-full bg-primary" />
         </div>
         <ul className="mt-4 space-y-2.5 text-xs">

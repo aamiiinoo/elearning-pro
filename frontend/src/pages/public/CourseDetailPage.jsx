@@ -133,7 +133,7 @@ export default function CourseDetailPage() {
         <div className="space-y-10 lg:col-span-2">
           <section>
             <h2 className="text-xl font-bold">À propos de cette formation</h2>
-            <p className="mt-3 leading-relaxed whitespace-pre-line text-slate-700">{course.description}</p>
+            <p className="mt-3 leading-relaxed whitespace-pre-line text-stone-700">{course.description}</p>
           </section>
 
           <Program course={course} canAccess={viewer?.can_access_content} />
@@ -226,7 +226,7 @@ function ActionPanel({ course, viewer, user, firstLessonId, enrolling, onEnroll 
 
   // Formateur (pas propriétaire) : il ne peut pas s'inscrire
   if (user && user.role !== 'student') {
-    return <p className="rounded-lg bg-slate-100 px-3 py-2 text-sm text-muted">L’inscription aux formations est réservée aux comptes étudiants.</p>
+    return <p className="rounded-lg bg-stone-100 px-3 py-2 text-sm text-muted">L’inscription aux formations est réservée aux comptes étudiants.</p>
   }
 
   // Visiteur ou étudiant non inscrit
@@ -260,7 +260,7 @@ function Program({ course, canAccess }) {
           {course.lessons.map((lesson) => {
             const content = (
               <>
-                <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-slate-100 text-sm font-semibold text-muted">
+                <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-stone-100 text-sm font-semibold text-muted">
                   {lesson.position}
                 </span>
                 <span className="flex-1 font-medium">{lesson.title}</span>
@@ -278,14 +278,14 @@ function Program({ course, canAccess }) {
                 {canAccess ? (
                   <Icon name="chevron-right" className="size-4 text-muted" />
                 ) : (
-                  <Icon name="lock" className="size-4 text-slate-400" />
+                  <Icon name="lock" className="size-4 text-stone-400" />
                 )}
               </>
             )
             return (
               <li key={lesson.id}>
                 {canAccess ? (
-                  <Link to={`/lessons/${lesson.id}`} className="flex items-center gap-3 px-4 py-3 transition-colors duration-150 hover:bg-slate-50">
+                  <Link to={`/lessons/${lesson.id}`} className="flex items-center gap-3 px-4 py-3 transition-colors duration-150 hover:bg-stone-50">
                     {content}
                   </Link>
                 ) : (
@@ -343,7 +343,7 @@ function ReviewList({ course, isAdmin, onChange }) {
           <li key={review.id} className="card p-5">
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-3">
-                <span className="flex size-9 items-center justify-center rounded-full bg-slate-100 text-xs font-bold text-muted">
+                <span className="flex size-9 items-center justify-center rounded-full bg-stone-100 text-xs font-bold text-muted">
                   {initials(review.user.name)}
                 </span>
                 <div>
@@ -366,7 +366,7 @@ function ReviewList({ course, isAdmin, onChange }) {
                 )}
               </div>
             </div>
-            {review.comment && <p className="mt-3 text-sm leading-relaxed whitespace-pre-line text-slate-700">{review.comment}</p>}
+            {review.comment && <p className="mt-3 text-sm leading-relaxed whitespace-pre-line text-stone-700">{review.comment}</p>}
           </li>
         ))}
       </ul>
