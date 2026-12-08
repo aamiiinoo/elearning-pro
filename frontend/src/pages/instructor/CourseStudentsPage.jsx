@@ -66,7 +66,7 @@ export default function CourseStudentsPage() {
 
           <div className="card mt-6 overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="bg-slate-50 text-xs font-semibold tracking-wide text-muted uppercase">
+              <thead className="bg-stone-50 text-xs font-semibold tracking-wide text-muted uppercase">
                 <tr>
                   <th scope="col" className="px-5 py-3">Étudiant</th>
                   <th scope="col" className="px-5 py-3">Inscrit le</th>
@@ -79,7 +79,7 @@ export default function CourseStudentsPage() {
                   <tr key={student.id}>
                     <td className="px-5 py-3">
                       <div className="flex items-center gap-3">
-                        <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-slate-100 text-xs font-bold text-muted">
+                        <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-stone-100 text-xs font-bold text-muted">
                           {initials(student.user.name)}
                         </span>
                         <div>
@@ -103,7 +103,7 @@ export default function CourseStudentsPage() {
                           <Icon name="check-circle" className="size-3.5" /> Terminée
                         </span>
                       ) : (
-                        <span className="badge bg-slate-100 text-slate-700">En cours</span>
+                        <span className="badge bg-stone-100 text-stone-700">En cours</span>
                       )}
                     </td>
                   </tr>

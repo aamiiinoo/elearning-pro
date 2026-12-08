@@ -2,11 +2,13 @@ import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
 import toast from 'react-hot-toast'
 import { Spinner } from '../../components/Feedback'
+import Highlight from '../../components/Highlight'
 import Icon from '../../components/Icon'
 import PasswordInput from '../../components/PasswordInput'
 import { useAuth } from '../../context/useAuth'
 import { getErrorMessage, getFieldErrors, homePathFor } from '../../utils/format'
 import { useDocumentTitle } from '../../hooks/useDocumentTitle'
+import AuthLayout from './AuthLayout'
 
 // Comptes créés par les seeders (mot de passe : "password") — pratique pour la démonstration
 const DEMO_ACCOUNTS = [
@@ -57,14 +59,15 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="container-page flex justify-center py-12 sm:py-16">
-      <div className="w-full max-w-md">
-        <div className="text-center">
-          <h1 className="text-3xl font-bold">Connexion</h1>
-          <p className="mt-2 text-muted">Heureux de vous revoir ! Connectez-vous pour continuer.</p>
-        </div>
-
-        <form onSubmit={handleSubmit} className="card mt-8 space-y-5 p-6 sm:p-8" noValidate>
+    <AuthLayout
+      title={
+        <>
+          Heureux de vous <Highlight>revoir</Highlight>
+        </>
+      }
+      subtitle="Connectez-vous pour reprendre vos formations là où vous les avez laissées."
+    >
+        <form onSubmit={handleSubmit} className="card space-y-5 rounded-3xl p-6 sm:p-8" noValidate>
           {alert && (
             <div className="flex gap-2 rounded-lg bg-danger-soft px-4 py-3 text-sm text-danger" role="alert">
               <Icon name="alert-circle" className="mt-0.5 size-4 shrink-0" />
@@ -106,7 +109,7 @@ export default function LoginPage() {
             )}
           </div>
 
-          <button type="submit" className="btn btn-primary w-full py-3" disabled={submitting}>
+          <button type="submit" className="btn btn-primary w-full py-3 text-base" disabled={submitting}>
             {submitting && <Spinner />}
             Se connecter
           </button>
@@ -122,7 +125,7 @@ export default function LoginPage() {
         {/* Comptes de démonstration : affichés seulement en développement (npm run dev),
             jamais dans la version de production (npm run build) */}
         {import.meta.env.DEV && (
-        <div className="mt-6 rounded-xl border border-dashed border-primary/40 bg-white/60 p-5">
+        <div className="mt-6 rounded-2xl border border-dashed border-primary/40 bg-white/60 p-5">
           <p className="flex items-center gap-2 text-sm font-semibold">
             <Icon name="user-check" className="size-4 text-primary" /> Comptes de démonstration
           </p>
@@ -136,7 +139,6 @@ export default function LoginPage() {
           </div>
         </div>
         )}
-      </div>
-    </div>
+    </AuthLayout>
   )
 }

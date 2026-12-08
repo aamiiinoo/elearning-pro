@@ -147,7 +147,7 @@ function EditorSection({ title, description, children }) {
 function StatusBanner({ course }) {
   const banners = {
     draft: {
-      className: 'border-slate-200 bg-white text-muted',
+      className: 'border-stone-200 bg-white text-muted',
       icon: 'file-text',
       text:
         course.lessons_count > 0

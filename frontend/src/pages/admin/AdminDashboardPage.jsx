@@ -13,7 +13,7 @@ const ACTIVITY_STYLES = {
   user: { icon: 'user-plus', className: 'bg-primary-soft text-primary' },
   enrollment: { icon: 'book-open', className: 'bg-sun-soft text-warning' },
   review: { icon: 'star', className: 'bg-accent-soft text-accent' },
-  submission: { icon: 'send', className: 'bg-slate-100 text-slate-700' },
+  submission: { icon: 'send', className: 'bg-stone-100 text-stone-700' },
 }
 
 /** Tableau de bord de l'administrateur : statistiques globales de la plateforme. */

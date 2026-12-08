@@ -38,7 +38,7 @@ const MENUS = {
 
 function linkClass({ isActive }) {
   return `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold transition-colors duration-150 ${
-    isActive ? 'bg-primary-soft text-primary' : 'text-muted hover:bg-slate-100 hover:text-foreground'
+    isActive ? 'bg-primary-soft text-primary' : 'text-muted hover:bg-stone-100 hover:text-foreground'
   }`
 }
 

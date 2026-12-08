@@ -14,7 +14,7 @@ export const ROLES = {
 
 // Statut d'une formation : libellé + couleurs du badge
 export const STATUSES = {
-  draft: { label: 'Brouillon', className: 'bg-slate-100 text-slate-700' },
+  draft: { label: 'Brouillon', className: 'bg-stone-100 text-stone-700' },
   pending: { label: 'En attente', className: 'bg-warning-soft text-warning' },
   published: { label: 'Publiée', className: 'bg-success-soft text-success' },
   rejected: { label: 'Refusée', className: 'bg-danger-soft text-danger' },

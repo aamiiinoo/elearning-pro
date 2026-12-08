@@ -10,7 +10,7 @@ export default function ProgressBar({ percent, showLabel = true, className = '' 
         </div>
       )}
       <div
-        className="h-2 w-full overflow-hidden rounded-full bg-slate-200"
+        className="h-2 w-full overflow-hidden rounded-full bg-stone-200"
         role="progressbar"
         aria-valuenow={percent}
         aria-valuemin={0}

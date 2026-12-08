@@ -114,7 +114,7 @@ export default function LessonPage() {
         {/* ---------- Contenu de la leçon ---------- */}
         <article className="min-w-0">
           {!data.can_complete && (
-            <p className="mb-4 flex items-center gap-2 rounded-lg bg-slate-100 px-4 py-2.5 text-sm text-muted">
+            <p className="mb-4 flex items-center gap-2 rounded-lg bg-stone-100 px-4 py-2.5 text-sm text-muted">
               <Icon name="eye" className="size-4" /> Mode aperçu : la progression n’est enregistrée que pour les étudiants inscrits.
             </p>
           )}
@@ -127,7 +127,7 @@ export default function LessonPage() {
 
           {/* Vidéo YouTube intégrée (seulement si la leçon a une video_url valide) */}
           {embedUrl && (
-            <div className="mt-6 aspect-video overflow-hidden rounded-xl bg-slate-900 shadow-sm">
+            <div className="mt-6 aspect-video overflow-hidden rounded-xl bg-stone-900 shadow-sm">
               <iframe
                 src={embedUrl}
                 title={`Vidéo : ${lesson.title}`}
@@ -142,7 +142,7 @@ export default function LessonPage() {
           {/* Support PDF (seulement si le formateur en a ajouté un). key : on repart de zéro à chaque leçon */}
           {lesson.has_pdf && <LessonPdf key={lesson.id} lessonId={lesson.id} fileName={lesson.pdf_name} />}
 
-          <div className="card mt-6 space-y-4 p-6 leading-relaxed text-slate-700 sm:p-8 sm:text-[17px]">
+          <div className="card mt-6 space-y-4 p-6 leading-relaxed text-stone-700 sm:p-8 sm:text-[17px]">
             {paragraphs.map((paragraph, i) => (
               <p key={i} className="whitespace-pre-line">
                 {paragraph}
@@ -220,13 +220,13 @@ function ProgramList({ course, currentId }) {
               to={`/lessons/${item.id}`}
               aria-current={current ? 'page' : undefined}
               className={`flex items-start gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors duration-150 ${
-                current ? 'bg-primary-soft font-semibold text-primary' : 'hover:bg-slate-50'
+                current ? 'bg-primary-soft font-semibold text-primary' : 'hover:bg-stone-50'
               }`}
             >
               {item.is_completed ? (
                 <Icon name="check-circle" className="mt-0.5 size-5 shrink-0 text-success" />
               ) : (
-                <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full border-2 border-slate-300 text-[10px] font-bold text-muted">
+                <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full border-2 border-stone-300 text-[10px] font-bold text-muted">
                   {index + 1}
                 </span>
               )}

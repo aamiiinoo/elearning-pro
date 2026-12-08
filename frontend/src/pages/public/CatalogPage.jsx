@@ -1,6 +1,7 @@
 import { useSearchParams } from 'react-router'
 import CourseCard, { CourseCardSkeleton } from '../../components/CourseCard'
 import { EmptyState, ErrorState } from '../../components/Feedback'
+import Highlight from '../../components/Highlight'
 import Icon from '../../components/Icon'
 import Pagination from '../../components/Pagination'
 import { useApi } from '../../hooks/useApi'
@@ -58,12 +59,15 @@ export default function CatalogPage() {
   return (
     <div className="container-page py-10">
       <header>
-        <h1 className="text-3xl font-bold">Catalogue des formations</h1>
-        <p className="mt-2 text-muted">Trouvez la formation qui vous correspond et commencez dès aujourd’hui.</p>
+        <p className="eyebrow">CATALOGUE</p>
+        <h1 className="section-title mt-3">
+          Trouvez votre prochaine <Highlight>formation</Highlight>
+        </h1>
+        <p className="section-subtitle">Recherchez, filtrez par catégorie ou par niveau, et commencez dès aujourd’hui.</p>
       </header>
 
       {/* ---------- Barre de recherche et filtres ---------- */}
-      <div className="card mt-8 grid gap-4 p-4 md:grid-cols-12">
+      <div className="card mt-10 grid gap-4 rounded-3xl p-5 md:grid-cols-12">
         <form onSubmit={handleSearch} className="md:col-span-5" role="search">
           <label htmlFor="search" className="label">
             Rechercher
